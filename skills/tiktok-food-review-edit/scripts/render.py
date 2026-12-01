@@ -24,6 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import textcard  # noqa: E402
+from meme_lib import meme_path, meme_info  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
 
@@ -57,6 +58,19 @@ GRADES = {
     "fresh_clean": "eq=contrast=1.05:saturation=1.06:brightness=0.015,"
                    "selectivecolor=greens=-0.08 0 0.06 0:cyans=-0.05 0 0 0,"
                    "colorbalance=rm=0.015:bh=0.015,vibrance=intensity=0.15," + SHARP,
+    # ---- spa / beauty
+    # Soft Korean-spa look: lifted blacks, lower contrast, gentle glow, peachy-pink skin, calm greens.
+    "spa_soft": "eq=contrast=0.94:brightness=0.025:saturation=0.96:gamma=1.04,"
+                "colorbalance=rs=0.01:bs=0.02:rm=0.015:gm=-0.005:bm=0.005:rh=0.02:bh=0.01,"
+                "curves=master='0/0.045 0.5/0.52 1/0.975',"
+                "split[sg0][sg1];[sg1]gblur=sigma=14[sg2];[sg0][sg2]blend=all_mode=screen:all_opacity=0.12",
+    # Clean clinic look: bright, neutral-cool whites, crisp.
+    "spa_clean": "eq=brightness=0.035:contrast=1.02:saturation=0.97:gamma=1.03,"
+                 "colorbalance=rs=-0.01:bs=0.015:rh=-0.005:bh=0.012,unsharp=5:5:0.4:5:5:0",
+    # Candle / herbal / massage room: warm amber, deep but soft shadows.
+    "spa_candle": "eq=contrast=1.02:saturation=1.03:gamma=1.02,"
+                  "colorbalance=rs=0.02:bs=-0.03:rm=0.04:bm=-0.04:rh=0.03:bh=-0.03,"
+                  "curves=master='0/0.04 0.6/0.6 1/0.96',vignette=angle=PI/6",
     "none": "null",
 }
 
@@ -129,7 +143,11 @@ def schedule(plan, grid):
             end = g[j] if j > gi else t + n * 0.6
             gi = j
         else:
-            end = t + float(c.get("dur", 1.2))
+            d0 = c.get("dur")
+            if d0 is None and c.get("meme"):
+                mi = meme_info(c["meme"])
+                d0 = mi.get("dur", 1.5) if mi else 1.5
+            end = t + float(d0 if d0 is not None else 1.2)
             if plan.get("beat_sync") and g:
                 near = min(g, key=lambda b: abs(b - end))
                 if abs(near - end) < 0.35 and near > t + 0.3:
@@ -195,7 +213,7 @@ def make_layout_segment(c, i, plan, tmpdir, crf):
         x, y, w, h = cell
         pre = HDR_TONEMAP + "," if info.get("hdr") else ""
         fc.append(f"[{k+2}:v]{pre}setpts=PTS-STARTPTS,scale={w}:{h}:force_original_aspect_ratio=increase,"
-                  f"crop={w}:{h},fps={FPS},{grade},setsar=1[c{k}]")
+                  f"crop={w}:{h},fps={FPS},{grade.replace('[sg', f'[sg{k}x')},setsar=1[c{k}]")
         fc.append(f"{last}[c{k}]overlay={x}:{y}:eof_action=repeat[g{k}]")
         last = f"[g{k}]"
     fc.append(f"{last}format=yuv420p,trim=duration={dur}[v]")
@@ -209,9 +227,56 @@ def make_layout_segment(c, i, plan, tmpdir, crf):
     return out
 
 
+def make_meme_segment(c, i, plan, tmpdir, crf):
+    """full-screen meme cutaway: meme video fitted 9:16 over a blurred copy of itself, own audio kept, no grade"""
+    mi = meme_info(c["meme"])
+    src = mi["file"]
+    dur = c["_dur"]
+    gain = c.get("audio_db", 0)
+    info = probe(src)
+    fc = (f"[0:v]setpts=PTS-STARTPTS,fps={FPS},split[m0][m1];"
+          f"[m0]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},gblur=sigma=40,eq=brightness=-0.12[bgm];"
+          f"[m1]scale={W}:{H}:force_original_aspect_ratio=decrease[fgm];"
+          f"[bgm][fgm]overlay=(W-w)/2:(H-h)/2,tpad=stop_mode=clone:stop_duration={dur},trim=duration={dur},setsar=1,format=yuv420p[v];")
+    if info["has_audio"]:
+        fc += f"[0:a]aresample=48000,aformat=channel_layouts=stereo,volume={db(gain)},apad,atrim=duration={dur}[a]"
+    else:
+        fc += f"[1:a]atrim=duration={dur}[a]"
+    out = os.path.join(tmpdir, f"seg_{i:03d}.mov")
+    run(["ffmpeg", "-nostdin", "-y", "-v", "error", "-ss", str(c.get("in", 0)), "-i", src, "-f", "lavfi", "-t", str(dur + 0.2),
+         "-i", "anullsrc=r=48000:cl=stereo", "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-c:v", "libx264",
+         "-preset", "veryfast", "-crf", str(crf), "-pix_fmt", "yuv420p", "-r", str(FPS), "-g", str(FPS), "-c:a", "pcm_s16le",
+         "-ar", "48000", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", out + ".part.mov"])
+    os.replace(out + ".part.mov", out)
+    return out
+
+
+def meme_fx_filters(fx, dur, focus):
+    """self-made meme effects on normal footage (no copyright)"""
+    fx_x, fx_y = focus
+    N = max(1, int(round(dur * FPS)))
+    if fx == "freeze_zoom":  # play 45%, then freeze + slow zoom + desaturate (record-scratch moment)
+        p = round(dur * 0.45, 3)
+        P = int(p * FPS)
+        return [f"trim=duration={p},tpad=stop_mode=clone:stop_duration={dur}",
+                f"scale={W*2}:{H*2},zoompan=z='if(lt(on,{P}),1,min(1.28,1+0.28*(on-{P})/{max(1, N-P)}))':"
+                f"x='(iw-iw/zoom)*{fx_x}':y='(ih-ih/zoom)*{fx_y}':d=1:s={W}x{H}:fps={FPS}",
+                f"hue=s='if(lt(t,{p}),1,0.55)'"]
+    if fx == "dramatic_zoom":  # snap zoom to the focus point in 0.25 s and hold
+        return [f"scale={W*2}:{H*2},zoompan=z='min(1.55,1+0.55*on/8)':x='(iw-iw/zoom)*{fx_x}':y='(ih-ih/zoom)*{fx_y}':"
+                f"d=1:s={W}x{H}:fps={FPS}"]
+    if fx == "shake":
+        return [f"scale={int(W*1.08)}:{int(H*1.08)},crop={W}:{H}:x='(iw-ow)/2+16*sin(n*1.9)':y='(ih-oh)/2+14*cos(n*2.6)'"]
+    if fx == "bw":
+        return ["hue=s=0", "vignette=angle=PI/4"]
+    return []
+
+
 def make_segment(c, i, plan, tmpdir, crf=16):
     if c.get("layout"):
         return make_layout_segment(c, i, plan, tmpdir, crf)
+    if c.get("meme"):
+        return make_meme_segment(c, i, plan, tmpdir, crf)
     src = c["src"]
     info = probe(src)
     dur = c["_dur"]
@@ -230,7 +295,12 @@ def make_segment(c, i, plan, tmpdir, crf=16):
     vf.append(f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos")
     vf.append(f"crop={W}:{H}:(iw-{W})*{focus[0]}:(ih-{H})*{focus[1]}")
     vf.append(f"fps={FPS}")
+    mfx = meme_fx_filters(c.get("meme_fx"), dur, focus)
     mv = c.get("move", plan.get("default_move", "push_in"))
+    if mfx:
+        vf += mfx
+        if c.get("meme_fx") in ("freeze_zoom", "dramatic_zoom"):
+            mv = "none"
     m = move_filter(mv, dur, focus)
     if m:
         vf.append(m.rstrip(","))
@@ -317,6 +387,62 @@ def tref(v, clips, end=False):
 
 
 # ---------------------------------------------------------------- text overlays
+def make_card(t, sp, styles, fix=None):
+    """render one text item -> (RGBA image, role, default y, info). fix = style override for auto-fixes"""
+    info = {}
+    if "image" in t:  # any PNG graphic: sticker, doodle, fake search screen, tier list, logo
+        from PIL import Image as _I
+        img = _I.open(t["image"]).convert("RGBA")
+        sc = float(t.get("scale", 1.0))
+        if sc != 1.0:
+            img = img.resize((max(1, int(img.width * sc)), max(1, int(img.height * sc))))
+        return img, t.get("role", "label"), 0.5, info
+    if "block" in t:
+        parts, roles = [], []
+        for p in t["block"]:
+            ov = dict(p.get("override") or {})
+            if fix:
+                ov.update(fix)
+            parts.append((textcard.style_for(styles, sp, p["role"], ov), p["text"]))
+            roles.append(p["role"])
+        img = textcard.render_block(parts, gap=t.get("gap", 0))
+        info["part_lines"] = list(zip(roles, img.info.get("lines", [1] * len(roles))))
+        y = textcard.style_for(styles, sp, roles[0]).get("y", 0.3) + 0.04
+        return img, roles[0], y, info
+    ov = dict(t.get("override") or {})
+    if fix:
+        ov.update(fix)
+    st = textcard.style_for(styles, sp, t["role"], ov)
+    img = textcard.render(t["text"], st)
+    info["lines"] = img.info.get("lines", 1)
+    info["x"] = st.get("x", 0.5)
+    info["text_color"] = st.get("color", "#FFFFFF")
+    info["has_bg"] = bool(st.get("bg"))
+    return img, t["role"], st.get("y", 0.3), info
+
+
+def place_card(img, t, role, y_def, info, k, tmpdir, start, end, x_def=0.5):
+    if img.width > W - 40:  # keep inside frame
+        r = (W - 40) / img.width
+        img = img.resize((int(img.width * r), int(img.height * r)))
+    x = t.get("x", info.get("x", x_def))
+    y = t.get("y", y_def)
+    # optical centring: put the centre of the solid glyphs (not of the shadow halo) on the target
+    vb = textcard.visual_box(img) if "image" not in t else (0, 0, img.width, img.height)
+    vcx, vcy = (vb[0] + vb[2]) / 2, (vb[1] + vb[3]) / 2
+    cx = x * W + (img.width / 2 - vcx)
+    cy = y * H + (img.height / 2 - vcy)
+    p = os.path.join(tmpdir, f"txt_{k:03d}.png")
+    img.save(p)
+    box = (cx - img.width / 2 + vb[0], cy - img.height / 2 + vb[1], cx - img.width / 2 + vb[2], cy - img.height / 2 + vb[3])
+    return {"png": p, "start": start, "end": end, "cx": cx, "cy": cy, "w": img.width, "h": img.height, "box": box,
+            "anim": t.get("anim", "pop" if role in ("title", "dish", "end_title", "stamp", "label") else "fade"),
+            "role": role, "image": "image" in t, "custom_y": "y" in t, "allow_offsafe": t.get("allow_offsafe", False),
+            "lines": info.get("lines", 1), "part_lines": info.get("part_lines"), "item": t,
+            "text_color": info.get("text_color"), "has_bg": info.get("has_bg"),
+            "text": t.get("text") or " / ".join(p_["text"] for p_ in t.get("block", []))}
+
+
 def build_cards(plan, styles, tmpdir, total):
     preset = plan.get("style", "review_bold")
     cards = []
@@ -324,43 +450,72 @@ def build_cards(plan, styles, tmpdir, total):
     if plan.get("watermark"):
         texts.append({"role": "watermark", "text": plan["watermark"], "start": 0, "end": total, "anim": "none"})
     for k, t in enumerate(texts):
+        if "meme" in t:
+            continue  # video overlays are handled by the final pass
         start = tref(t.get("start", 0), plan["clips"])
-        end = tref(t.get("end", start + 2.5), plan["clips"])
-        end = min(end, total)
+        end = min(tref(t.get("end", start + 2.5), plan["clips"]), total)
         if end - start < 0.1:
             continue
         sp = t.get("style", preset)
-        if "image" in t:  # any PNG graphic: sticker, doodle, fake search screen, tier list, logo
-            from PIL import Image as _I
-            img = _I.open(t["image"]).convert("RGBA")
-            sc = float(t.get("scale", 1.0))
-            if sc != 1.0:
-                img = img.resize((max(1, int(img.width * sc)), max(1, int(img.height * sc))))
-            y = t.get("y", 0.5)
-            role = t.get("role", "label")
-            t = dict(t, text=t.get("text", os.path.basename(t["image"])))
-        elif "block" in t:
-            parts = [(textcard.style_for(styles, sp, p["role"], p.get("override")), p["text"]) for p in t["block"]]
-            img = textcard.render_block(parts, gap=t.get("gap", 0))
-            y = t.get("y", textcard.style_for(styles, sp, t["block"][0]["role"]).get("y", 0.3) + 0.04)
-            role = t["block"][0]["role"]
-        else:
-            st = textcard.style_for(styles, sp, t["role"], t.get("override"))
-            img = textcard.render(t["text"], st)
-            y = t.get("y", st.get("y", 0.3))
-            role = t["role"]
-            t = dict(t, x=t.get("x", st.get("x", 0.5)))
-        if img.width > W - 40:  # keep inside frame
-            r = (W - 40) / img.width
-            img = img.resize((int(img.width * r), int(img.height * r)))
-        x = t.get("x", 0.5)
-        p = os.path.join(tmpdir, f"txt_{k:03d}.png")
-        img.save(p)
-        cards.append({"png": p, "start": start, "end": end, "cx": x * W, "cy": y * H,
-                      "w": img.width, "h": img.height, "anim": t.get("anim", "pop" if role in ("title", "dish", "end_title") else "fade"),
-                      "role": role, "image": "image" in t, "text": t.get("text") or " / ".join(p_["text"] for p_ in t.get("block", []))})
-    check_collisions(cards)
+        img, role, y_def, info = make_card(t, sp, styles)
+        c = place_card(img, t, role, y_def, info, k, tmpdir, start, end)
+        c["k"], c["sp"] = k, sp
+        cards.append(c)
     return cards
+
+
+def contrast_autofix(plan, cards, styles, tmpdir):
+    """Look at the graded frame behind every light-coloured text. If the background is
+    bright/busy there, re-render the text with a stronger shadow, and if still weak, with a
+    soft dark pill behind it. Prints every fix (no silent changes)."""
+    from PIL import Image, ImageStat
+    cache = {}
+    fixed = 0
+    for c in cards:
+        if c["image"] or c["role"] == "watermark" or c.get("has_bg") or c["item"].get("no_autofix"):
+            continue
+        col = (c.get("text_color") or "#FFFFFF").lstrip("#")
+        tl = (0.299 * int(col[0:2], 16) + 0.587 * int(col[2:4], 16) + 0.114 * int(col[4:6], 16)) / 255
+        if c["item"].get("block"):
+            tl = 1.0  # blocks are light text in every preset
+        if tl < 0.6:
+            continue
+        mt = round(c["start"] + min(0.5, (c["end"] - c["start"]) / 2), 1)
+        if mt not in cache:
+            try:
+                cache[mt] = graded_frame(plan, mt, tmpdir)
+            except (SystemExit, Exception):
+                cache[mt] = None  # missing/broken source: lint reports it
+        fr = cache[mt]
+        if fr is None:
+            continue
+        x0, y0, x1, y1 = [int(v) for v in c["box"]]
+        x0, y0, x1, y1 = max(0, x0 - 10), max(0, y0 - 10), min(W, x1 + 10), min(H, y1 + 10)
+        if x1 - x0 < 4 or y1 - y0 < 4:
+            continue
+        reg = fr.crop((x0, y0, x1, y1)).convert("L")
+        st = ImageStat.Stat(reg)
+        mean = st.mean[0] / 255
+        hist = reg.histogram()
+        bright = sum(hist[200:]) / max(1, sum(hist))
+        c["bg_luma"] = round(mean, 2)
+        level = None
+        if mean > 0.72 or bright > 0.35:
+            level = "pill"
+        elif mean > 0.58 or bright > 0.18:
+            level = "shadow"
+        if not level:
+            continue
+        fix = {"shadow": [0, 3, 16, 0.95, "#000000"]}
+        if level == "pill":
+            fix["bg"] = ["#000000", 0.34, 26, 22]
+        img, role, y_def, info = make_card(c["item"], c["sp"], styles, fix)
+        nc = place_card(img, c["item"], role, y_def, info, c["k"], tmpdir, c["start"], c["end"])
+        nc.update({"k": c["k"], "sp": c["sp"], "bg_luma": c["bg_luma"], "autofix": level})
+        c.clear(); c.update(nc)
+        fixed += 1
+        print(f"  auto-fix chữ khó đọc (nền sáng {mean:.2f}) -> {'nền mờ' if level == 'pill' else 'bóng đậm'}: '{c['text'][:40]}'")
+    return fixed
 
 
 def check_collisions(cards):
@@ -453,6 +608,15 @@ def auto_sfx(plan, cards):
             ev.append({"name": "whoosh", "at": max(0, c["_start"] - 0.12), "gain_db": -13})
         if c.get("move") == "punch":
             ev.append({"name": "boom", "at": c["_start"], "gain_db": -16})
+        mfx = c.get("meme_fx")
+        if mfx == "freeze_zoom":
+            ev.append({"name": "record_scratch", "at": c["_start"] + c["_dur"] * 0.45 - 0.05, "gain_db": -9})
+        elif mfx == "dramatic_zoom":
+            ev.append({"name": "vine_boom", "at": c["_start"], "gain_db": -8})
+        elif mfx == "shake":
+            ev.append({"name": "boom", "at": c["_start"], "gain_db": -12})
+        elif mfx == "bw":
+            ev.append({"name": "sad_trombone", "at": c["_start"], "gain_db": -12})
     return ev
 
 
@@ -474,6 +638,9 @@ def main():
     ap.add_argument("--only-segments", action="store_true")
     ap.add_argument("--keep-temp", action="store_true")
     ap.add_argument("--draft", action="store_true", help="fast low-quality render for checking timing")
+    ap.add_argument("--force", action="store_true", help="render even if the lint gate FAILs (only when the user accepts it)")
+    ap.add_argument("--lint-only", action="store_true", help="run the pre-render checks and stop")
+    ap.add_argument("--no-autofix", action="store_true", help="do not auto-fix low-contrast text")
     ap.add_argument("--no-music", action="store_true",
                     help="cut to the music's beat but leave the music out (add the trending sound inside the TikTok app)")
     a = ap.parse_args()
@@ -497,12 +664,37 @@ def main():
     tmpdir = tempfile.mkdtemp(prefix="tfe_", dir=plan_dir)
     try:
         cards = build_cards(plan, styles, tmpdir, total)
+        if not a.no_autofix and plan.get("autofix", True):
+            contrast_autofix(plan, cards, styles, tmpdir)
+        import lint
+        mw = []
+        for t in plan.get("texts", []):
+            if "meme" in t:
+                mi = meme_info(t["meme"]) or {}
+                ms = tref(t.get("start", 0), plan["clips"])
+                me = tref(t["end"], plan["clips"]) if "end" in t else ms + float(t.get("dur", mi.get("dur", 1.5)))
+                if t.get("mode", "greenscreen" if mi.get("green") else "pip") == "greenscreen":
+                    off = (t.get("y", 0.5) - 0.5) * H
+                    mw.append((ms, me, 0.32 * H + off, 0.46 * H + off, t["meme"]))
+                else:
+                    sc = float(t.get("scale", 0.42)); cy = t.get("y", 0.6) * H
+                    mw.append((ms, me, cy - sc * H / 2, cy + sc * H / 2, t["meme"]))
+        plan["_meme_windows"] = mw
+        fails, warns = lint.lint(plan, styles, cards)
+        lint.report(fails, warns, "LINT (trước khi render)")
+        if a.lint_only:
+            raise SystemExit(1 if fails else 0)
+        if fails and not a.force:
+            if a.preview:
+                print("  (preview vẫn xuất để xem lỗi)")
+                preview(plan, cards, out, tmpdir)
+            raise SystemExit("DỪNG: sửa các lỗi [FAIL] trong plan rồi chạy lại (hoặc --force nếu sếp chấp nhận).")
         if a.preview:
             preview(plan, cards, out, tmpdir)
             return
         segs = []
         for i, c in enumerate(plan["clips"]):
-            print(f"  seg {i:02d} {c['_start']:6.2f}s +{c['_dur']:.2f}s  {c.get('layout') or os.path.basename(c['src'])}", flush=True)
+            print(f"  seg {i:02d} {c['_start']:6.2f}s +{c['_dur']:.2f}s  {c.get('layout') or ('meme:' + c['meme'] if c.get('meme') else os.path.basename(c['src']))}", flush=True)
             segs.append(make_segment(c, i, plan, tmpdir, crf=26 if a.draft else 16))
         lst = os.path.join(tmpdir, "list.txt")
         with open(lst, "w", encoding="utf-8") as f:
@@ -519,7 +711,38 @@ def main():
         for c in cards:
             cmd += ["-loop", "1", "-framerate", str(FPS), "-t", f"{c['end']-c['start']+0.05:.3f}", "-i", c["png"]]
         nin = 1 + len(cards)
-        fc = ["[0:v]null[base]"]
+        fc = ["[0:v]null[base0]"]
+        last = "[base0]"
+        meme_audio = []
+        for mk, t in enumerate(x for x in plan.get("texts", []) if "meme" in x):
+            mi = meme_info(t["meme"])
+            st_ = tref(t.get("start", 0), plan["clips"])
+            md = float(t.get("dur", mi.get("dur", 1.5)))
+            en_ = min(total, tref(t["end"], plan["clips"]) if "end" in t else st_ + md)
+            cmd += ["-t", f"{en_-st_+0.05:.3f}", "-i", mi["file"]]
+            ii = nin; nin += 1
+            mode = t.get("mode", "greenscreen" if mi.get("green") else "pip")
+            ch = f"[{ii}:v]setpts=PTS-STARTPTS,fps={FPS},format=rgba"
+            if mi.get("green"):
+                ch += ",colorkey=0x00FF00:0.32:0.08"
+            if mode == "pip":
+                sc = float(t.get("scale", 0.42))
+                ch += f",scale={int(W*sc)}:-2,pad=iw+12:ih+12:6:6:white@1"
+                x_, y_ = t.get("x", 0.72), t.get("y", 0.6)
+                pos = f"x='{x_*W:.0f}-w/2':y='{y_*H:.0f}-h/2'"
+            else:
+                sc = float(t.get("scale", 1.0))
+                ch += f",scale={int(W*sc)}:{int(H*sc)}:force_original_aspect_ratio=decrease"
+                pos = f"x='{t.get('x', 0.5)*W:.0f}-w/2':y='{t.get('y', 0.5)*H:.0f}-h/2'"
+            fc.append(ch + f",setpts=PTS+{st_:.3f}/TB[mm{mk}]")
+            fc.append(f"{last}[mm{mk}]overlay={pos}:eof_action=pass:enable='between(t,{st_:.3f},{en_:.3f})'[mo{mk}]")
+            last = f"[mo{mk}]"
+            if probe(mi["file"])["has_audio"] and not t.get("mute"):
+                ms = int(st_ * 1000)
+                fc.append(f"[{ii}:a]aresample=48000,aformat=channel_layouts=stereo,volume={db(t.get('audio_db', -2))},"
+                          f"atrim=duration={en_-st_:.3f},adelay={ms}|{ms}[ma{mk}]")
+                meme_audio.append(f"[ma{mk}]")
+        fc.append(f"{last}null[base]")
         vparts, vlast = overlay_graph(cards, 1)
         fc += vparts
         fc.append(f"{vlast}trim=duration={total:.3f},setpts=PTS-STARTPTS[vout]")
@@ -530,6 +753,7 @@ def main():
         if a.no_music:
             clip_gain = plan.get("clip_audio_db_nomusic", -6)
         fc.append(f"[0:a]volume={db(clip_gain)}[nat]"); mix.append("[nat]")
+        mix += meme_audio
         vo = plan.get("voiceover")
         if has_music:
             cmd += ["-ss", str(music.get("start", 0)), "-i", music["src"]]
@@ -590,6 +814,14 @@ def main():
             os.replace(out + ".part.mp4", out)
         write_manifest(plan, cards, total, out)
         print("done ->", os.path.abspath(out), "" if a.draft else f"(master: {os.path.basename(master)})")
+        if not a.draft:
+            import qc
+            ok = qc.run_qc(out)
+            if not ok:
+                bad = os.path.splitext(out)[0] + "_QC_FAILED.mp4"
+                os.replace(out, bad)
+                os.replace(out + ".manifest.json", bad + ".manifest.json")
+                raise SystemExit(f"QC FAIL -> đã đổi tên thành {os.path.basename(bad)}. KHÔNG gửi file này; sửa rồi render lại.")
     finally:
         if not a.keep_temp:
             shutil.rmtree(tmpdir, ignore_errors=True)
@@ -598,9 +830,37 @@ def main():
 def write_manifest(plan, cards, total, out):
     man = {"duration": total, "style": plan.get("style"), "grade": plan.get("grade"),
            "cuts": [c["_start"] for c in plan["clips"]],
-           "texts": [{k: c[k] for k in ("start", "end", "cx", "cy", "w", "h", "role", "text", "anim")} for c in cards]}
+           "clips": [{k: c.get(k) for k in ("src", "in", "speed", "focus", "_start", "_dur", "layout", "meme", "meme_fx")}
+                     for c in plan["clips"]],
+           "grade_ok_none": plan.get("grade_ok_none", False),
+           "texts": [{**{k: c.get(k) for k in ("start", "end", "cx", "cy", "w", "h", "role", "text", "anim", "box", "autofix")}}
+                     for c in cards]}
     with open(out + ".manifest.json", "w", encoding="utf-8") as f:
         json.dump(man, f, ensure_ascii=False, indent=1)
+
+
+def graded_frame(plan, mt, tmpdir):
+    """the graded 1080x1920 frame (no text) that will be on screen at timeline time mt"""
+    from PIL import Image
+    clip = next((c for c in plan["clips"] if c["_start"] <= mt < c["_start"] + c["_dur"]), plan["clips"][-1])
+    if clip.get("layout"):
+        first = clip["srcs"][0]
+        clip = dict(clip, **(first if isinstance(first, dict) else {"src": first}))
+    if clip.get("meme"):
+        clip = dict(clip, src=meme_path(clip["meme"]))
+    info = probe(clip["src"])
+    st = float(clip.get("in", 0)) + (mt - clip["_start"]) * float(clip.get("speed", 1))
+    st = min(st, max(0, info["dur"] - 0.05)) if info["dur"] else st
+    gname = clip.get("grade") or plan.get("grade", "appetite_warm")
+    grade = GRADES.get(gname, gname)
+    focus = clip.get("focus", [0.5, 0.5])
+    vf = ([HDR_TONEMAP] if info.get("hdr") else []) + [
+        f"scale={W}:{H}:force_original_aspect_ratio=increase", f"crop={W}:{H}:(iw-{W})*{focus[0]}:(ih-{H})*{focus[1]}", grade]
+    fr = os.path.join(tmpdir, f"gf_{mt:07.2f}.png")
+    cmd = ["ffmpeg", "-nostdin", "-y", "-v", "error"] + ([] if info["is_image"] else ["-ss", f"{max(0, st):.3f}"]) + \
+          ["-i", clip["src"], "-frames:v", "1", "-vf", ",".join(vf), fr]
+    run(cmd)
+    return Image.open(fr).convert("RGB")
 
 
 def preview(plan, cards, out, tmpdir):
@@ -610,22 +870,7 @@ def preview(plan, cards, out, tmpdir):
     os.makedirs(pdir, exist_ok=True)
     moments = sorted({round(c["start"] + min(0.6, (c["end"] - c["start"]) / 2), 2) for c in cards if c["role"] != "watermark"})
     for mt in moments:
-        clip = next((c for c in plan["clips"] if c["_start"] <= mt < c["_start"] + c["_dur"]), plan["clips"][-1])
-        if clip.get("layout"):
-            first = clip["srcs"][0]
-            clip = dict(clip, **(first if isinstance(first, dict) else {"src": first}))
-        info = probe(clip["src"])
-        st = float(clip.get("in", 0)) + (mt - clip["_start"]) * float(clip.get("speed", 1))
-        gname = clip.get("grade") or plan.get("grade", "appetite_warm")
-        grade = GRADES.get(gname, gname)
-        focus = clip.get("focus", [0.5, 0.5])
-        vf = ([HDR_TONEMAP] if info.get("hdr") else []) + [
-            f"scale={W}:{H}:force_original_aspect_ratio=increase", f"crop={W}:{H}:(iw-{W})*{focus[0]}:(ih-{H})*{focus[1]}", grade]
-        fr = os.path.join(tmpdir, "f.png")
-        cmd = ["ffmpeg", "-nostdin", "-y", "-v", "error"] + ([] if info["is_image"] else ["-ss", f"{max(0, st):.3f}"]) + \
-              ["-i", clip["src"], "-frames:v", "1", "-vf", ",".join(vf), fr]
-        run(cmd)
-        im = Image.open(fr).convert("RGBA")
+        im = graded_frame(plan, mt, tmpdir).convert("RGBA")
         for c in cards:
             if c["start"] <= mt <= c["end"]:
                 card = Image.open(c["png"])

@@ -14,6 +14,8 @@ can have the TikTok "sound design" layer without downloading anything:
   sizzle   - 2 s pan sizzle bed (layer under BBQ / hotpot shots, low volume)
   kaching  - cash register for cheap prices ('binh dan', 'hat de')
   boing    - springy pop for stickers / labels
+  meme set - vine_boom, record_scratch, sad_trombone, bonk, airhorn, dun_dun_dun,
+             slide_down, slide_up, crickets, drumroll, tada (all synthesised, no copyright)
 
   python make_sfx.py --out ~/.cache/tiktok-food-review-edit/sfx
 Real recorded SFX (CapCut library, Epidemic, freesound CC0) sound better;
@@ -177,7 +179,140 @@ def boing(d=0.45):
     return out
 
 
-KIT = {"kaching": kaching, "boing": boing, "whoosh": whoosh, "swoosh_s": lambda: whoosh(0.28, 4), "pop": pop, "ding": ding, "sparkle": sparkle,
+def vine_boom(d=1.4):
+    """deep meme boom with a short room tail"""
+    n = int(SR * d)
+    dry = boom(0.9)
+    out = [0.0] * n
+    for i, v in enumerate(dry):
+        out[i] += 1.2 * math.tanh(2.2 * v)
+    for dly, g in ((int(0.045 * SR), 0.35), (int(0.09 * SR), 0.22), (int(0.16 * SR), 0.12)):
+        for i, v in enumerate(dry):
+            if i + dly < n:
+                out[i + dly] += g * v
+    return out
+
+
+def record_scratch(d=0.7, seed=21):
+    n = int(SR * d)
+    r = random.Random(seed)
+    out, ph = [], 0
+    for i in range(n):
+        t = i / SR
+        f = 900 + 700 * math.sin(2 * math.pi * 7 * t) - 600 * t
+        ph += 2 * math.pi * f / SR
+        out.append((0.55 * math.sin(ph) + 0.45 * r.uniform(-1, 1)) * math.exp(-t * 2.2) * min(1, i / 40))
+    return lowpass(out, lambda _: 5000)
+
+
+def sad_trombone(d=2.2):
+    notes = [(392, 0.45), (370, 0.45), (349, 0.45), (330, 0.85)]
+    out = []
+    for f0, dur in notes:
+        m = int(SR * dur)
+        ph = 0
+        for i in range(m):
+            t = i / SR
+            f = f0 * (1 - (0.03 * t / dur if dur > 0.6 else 0)) * (1 + 0.012 * math.sin(2 * math.pi * 6 * t))
+            ph += 2 * math.pi * f / SR
+            v = sum(math.sin(k * ph) / k ** 1.3 for k in range(1, 7))
+            out.append(v * min(1, i / 300, (m - i) / 600))
+    return out
+
+
+def bonk(d=0.35):
+    n = int(SR * d)
+    out, ph = [], 0
+    for i in range(n):
+        t = i / SR
+        f = 520 * math.exp(-t * 6) + 180
+        ph += 2 * math.pi * f / SR
+        out.append((math.sin(ph) + 0.4 * math.sin(2.7 * ph)) * math.exp(-t * 14))
+    return out
+
+
+def airhorn(d=1.1):
+    n = int(SR * d)
+    out = []
+    for i in range(n):
+        t = i / SR
+        v = 0.0
+        for f in (466, 470, 554, 700):
+            ph = 2 * math.pi * f * t
+            v += (2 * ((ph / (2 * math.pi)) % 1) - 1) * 0.25  # saw
+        gate = 1 if (t < 0.28 or 0.36 < t) else 0.05
+        out.append(math.tanh(1.4 * v) * gate * min(1, i / 200, (n - i) / 2000))
+    return lowpass(out, lambda _: 4200)
+
+
+def dun_dun_dun(d=2.0):
+    out = []
+    for f0, dur in ((196, 0.35), (185, 0.35), (147, 1.3)):
+        m = int(SR * dur)
+        for i in range(m):
+            t = i / SR
+            v = sum(math.sin(2 * math.pi * f0 * k * t) / k for k in range(1, 6))
+            out.append(math.tanh(1.2 * v) * math.exp(-t * (1.2 if dur > 1 else 5)) * min(1, i / 100))
+    return out
+
+
+def slide_whistle(d=0.9, up=False):
+    n = int(SR * d)
+    out, ph = [], 0
+    for i in range(n):
+        p = i / n
+        f = (500 + 1500 * p) if up else (2000 - 1500 * p)
+        ph += 2 * math.pi * f / SR
+        out.append(math.sin(ph) * min(1, i / 300, (n - i) / 600))
+    return out
+
+
+def crickets(d=2.5, seed=30):
+    n = int(SR * d)
+    out = [0.0] * n
+    r = random.Random(seed)
+    t0 = 0.1
+    while t0 < d - 0.3:
+        for c in range(3):
+            st = int((t0 + c * 0.055) * SR)
+            for i in range(st, min(n, st + int(0.035 * SR))):
+                t = (i - st) / SR
+                out[i] += math.sin(2 * math.pi * 4400 * t) * math.sin(math.pi * t / 0.035) * 0.6
+        t0 += r.uniform(0.55, 0.8)
+    return out
+
+
+def drumroll(d=1.6, seed=40):
+    n = int(SR * d)
+    out = [0.0] * n
+    r = random.Random(seed)
+    step = int(0.034 * SR)
+    for st in range(0, n - step, step):
+        g = 0.35 + 0.65 * st / n
+        for i in range(st, st + step):
+            t = (i - st) / SR
+            out[i] += r.uniform(-1, 1) * math.exp(-t * 60) * g
+    hit = int((d - 0.25) * SR)
+    for i in range(hit, n):
+        t = (i - hit) / SR
+        out[i] += (r.uniform(-1, 1) * 0.6 + math.sin(2 * math.pi * 70 * t)) * math.exp(-t * 9)
+    return lowpass(out, lambda _: 7000)
+
+
+def tada(d=1.4):
+    n = int(SR * d)
+    out = [0.0] * n
+    for st_s, fs in ((0.0, (523, 659)), (0.14, (784, 1047, 1319))):
+        st = int(st_s * SR)
+        for i in range(st, n):
+            t = (i - st) / SR
+            out[i] += sum(math.sin(2 * math.pi * f * t) * 0.3 * math.exp(-t * 2.2) for f in fs)
+    return out
+
+
+KIT = {"vine_boom": vine_boom, "record_scratch": record_scratch, "sad_trombone": sad_trombone, "bonk": bonk,
+       "airhorn": airhorn, "dun_dun_dun": dun_dun_dun, "slide_down": slide_whistle,
+       "slide_up": lambda: slide_whistle(0.9, True), "crickets": crickets, "drumroll": drumroll, "tada": tada, "kaching": kaching, "boing": boing, "whoosh": whoosh, "swoosh_s": lambda: whoosh(0.28, 4), "pop": pop, "ding": ding, "sparkle": sparkle,
        "boom": boom, "riser": riser, "click": click, "tick": tick, "sizzle": sizzle}
 
 if __name__ == "__main__":

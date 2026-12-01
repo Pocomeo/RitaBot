@@ -60,7 +60,7 @@
    "src": "footage/dish1_action.mp4",
    "in": 0.0,
    "beats": 3,
-   "speed": 0.7
+   "meme_fx": "dramatic_zoom"
   },
   {
    "src": "footage/dish2_overhead.mp4",
@@ -98,7 +98,7 @@
   {
    "src": "footage/reaction_bite.mp4",
    "in": 0.0,
-   "beats": 3
+   "beats": 4
   },
   {
    "src": "footage/cta_table.mp4",
@@ -126,7 +126,7 @@
     },
     {
      "role": "subtitle",
-     "text": "Lẩu Trùng Khánh chuẩn vị\nđang hot tại Quận 10"
+     "text": "Lẩu Trùng Khánh của anh chủ người Trung,\ntui ghé thử coi có đúng lời đồn"
     }
    ],
    "start": 0,
@@ -141,9 +141,9 @@
   },
   {
    "role": "caption",
-   "text": "{TÊN MÓN 1} chuẩn vị,\nnước dùng đậm đà thơm lừng",
+   "text": "{TÊN MÓN 1} chuẩn vị,\nnước dùng thơm lừng",
    "start": "c6",
-   "end": "c8e"
+   "end": "c7e"
   },
   {
    "role": "caption",
@@ -152,14 +152,18 @@
    "end": "c11e"
   },
   {
+   "meme": "het_cuu",
+   "start": "c8+0.2"
+  },
+  {
    "role": "caption",
    "text": "{TÊN MÓN 3} ngon nèee",
    "start": "c12",
    "end": "c13e"
   },
   {
-   "role": "caption",
-   "text": "Nước chấm nhiều loại,\n{refill miễn phí}",
+   "role": "minus",
+   "text": "Tối cuối tuần lên món {hơi lâu},\nđi trước 6h30 là khỏi chờ",
    "start": "c14",
    "end": "c15e"
   },
@@ -185,5 +189,6 @@
   }
  ],
  "_note": "House rule: no background music in the export (user adds the sound in TikTok). music.src is only used for the beat grid; set music.mix true if the user asks for music baked in.",
- "auto_sfx": "cyhub"
+ "auto_sfx": "cyhub",
+ "account": "business"
 }

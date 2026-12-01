@@ -38,6 +38,46 @@ def find_font(name):
     return None
 
 
+def resolve_font(st, name=None):
+    """-> (path actually used, note). note is '' when the intended font was found."""
+    name = name or st.get("font")
+    path = find_font(name) if name else None
+    if path:
+        return path, ""
+    if st.get("fallback") and find_font(st["fallback"]):
+        return find_font(st["fallback"]), f"font '{name}' not installed -> fallback '{st['fallback']}'"
+    return find_font("BeVietnamPro-Bold.ttf"), f"font '{name}' not installed -> emergency fallback BeVietnamPro-Bold"
+
+
+_cmap_cache = {}
+
+
+def missing_glyphs(text, st):
+    """characters of `text` the resolved font cannot draw (would show as tofu boxes)"""
+    try:
+        from fontTools.ttLib import TTFont
+    except ImportError:
+        return None  # cannot check
+    path, _ = resolve_font(st)
+    if path not in _cmap_cache:
+        _cmap_cache[path] = set(TTFont(path, fontNumber=0, lazy=True).getBestCmap().keys())
+    cmap = _cmap_cache[path]
+    t = unicodedata.normalize("NFC", text)
+    for k in ICONS:
+        t = t.replace(k, "")
+    if st.get("upper"):
+        t = t.upper()
+    bad = sorted({c for c in t if c not in "{}\n\r\t " and ord(c) not in cmap})
+    if st.get("first_letter_font") and t.strip():
+        p2 = find_font(st["first_letter_font"])
+        if p2:
+            if p2 not in _cmap_cache:
+                _cmap_cache[p2] = set(TTFont(p2, lazy=True).getBestCmap().keys())
+            if ord(t.strip()[0]) not in _cmap_cache[p2]:
+                bad.append(t.strip()[0])
+    return bad
+
+
 def load_font(st, size=None, name=None):
     name = name or st.get("font")
     path = find_font(name) if name else None
@@ -153,6 +193,22 @@ def layout(tokens, font, st):
             continue
         cur += wd; cur_w += ww
     lines.append(cur)
+    # balance: if the last line is much shorter than the others, re-wrap narrower
+    # (same number of lines, more even widths) - looks centred and intentional
+    if len(lines) >= 2 and not any(t[0] == "br" for t in tokens) and not st.get("_balanced"):
+        widths = [sum(adv(t) for t in ln) for ln in lines]
+        if widths[-1] < 0.55 * max(widths):
+            n = len(lines)
+            lo, hi = max(widths) * 0.5, max_w
+            best = lines
+            for _ in range(14):
+                mid = (lo + hi) / 2
+                trial, _a = layout(tokens, font, dict(st, max_w=mid, _balanced=True))
+                if len(trial) <= n:
+                    best, hi = trial, mid
+                else:
+                    lo = mid
+            lines = best
     return lines, adv
 
 
@@ -317,10 +373,13 @@ def render(text, st, scale=1.0, seed=7):
     if st.get("opacity", 1) < 1:
         a = out.split()[3].point(lambda v: int(v * st["opacity"]))
         out.putalpha(a)
+    out.info["lines"] = len(lines)
     bb = out.getbbox()
     if bb:
         m = int(8 + (sh[2] * 2 if sh else 0))
+        n = out.info["lines"]
         out = out.crop((max(0, bb[0] - m), max(0, bb[1] - m), min(out.width, bb[2] + m), min(out.height, bb[3] + m)))
+        out.info["lines"] = n
     return out
 
 
@@ -346,7 +405,14 @@ def render_block(parts, gap=0.0):
     out = Image.new("RGBA", (W, max(y, 1)), (0, 0, 0, 0))
     for (im, st), yy in zip(imgs, ys):
         out.alpha_composite(im, ((W - im.width) // 2, yy))
+    out.info["lines"] = [im.info.get("lines", 1) for im, _ in imgs]
     return out
+
+
+def visual_box(img, thr=250):
+    """bbox of the solid glyph pixels (ignores the soft shadow halo)"""
+    a = img.split()[3].point(lambda v: 255 if v >= thr else 0)
+    return a.getbbox() or (0, 0, img.width, img.height)
 
 
 def load_styles(path=None):

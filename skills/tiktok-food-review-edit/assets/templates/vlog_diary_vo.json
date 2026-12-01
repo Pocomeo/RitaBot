@@ -42,13 +42,13 @@
   {
    "src": "footage/storefront.mp4",
    "in": 0.0,
-   "beats": 2,
+   "beats": 4,
    "section": true
   },
   {
    "src": "footage/kitchen.mp4",
    "in": 0.0,
-   "beats": 2,
+   "beats": 4,
    "section": true
   },
   {
@@ -96,7 +96,7 @@
   {
    "src": "footage/space.mp4",
    "in": 0.0,
-   "beats": 2,
+   "beats": 4,
    "section": true
   },
   {
@@ -116,7 +116,7 @@
     },
     {
      "role": "subtitle",
-     "text": "ngon ngon      quận 3"
+     "text": "ngon ngon · quận 3"
     }
    ],
    "start": 0,
@@ -126,8 +126,14 @@
   },
   {
    "role": "caption",
-   "text": "tui không phải người lớn lên ở Sài Gòn\nnên thật sự cái hương vị ở đây…",
+   "text": "tui không lớn lên ở Sài Gòn",
    "start": "c4",
+   "end": "c4e"
+  },
+  {
+   "role": "caption",
+   "text": "nên vị hủ tiếu ở đây lạ lắm",
+   "start": "c5",
    "end": "c5e"
   },
   {
@@ -140,6 +146,12 @@
    "role": "dish_desc",
    "text": "có sốt trộn + {tóp mỡ} ăn chung rất là cuốn",
    "start": "c6",
+   "end": "c7e"
+  },
+  {
+   "role": "dish_desc",
+   "text": "cá ngọt và tươi, không tanh",
+   "start": "c8",
    "end": "c8e"
   },
   {
@@ -150,25 +162,25 @@
   },
   {
    "role": "dish_desc",
-   "text": "có phần nước dùng {cay cay thơm thơm}",
+   "text": "cay kiểu {cay tê tê}, kích thích vị giác",
    "start": "c9",
-   "end": "c11e"
-  },
-  {
-   "role": "dish",
-   "text": "sủi cảo",
-   "start": "c12",
-   "end": "c13e"
+   "end": "c10e"
   },
   {
    "role": "dish_desc",
-   "text": "nhân đầy, {cắn là thấy tôm}",
+   "text": "người không ăn cay vẫn ăn được",
+   "start": "c11",
+   "end": "c11e"
+  },
+  {
+   "role": "minus",
+   "text": "nói thiệt là giờ trưa {hơi chật},\nđi nhóm đông hơi khó ngồi",
    "start": "c12",
    "end": "c13e"
   },
   {
    "role": "caption",
-   "text": "và dù cho quán có đông khách…",
+   "text": "mà dù quán đông, món vẫn ra đều",
    "start": "c14",
    "end": "c14e"
   },

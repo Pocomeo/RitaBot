@@ -105,3 +105,29 @@ python scripts/qc.py quan_xiaoge.mp4
 ```
 Cảnh báo cần xử lý: `! texts overlap` (2 chữ đè nhau), `! ... leaves the safe zone`,
 `! clip N ... is shorter than needed` (giảm beats hoặc lùi `in`).
+
+## Trường mới (kiểm soát, meme, review khách quan)
+```jsonc
+{
+  "account": "business",          // tài khoản doanh nghiệp: lint nhắc meme chưa rõ bản quyền
+  "honest_review": true,          // mặc định true: BẮT BUỘC có 1 ý chê nhẹ (role "minus" hoặc "tone": "minus")
+  "client_rules": true,           // từ cấm CY HUB (rá, me nu, giữ chỗ, dép lào, số điện thoại...)
+  "autofix": true,                // tự tăng bóng/nền mờ cho chữ trên nền sáng
+  "grade_ok_none": false,         // chỉ true khi sếp muốn KHÔNG chỉnh màu
+  "no_end_card": false,
+  "clips": [
+    {"src": "a.mp4", "beats": 3, "meme_fx": "freeze_zoom"},     // freeze_zoom | dramatic_zoom | shake | bw (+ SFX tự gắn)
+    {"meme": "id_trong_thu_vien", "dur": 1.6, "audio_db": 0}      // meme cắt ngang toàn màn hình (không dùng meme phông xanh ở đây)
+  ],
+  "texts": [
+    {"role": "minus", "text": "Điểm trừ nhỏ: giờ trưa lên món {hơi lâu}", "start": "c12", "end": "c13e"},
+    {"meme": "choi_oi", "start": "c6+0.2"},                                  // thẻ phông xanh đè lên cảnh
+    {"meme": "id", "mode": "pip", "x": 0.72, "y": 0.62, "scale": 0.42, "start": 8.0},
+    {"role": "pov", "text": "POV: rủ đứa bạn kén ăn đi ăn lẩu", "start": 0, "end": "c1e"},
+    {"role": "stamp", "text": "10/10", "start": "c9", "end": "c9e", "x": 0.7, "y": 0.45},
+    {"role": "meme_top", "text": "KHI MÓN RA BÀN", "start": "c3", "end": "c3e"}
+  ]
+}
+```
+Lệnh: `--lint-only` (chỉ kiểm), `--force` (render dù lint FAIL — chỉ khi sếp chấp nhận), `--no-autofix`.
+Làm hàng loạt: `python scripts/batch.py plans/*.json --lint-only` rồi `python scripts/batch.py plans/*.json`.

@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+"""Pre-render gate: catches the small mistakes BEFORE a single frame is rendered.
+
+render.py runs this automatically and stops on any FAIL (override only with --force
+when the user explicitly accepts the problem).  Stand-alone:
+
+  python lint.py plan.json
+
+FAIL (blocking)                                   WARN (fix unless there is a reason)
+- missing glyph / emoji -> tofu boxes             - ad-speak / slogan phrases
+- font file not installed / fallback used         - too many superlatives or "!!!"
+- system default font (Arial, DejaVu...)          - more than one {keyword} per caption
+- banned client words, phone numbers              - captions at different heights
+- grade missing or "none"                         - spacing/punctuation hygiene
+- source file missing, unknown preset/role        - same footage reused
+- text overlaps / outside safe zone               - reading time a bit short
+- caption > 2 lines, title > 2 lines
+- no hook text in the first 0.3 s, no end card
+- review with no honest "minus" point (honest_review)
+- text far too short to read (< 60% of needed)
+"""
+import json, os, re, sys, unicodedata
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import textcard  # noqa: E402
+
+W, H = 1080, 1920
+SYSTEM_FONTS = ("dejavu", "arial", "roboto", "liberation", "freesans", "helvetica", "times", "calibri", "segoe")
+
+# house rules (client + TikTok policy). (pattern, replacement hint)
+BANNED = [
+    (r"(?<!đánh )(?<!định )\bgiá\b(?! trị)", "viết 'rá'"), (r"\bmenu\b", "viết 'me nu'"), (r"đặt\s*bàn", "viết 'giữ chỗ'"),
+    (r"\bzalo\b", "viết 'dép lào'"), (r"\brượu\b", "bỏ"), (r"\bsoju\b", "bỏ"), (r"giải\s*phẫu", "bỏ"),
+    (r"phẫu\s*thuật", "bỏ (spa)"), (r"\bhotline\b", "bỏ, không hiện số"),
+    (r"(?<!\d)(?:0|\+84)\d{2,3}[\s.\-]?\d{3}[\s.\-]?\d{3,4}(?!\d)", "số điện thoại: bỏ"),
+    (r"chữa\s*(khỏi|dứt|trị dứt)|trị\s*dứt|vĩnh\s*viễn|100%\s*hiệu\s*quả|cam\s*kết\s*(khỏi|hiệu)", "claim y tế/spa: bỏ"),
+]
+# phrases that read like an ad, not like a friend talking (see caption-copywriting.md)
+AD_SPEAK = [
+    "tuyệt vời", "hoàn hảo", "đẳng cấp", "không thể bỏ lỡ", "không thể bỏ qua", "hãy đến ngay", "nhanh tay",
+    "chất lượng hàng đầu", "hàng đầu", "số 1", "số một", "tốt nhất", "đỉnh cao", "trải nghiệm tuyệt",
+    "mang đến", "mang lại cho bạn", "quý khách", "đội ngũ chuyên nghiệp", "uy tín", "giá cả phải chăng",
+    "đa dạng phong phú", "thực đơn phong phú", "không gian sang trọng", "phục vụ tận tình", "chu đáo",
+    "hương vị khó quên", "đậm đà khó cưỡng", "ngất ngây", "đốn tim", "ghé ngay", "còn chờ gì nữa",
+    "đảm bảo", "cam kết", "100%", "siêu phẩm", "thiên đường", "bậc nhất", "tuyệt hảo",
+]
+MINUS_MARKERS = ["hơi ", "điểm trừ", "tiếc là", "chỉ tiếc", "nói thiệt", "nói thật", "nhược", "chưa ", "không được",
+                 "hơi lâu", "phải chờ", "phải đợi", "chật", "ồn", "nóng", "mặn", "ngọt quá", "ít", "khó tìm",
+                 "khó gửi xe", "nên đi sớm", "nên tránh", "lưu ý", "trừ ", "bù lại", "nhưng"]
+TEXT_ROLES_READ = ("caption", "dish", "dish_desc", "subtitle", "end_line", "minus", "pov", "bubble")
+
+
+def strip_markup(t):
+    t = re.sub(r":[a-z]+:", "", t)
+    return t.replace("{", "").replace("}", "")
+
+
+def need_seconds(text):
+    return 0.5 + len(strip_markup(text).replace("\n", " ")) / 22.0
+
+
+def lint(plan, styles, cards, clips_info=None):
+    fails, warns = [], []
+    F = fails.append
+    Wn = warns.append
+    preset = plan.get("style", "review_bold")
+    client_rules = plan.get("client_rules", True)
+
+    if preset not in styles:
+        F(f"preset '{preset}' không có trong styles.json")
+    g = plan.get("grade")
+    if not g or (g == "none" and not plan.get("grade_ok_none")):
+        F("chưa chỉnh màu: đặt 'grade' (vd appetite_warm / spa_soft). Chỉ để 'none' khi sếp yêu cầu + 'grade_ok_none': true")
+
+    # ---------- sources
+    for i, c in enumerate(plan["clips"]):
+        srcs = [c["src"]] if "src" in c else [s if isinstance(s, str) else s["src"] for s in c.get("srcs", [])]
+        if c.get("meme"):
+            continue
+        for s in srcs:
+            if not os.path.exists(s):
+                F(f"clip {i}: không thấy file '{s}'")
+    for i, c in enumerate(plan["clips"]):
+        if c.get("meme"):
+            try:
+                from meme_lib import meme_info
+                mi = meme_info(c["meme"])
+            except SystemExit:
+                mi = None
+            if not mi:
+                F(f"clip {i}: meme '{c['meme']}' không có trong thư viện (meme_lib.py list)")
+            elif mi.get("green"):
+                F(f"clip {i}: meme '{c['meme']}' là phông xanh -> dùng trong 'texts' (đè lên cảnh), không dùng làm clip")
+        if c.get("meme_fx") and c["meme_fx"] not in ("freeze_zoom", "dramatic_zoom", "shake", "bw"):
+            F(f"clip {i}: meme_fx '{c['meme_fx']}' không có (freeze_zoom | dramatic_zoom | shake | bw)")
+    for t in plan.get("texts", []):
+        if "meme" in t:
+            from meme_lib import meme_info
+            mi = meme_info(t["meme"])
+            if not mi:
+                F(f"meme '{t['meme']}' không có trong thư viện")
+            elif plan.get("account") == "business" and "tự tạo" not in mi.get("license", ""):
+                Wn(f"meme '{t['meme']}' chưa rõ bản quyền - tài khoản doanh nghiệp nên dùng thẻ meme tự tạo")
+    n_meme = sum(1 for c in plan["clips"] if c.get("meme") or c.get("meme_fx")) + sum(1 for t in plan.get("texts", []) if "meme" in t)
+    if n_meme > max(3, len(plan["clips"]) // 5):
+        Wn(f"{n_meme} meme trong 1 video - nhiều quá thành loãng, 1 meme mỗi ~10 giây là vừa")
+    seen = {}
+    for i, c in enumerate(plan["clips"]):
+        if "src" not in c:
+            continue
+        key = (c["src"], round(float(c.get("in", 0))))
+        if key in seen:
+            Wn(f"clip {i} dùng lại đúng đoạn của clip {seen[key]} ({os.path.basename(c['src'])} @ {c.get('in', 0)}s)")
+        seen[key] = i
+
+    # ---------- every text: font, glyphs, words
+    all_text = []
+    for t in plan.get("texts", []):
+        sp = t.get("style", preset)
+        parts = [(p["role"], p["text"], p.get("override")) for p in t["block"]] if "block" in t else \
+                ([(t["role"], t["text"], t.get("override"))] if "role" in t and "text" in t else [])
+        for role, txt, ov in parts:
+            if sp not in styles or role not in styles[sp]:
+                F(f"role '{role}' không có trong preset '{sp}'")
+                continue
+            st = textcard.style_for(styles, sp, role, ov)
+            path, note = textcard.resolve_font(st)
+            if note and not st.get("fallback"):
+                F(f"lỗi font: {note} ('{txt[:30]}') - chạy setup_fonts.py hoặc đổi font")
+            elif note:
+                Wn(f"{note} ('{txt[:30]}')")
+            if any(sf in os.path.basename(path).lower() for sf in SYSTEM_FONTS):
+                F(f"font mặc định hệ thống '{os.path.basename(path)}' cho '{txt[:30]}' - phải dùng font của preset")
+            miss = textcard.missing_glyphs(txt, st)
+            if miss is None:
+                Wn("thiếu fonttools nên KHÔNG kiểm được lỗi phông: pip install fonttools")
+            elif miss:
+                F(f"lỗi phông: font {os.path.basename(path)} không có ký tự {''.join(miss)!r} trong '{txt[:40]}' "
+                  f"(emoji/ký tự lạ sẽ thành ô vuông) -> bỏ ký tự hoặc dùng icon :pin: :clock: :star: :heart:")
+            if unicodedata.normalize("NFC", txt) != txt:
+                Wn(f"chữ chưa chuẩn hoá NFC (gõ dấu kiểu tổ hợp): '{txt[:30]}' - render tự sửa, nhưng nên gõ lại")
+            plain = strip_markup(txt)
+            if re.search(r"  +", plain) or re.search(r" [,.!?…:]", plain) or re.search(r"[,][^\s\d\n]", plain):
+                Wn(f"khoảng trắng/dấu câu lệch: '{plain[:40]}'")
+            if txt.count("{") > 1 and role in ("caption", "dish_desc", "minus"):
+                Wn(f"nhiều hơn 1 cụm tô màu: '{plain[:40]}' (chỉ tô 1 cụm đắt nhất)")
+            if role not in ("watermark",):
+                all_text.append((role, txt))
+
+    joined = "\n".join(strip_markup(t) for _, t in all_text).lower()
+    if client_rules:
+        for pat, hint in BANNED:
+            for m in re.finditer(pat, joined, flags=re.I):
+                F(f"từ cấm/nhạy cảm '{m.group(0)}' -> {hint}")
+    ads = [p for p in AD_SPEAK if p in joined]
+    if ads:
+        (F if len(ads) >= 3 else Wn)(f"giọng quảng cáo/sáo rỗng: {', '.join(ads)} -> viết lại như kể với bạn (caption-copywriting.md §2)")
+    if joined.count("nhất") > 2:
+        Wn(f"'nhất' xuất hiện {joined.count('nhất')} lần - khen quá đà, giữ tối đa 1–2")
+    bangs = sum(1 for _, t in all_text if "!!" in t)
+    if bangs > 2:
+        Wn(f"{bangs} câu có '!!' - giảm còn 1–2 câu cảm thán")
+    if plan.get("honest_review", True) and plan.get("texts"):
+        has_minus = any(t.get("tone") == "minus" or t.get("role") == "minus" for t in plan["texts"]) or \
+            any(m in joined for m in ("điểm trừ", "tiếc là", "hơi lâu", "phải chờ", "phải đợi", "nói thiệt", "nói thật", "lưu ý"))
+        if not has_minus:
+            F("review chỉ toàn khen: thêm 1 ý chê nhẹ chấp nhận được (role 'minus' hoặc 'tone':'minus'), "
+              "vd 'giờ trưa lên món hơi lâu', 'trời mưa chỉ ngồi được bên trong'. Tắt bằng 'honest_review': false nếu khách không cho")
+
+    # ---------- layout checks on rendered cards
+    vis = [c for c in cards if c["role"] != "watermark"]
+    for c in vis:
+        x0, y0, x1, y1 = c.get("box") or (c["cx"] - c["w"] / 2, c["cy"] - c["h"] / 2, c["cx"] + c["w"] / 2, c["cy"] + c["h"] / 2)
+        if y1 > 1450 or y0 < 200 or x0 < 60 or x1 > 1020 or (x1 > W * 0.86 and y1 > H * 0.48):
+            if not c.get("allow_offsafe"):
+                F(f"chữ ra ngoài vùng an toàn (x {x0:.0f}-{x1:.0f}, y {y0:.0f}-{y1:.0f}): '{c['text'][:30]}' -> chỉnh y/x hoặc size")
+        if c.get("lines", 1) > 2 and c["role"] in ("caption", "dish_desc", "minus", "dish"):
+            F(f"caption {c['lines']} dòng (tối đa 2): '{c['text'][:40]}' -> rút gọn câu")
+        if c.get("lines", 1) > 2 and c["role"] in ("title", "end_title"):
+            F(f"tiêu đề {c['lines']} dòng: '{c['text'][:30]}' -> rút gọn tên hoặc giảm size")
+        d = c["end"] - c["start"]
+        if c["role"] in TEXT_ROLES_READ and c.get("text"):
+            need = min(need_seconds(c["text"]), 4.0)
+            if d < need * 0.6:
+                F(f"chữ hiện {d:.1f}s, cần ~{need:.1f}s mới đọc kịp: '{c['text'][:40]}' -> kéo dài qua thêm cảnh hoặc rút gọn")
+            elif d + 0.05 < need:
+                Wn(f"chữ hiện {d:.1f}s < {need:.1f}s: '{c['text'][:40]}'")
+    for i in range(len(vis)):
+        a = vis[i]
+        for b in vis[i + 1:]:
+            if min(a["end"], b["end"]) - max(a["start"], b["start"]) <= 0.05:
+                continue
+            if {a["role"], b["role"]} == {"dish", "dish_desc"} or a.get("image") or b.get("image"):
+                continue
+            ab = a.get("box") or (a["cx"] - a["w"] / 2, a["cy"] - a["h"] / 2, a["cx"] + a["w"] / 2, a["cy"] + a["h"] / 2)
+            bb = b.get("box") or (b["cx"] - b["w"] / 2, b["cy"] - b["h"] / 2, b["cx"] + b["w"] / 2, b["cy"] + b["h"] / 2)
+            gap = 8  # px of air required between two texts
+            if ab[0] < bb[2] + gap and bb[0] < ab[2] + gap and ab[1] < bb[3] + gap and bb[1] < ab[3] + gap:
+                F(f"chữ đè chữ {max(a['start'], b['start']):.2f}-{min(a['end'], b['end']):.2f}s: '{a['text'][:25]}' / '{b['text'][:25]}'")
+    # green-screen meme cards put big text at ~0.38 H (+ y offset): nothing else may sit there meanwhile
+    from_render = plan.get("_meme_windows", [])
+    for (ms, me, my0, my1, mid) in from_render:
+        for c in vis:
+            if min(me, c["end"]) - max(ms, c["start"]) <= 0.05:
+                continue
+            b = c.get("box")
+            if b and b[1] < my1 and my0 < b[3]:
+                F(f"meme '{mid}' ({ms:.1f}-{me:.1f}s) đè lên chữ '{c['text'][:30]}' -> cho chữ kết thúc trước meme hoặc dời meme (y)")
+    caps = sorted({round(c["cy"] / H, 2) for c in vis if c["role"] == "caption" and not c.get("custom_y")})
+    if len(caps) > 2:
+        Wn(f"caption nằm ở {len(caps)} độ cao khác nhau {caps} - giữ 1 vị trí cho cả video")
+    if vis:
+        if min(c["start"] for c in vis) > 0.3:
+            F("không có chữ hook ở 0–0.3s: frame đầu phải có tiêu đề/hook")
+        if not plan.get("no_end_card") and not any(c["role"] in ("end_title", "end_line") for c in vis):
+            F("thiếu end card (tên + :pin: địa chỉ + :clock: giờ). Bỏ qua bằng 'no_end_card': true nếu sếp yêu cầu")
+    return fails, warns
+
+
+def report(fails, warns, title="LINT"):
+    for m in fails:
+        print(f"  [FAIL] {m}")
+    for m in warns:
+        print(f"  [WARN] {m}")
+    print(f"  {title}: {'FAIL' if fails else 'PASS'} ({len(fails)} lỗi chặn, {len(warns)} cảnh báo)")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        raise SystemExit(__doc__)
+    import render  # noqa: E402
+    sys.argv = [sys.argv[0], sys.argv[1], "--lint-only"]
+    render.main()

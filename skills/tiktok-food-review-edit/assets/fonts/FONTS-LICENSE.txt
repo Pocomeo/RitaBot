@@ -3,4 +3,6 @@ and are licensed under the SIL Open Font License 1.1 (https://openfontlicense.or
 They may be bundled, used in commercial videos and redistributed with this skill.
 Anton, Baloo 2, Barlow Condensed, Be Vietnam Pro, Dancing Script, Itim, Lobster, Mali,
 Nunito, Oswald, Pacifico, Pangolin, Patrick Hand, Paytone One, Playfair Display,
-Quicksand, Sriracha, Great Vibes. Variable fonts were renamed from Name[wght].ttf to Name-VF.ttf.
+Quicksand, Sriracha, Great Vibes, Alex Brush, Allura, Charm, Comfortaa,
+Cormorant Garamond, Ephesis, Imperial Script, Josefin Sans, Lora, Maven Pro, Montserrat,
+Nunito Sans, Pinyon Script, Playfair Display SC, Prata, Raleway. Variable fonts were renamed from Name[wght].ttf to Name-VF.ttf.

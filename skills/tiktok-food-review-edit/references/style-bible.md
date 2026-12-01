@@ -128,3 +128,26 @@ Mẹo thực chiến:
 - [ ] Có tiếng món ăn thật nghe được.
 - [ ] End card đủ tên + địa chỉ + giờ.
 - [ ] qc.py không còn WARN chưa giải thích.
+
+## 7. Chữ + món + người: 10 bố cục học từ video mẫu (xem kỹ từng khung)
+
+| # | Bố cục | Thấy ở | Cách làm trong plan |
+|---|---|---|---|
+| 1 | **Nhãn món cố định + dòng bình luận đổi theo cảnh**: tên món giữ 3–5 cảnh, dòng dưới đổi mỗi 1–2 cảnh | diuanhlaca (Gamberoni Pasta, hủ tiếu khô, mì cá cay) | 1 text `dish` từ `c6` tới `c10e`; nhiều text `dish_desc` nối tiếp `c6–c7e`, `c8–c8e`, `c9–c10e` |
+| 2 | **Chữ ngang ngực/cằm khi có người**: chữ nằm dưới mặt, trên món, không bao giờ che mặt | diuanhlaca, quán ốc | preset `vlog_diary` (y≈0.58–0.64) hoặc `y` riêng; kiểm `--preview` mặt có bị che không |
+| 3 | **Người giơ món lên trước mặt -> chữ ngay dưới món** | Gamberoni Pasta (con tôm che mặt) | `dish` y≈0.58, `dish_desc` y≈0.62 |
+| 4 | **Nhãn uốn theo vành bát/đĩa** | Tròn Kitchen ("cơm cá hồi cay", "cơm lươn") | `"override": {"arc": 18}` + đặt `y` ngay trên mép bát |
+| 5 | **Nhãn nghiêng theo cạnh khay** | Tiệm Nướng Trước Sân ("Mandu Chiên") | `"override": {"rotate": -14}` + `x`,`y` cạnh món |
+| 6 | **2 nhãn cho 2 món trong 1 khung**, mỗi nhãn sát món của nó | Trước Sân ("Canh Rong Biển" / "Canh Sườn Bò") | 2 text `label`/`dish` cùng thời gian, `x`,`y` khác nhau (lint kiểm không đè) |
+| 7 | **Tiêu đề nằm ở khoảng trống giữa muôi và bát** khi rưới sốt | hủ tiếu Hảo Phát | `y` của block = vùng trống (xem preview), không đè dòng sốt |
+| 8 | **Header phần chạy nhiều cảnh + dòng phụ đổi** ("QUÁN ỐC NGON & ĐẦY ĐẶN" / "Các món sốt ở đây siêu đỉnh ~") | quán ốc | block kicker/title giữ `c8–c12e`, caption phụ đổi theo cảnh |
+| 9 | **Câu kể chuyện chia qua nhiều cảnh** (1 vế/cảnh, cùng chỗ) | diuanhlaca | các `caption` liền nhau, cùng `y`, mỗi cái 1 cảnh |
+| 10 | **Danh sách đánh số** "(1) mì cá cay (1) hủ tiếu cá cật khô (1) sủi cảo" trên tô súp | Hảo Phát | `caption` nhiều dòng `\n` (≤3 dòng ngắn, `override` max_w nhỏ) |
+
+Thêm: tên quán đặt **cạnh** biển hiệu, không đè chữ trên biển; ảnh me nu thì chữ ở trên/dưới, không che món;
+watermark mờ 40–60% đặt giữa khung dưới (y≈0.62–0.66) hoặc logo góc trên phải.
+
+## 8. Kiểm soát chất lượng (tự động, không cần nhớ)
+Xem `references/qc-checklist.md`. Tóm tắt: `render.py` tự chạy LINT trước khi dựng (chặn lỗi font, dấu, từ cấm,
+chưa chỉnh màu, chữ đè/lệch/ra ngoài, review toàn khen…), tự tăng độ đọc cho chữ trên nền sáng, rồi chạy QC
+sau khi dựng (chặn màu chưa chỉnh/ám vàng/cháy sáng, chữ lệch tâm, sai định dạng, im tiếng). File lỗi bị đổi tên `_QC_FAILED`.

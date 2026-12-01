@@ -51,7 +51,7 @@
   {
    "src": "footage/dish2_close.mp4",
    "in": 0.0,
-   "beats": 2
+   "beats": 3
   },
   {
    "src": "footage/dish3.mp4",
@@ -67,12 +67,12 @@
   {
    "src": "footage/rice_bite.mp4",
    "in": 0.0,
-   "beats": 2
+   "beats": 5
   },
   {
    "src": "footage/space_end.mp4",
    "in": 0.0,
-   "beats": 4,
+   "beats": 5,
    "fade_out": true,
    "section": true
   }
@@ -102,31 +102,29 @@
   },
   {
    "role": "caption",
-   "text": "Nhà hàng hải sản hơn 10 năm\n{nổi tiếng ở Sài Gòn}",
+   "text": "Quán hải sản 10 năm\n{có tiếng ở Sài Gòn}",
    "start": "c2",
-   "end": "c2e"
+   "end": "c3e"
   },
   {
    "role": "caption",
    "text": "Best seller\n{Hải sản sốt Cajun}",
-   "start": "c3",
-   "end": "c4e"
+   "start": "c4",
+   "end": "c5e"
+  },
+  {
+   "meme": "choi_oi",
+   "start": "c6+0.2"
   },
   {
    "role": "caption",
-   "text": "Món tủ của tui\n{Cua hấp sữa sốt Thái}",
-   "start": "c5",
-   "end": "c6e"
-  },
-  {
-   "role": "caption",
-   "text": "Chời ơi xuất sắc!!!\n{béo cua gạch, ngậy của sữa}",
+   "text": "Cua gạch béo, sốt ngậy sữa,\nchan cơm là {hết sạch}",
    "start": "c7",
    "end": "c8e"
   },
   {
-   "role": "caption",
-   "text": "Thêm miếng cơm nữa\n{xỉuuu}",
+   "role": "minus",
+   "text": "Điểm trừ: trời mưa chỉ ngồi\nđược {phía trong}, hơi chật",
    "start": "c9",
    "end": "c9e"
   },
