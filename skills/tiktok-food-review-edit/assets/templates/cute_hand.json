@@ -1,0 +1,150 @@
+{
+ "output": "cute_quan.mp4",
+ "style": "cute_hand",
+ "grade": "red_spicy",
+ "beat_sync": true,
+ "music": {
+  "src": "audio/music.mp3",
+  "start": 0,
+  "gain_db": -3,
+  "mix": false
+ },
+ "clip_audio_db": -6,
+ "watermark": "@cyhub.food",
+ "clips": [
+  {
+   "src": "footage/hero.mp4",
+   "in": 0.0,
+   "beats": 2,
+   "move": "punch"
+  },
+  {
+   "src": "footage/hero2.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/space.mp4",
+   "in": 0.0,
+   "beats": 2,
+   "section": true
+  },
+  {
+   "src": "footage/bestseller.mp4",
+   "in": 0.0,
+   "beats": 2,
+   "move": "punch",
+   "section": true
+  },
+  {
+   "src": "footage/bestseller_lift.mp4",
+   "in": 0.0,
+   "beats": 2,
+   "speed": 0.7
+  },
+  {
+   "src": "footage/dish2.mp4",
+   "in": 0.0,
+   "beats": 2,
+   "section": true
+  },
+  {
+   "src": "footage/dish2_close.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/dish3.mp4",
+   "in": 0.0,
+   "beats": 2,
+   "move": "punch"
+  },
+  {
+   "src": "footage/dish3_spoon.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/rice_bite.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/space_end.mp4",
+   "in": 0.0,
+   "beats": 4,
+   "fade_out": true,
+   "section": true
+  }
+ ],
+ "sfx": [
+  {
+   "name": "sparkle",
+   "at": 0.1,
+   "gain_db": -16
+  }
+ ],
+ "texts": [
+  {
+   "block": [
+    {
+     "role": "title",
+     "text": "Tên Quán"
+    },
+    {
+     "role": "subtitle",
+     "text": "Hải sản sốt Cajun\nngon nhất từng ăn ở {Sài Gòn}"
+    }
+   ],
+   "start": 0,
+   "end": "c1e",
+   "y": 0.29
+  },
+  {
+   "role": "caption",
+   "text": "Nhà hàng hải sản hơn 10 năm\n{nổi tiếng ở Sài Gòn}",
+   "start": "c2",
+   "end": "c2e"
+  },
+  {
+   "role": "caption",
+   "text": "Best seller\n{Hải sản sốt Cajun}",
+   "start": "c3",
+   "end": "c4e"
+  },
+  {
+   "role": "caption",
+   "text": "Món tủ của tui\n{Cua hấp sữa sốt Thái}",
+   "start": "c5",
+   "end": "c6e"
+  },
+  {
+   "role": "caption",
+   "text": "Chời ơi xuất sắc!!!\n{béo cua gạch, ngậy của sữa}",
+   "start": "c7",
+   "end": "c8e"
+  },
+  {
+   "role": "caption",
+   "text": "Thêm miếng cơm nữa\n{xỉuuu}",
+   "start": "c9",
+   "end": "c9e"
+  },
+  {
+   "block": [
+    {
+     "role": "end_title",
+     "text": "Tên Quán"
+    },
+    {
+     "role": "end_line",
+     "text": ":pin: Địa chỉ, Quận\n:clock: 10h - 22h"
+    }
+   ],
+   "start": "c10",
+   "end": "end"
+  }
+ ],
+ "_note": "House rule: no background music in the export (user adds the sound in TikTok). music.src is only used for the beat grid; set music.mix true if the user asks for music baked in.",
+ "auto_sfx": "cyhub"
+}

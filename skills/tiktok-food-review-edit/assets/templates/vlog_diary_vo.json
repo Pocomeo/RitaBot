@@ -1,0 +1,192 @@
+{
+ "output": "vlog_quan.mp4",
+ "style": "vlog_diary",
+ "grade": "appetite_warm",
+ "grade_strength": 0.8,
+ "beat_sync": true,
+ "music": {
+  "src": "audio/music.mp3",
+  "start": 0,
+  "gain_db": -6,
+  "mix": false
+ },
+ "voiceover": {
+  "src": "audio/vo.wav",
+  "at": 0.4,
+  "gain_db": 0
+ },
+ "clip_audio_db": -14,
+ "watermark": "@cyhub.food",
+ "clips": [
+  {
+   "src": "footage/hero_pour.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/hero_pour2.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/table_overview.mp4",
+   "in": 0.0,
+   "beats": 2,
+   "section": true
+  },
+  {
+   "src": "footage/me_eating.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/storefront.mp4",
+   "in": 0.0,
+   "beats": 2,
+   "section": true
+  },
+  {
+   "src": "footage/kitchen.mp4",
+   "in": 0.0,
+   "beats": 2,
+   "section": true
+  },
+  {
+   "src": "footage/dish1_close.mp4",
+   "in": 0.0,
+   "beats": 2,
+   "section": true
+  },
+  {
+   "src": "footage/dish1_lift.mp4",
+   "in": 0.0,
+   "beats": 2,
+   "speed": 0.7
+  },
+  {
+   "src": "footage/me_bite1.mp4",
+   "in": 0.0,
+   "beats": 3
+  },
+  {
+   "src": "footage/dish2_close.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/dish2_lift.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/me_bite2.mp4",
+   "in": 0.0,
+   "beats": 3
+  },
+  {
+   "src": "footage/dish3_close.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/me_reaction.mp4",
+   "in": 0.0,
+   "beats": 3
+  },
+  {
+   "src": "footage/space.mp4",
+   "in": 0.0,
+   "beats": 2,
+   "section": true
+  },
+  {
+   "src": "footage/sign.mp4",
+   "in": 0.0,
+   "beats": 4,
+   "fade_out": true,
+   "section": true
+  }
+ ],
+ "texts": [
+  {
+   "block": [
+    {
+     "role": "title",
+     "text": "hủ tíu mì gà cá"
+    },
+    {
+     "role": "subtitle",
+     "text": "ngon ngon      quận 3"
+    }
+   ],
+   "start": 0,
+   "end": "c3e",
+   "y": 0.16,
+   "anim": "fade"
+  },
+  {
+   "role": "caption",
+   "text": "tui không phải người lớn lên ở Sài Gòn\nnên thật sự cái hương vị ở đây…",
+   "start": "c4",
+   "end": "c5e"
+  },
+  {
+   "role": "dish",
+   "text": "hủ tiếu khô",
+   "start": "c6",
+   "end": "c8e"
+  },
+  {
+   "role": "dish_desc",
+   "text": "có sốt trộn + {tóp mỡ} ăn chung rất là cuốn",
+   "start": "c6",
+   "end": "c8e"
+  },
+  {
+   "role": "dish",
+   "text": "mì cá cay",
+   "start": "c9",
+   "end": "c11e"
+  },
+  {
+   "role": "dish_desc",
+   "text": "có phần nước dùng {cay cay thơm thơm}",
+   "start": "c9",
+   "end": "c11e"
+  },
+  {
+   "role": "dish",
+   "text": "sủi cảo",
+   "start": "c12",
+   "end": "c13e"
+  },
+  {
+   "role": "dish_desc",
+   "text": "nhân đầy, {cắn là thấy tôm}",
+   "start": "c12",
+   "end": "c13e"
+  },
+  {
+   "role": "caption",
+   "text": "và dù cho quán có đông khách…",
+   "start": "c14",
+   "end": "c14e"
+  },
+  {
+   "block": [
+    {
+     "role": "end_title",
+     "text": "Tên Quán"
+    },
+    {
+     "role": "end_line",
+     "text": ":pin: Địa chỉ, Quận, HCM\n:clock: 6h - 21h"
+    }
+   ],
+   "start": "c15",
+   "end": "end"
+  }
+ ],
+ "_note": "House rule: no background music in the export (user adds the sound in TikTok). music.src is only used for the beat grid; set music.mix true if the user asks for music baked in.",
+ "auto_sfx": "cyhub"
+}

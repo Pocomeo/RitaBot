@@ -1,0 +1,6 @@
+All fonts in this folder are from Google Fonts (github.com/google/fonts, "ofl" directory)
+and are licensed under the SIL Open Font License 1.1 (https://openfontlicense.org).
+They may be bundled, used in commercial videos and redistributed with this skill.
+Anton, Baloo 2, Barlow Condensed, Be Vietnam Pro, Dancing Script, Itim, Lobster, Mali,
+Nunito, Oswald, Pacifico, Pangolin, Patrick Hand, Paytone One, Playfair Display,
+Quicksand, Sriracha, Great Vibes. Variable fonts were renamed from Name[wght].ttf to Name-VF.ttf.

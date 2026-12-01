@@ -1,0 +1,639 @@
+#!/usr/bin/env python3
+"""TikTok food-video renderer: plan.json -> finished 1080x1920 MP4.
+
+  python render.py plan.json                 # full render
+  python render.py plan.json --preview       # stills at key moments only (fast), no video
+  python render.py plan.json --only-segments # re-cut clips, skip final mix
+
+What it does (each step mirrors what the reference creators do in CapCut):
+  1. Cuts every clip to the beat grid of the music (or to fixed seconds),
+     auto-rotates, tone-maps iPhone HDR, crops to 9:16, adds subtle camera
+     moves / punch-zoom / flash, applies the colour grade.
+  2. Renders every text card with Pillow (real Vietnamese diacritics, soft
+     shadow, keyword highlight, arc, sparkles) and animates it (pop/fade/slide).
+  3. Mixes music + voice-over (auto ducking) + native food sound (ASMR) + SFX,
+     normalises to -14 LUFS / -1.5 dBTP (TikTok loudness).
+  4. Writes <output>.manifest.json (cut times, text boxes) for qc.py.
+
+Plan format: see references/plan-schema.md.  Requires ffmpeg + Pillow;
+librosa (optional) for automatic beat detection.
+"""
+import argparse, json, math, os, shutil, subprocess, sys, tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SKILL = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import textcard  # noqa: E402
+
+W, H, FPS = 1080, 1920, 30
+
+# ---------------------------------------------------------------- colour grades
+SHARP = "unsharp=5:5:0.5:5:5:0"
+GRADES = {
+    # Default. Measured on the reference videos: warm cast (Cr up, Cb down),
+    # +15-20% saturation, gentle S-contrast, highlights kept soft (not clipped).
+    "appetite_warm": "eq=contrast=1.06:saturation=1.08:gamma=0.98,"
+                     "colorbalance=rs=0.02:bs=-0.03:rm=0.035:bm=-0.035:rh=0.025:bh=-0.03,"
+                     "vibrance=intensity=0.12," + SHARP,
+    # Hotpot / crawfish / kimchi / chilli: reds & oranges pop, yellows golden.
+    "red_spicy": "eq=contrast=1.07:saturation=1.1:gamma=0.97,"
+                 "selectivecolor=reds=0 -0.06 0.06 0:yellows=0 0 0.12 0,"
+                 "colorbalance=rm=0.04:bm=-0.035:rh=0.02:bh=-0.02,"
+                 "vibrance=intensity=0.14," + SHARP,
+    # Night street food, BBQ, neon: lifted shadows, warm highlights, slightly cool shadows.
+    "night_glow": "curves=master='0/0.035 0.25/0.24 0.75/0.79 1/0.97',"
+                  "eq=contrast=1.05:saturation=1.08,"
+                  "colorbalance=rs=-0.02:bs=0.03:rh=0.045:gh=0.01:bh=-0.045,"
+                  "vibrance=intensity=0.14," + SHARP,
+    # Bright cafe / brunch / dessert / pasta by the window: airy, clean, a bit warm.
+    "bright_cafe": "eq=brightness=0.03:contrast=0.97:saturation=1.04:gamma=1.05,"
+                   "colorbalance=rm=0.02:bm=-0.02:rh=0.015:bh=-0.012,"
+                   "vibrance=intensity=0.1," + SHARP,
+    # Old-Chinese / Korean decor, cinematic: warm mids, teal shadows, grain, vignette.
+    "moody_film": "eq=contrast=1.08:saturation=0.97:gamma=1.04,"
+                  "colorbalance=rs=-0.04:gs=0.01:bs=0.05:rm=0.05:bm=-0.05:rh=0.04:bh=-0.03,"
+                  "noise=alls=5:allf=t,vignette=angle=PI/5," + SHARP,
+    # Sushi, salad, matcha, seafood on ice: clean greens, neutral-cool whites.
+    "fresh_clean": "eq=contrast=1.05:saturation=1.06:brightness=0.015,"
+                   "selectivecolor=greens=-0.08 0 0.06 0:cyans=-0.05 0 0 0,"
+                   "colorbalance=rm=0.015:bh=0.015,vibrance=intensity=0.15," + SHARP,
+    "none": "null",
+}
+
+HDR_TONEMAP = ("zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,"
+               "tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p")
+
+
+def run(cmd, quiet=True):
+    p = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                       encoding="utf-8", errors="replace")
+    if p.returncode != 0:
+        sys.stderr.write("\n".join(p.stderr.splitlines()[-25:]) + "\n")
+        raise SystemExit(f"command failed: {' '.join(cmd[:6])} ...")
+    return p.stdout
+
+
+def probe(path):
+    out = run(["ffprobe", "-v", "error", "-print_format", "json", "-show_streams", "-show_format", path])
+    j = json.loads(out)
+    v = next((s for s in j["streams"] if s["codec_type"] == "video"), None)
+    a = next((s for s in j["streams"] if s["codec_type"] == "audio"), None)
+    info = {"dur": float(j["format"].get("duration", 0) or 0), "has_audio": a is not None, "is_image": False}
+    if v:
+        info["w"], info["h"] = int(v["width"]), int(v["height"])
+        info["hdr"] = v.get("color_transfer") in ("arib-std-b67", "smpte2084")
+        info["is_image"] = v.get("codec_name") in ("png", "mjpeg", "webp", "bmp") and info["dur"] < 0.1
+    return info
+
+
+def db(x):
+    return 10 ** (x / 20.0)
+
+
+# ---------------------------------------------------------------- beat grid
+def beat_grid(music, total_hint=180):
+    """seconds (timeline-relative) of every beat after music.start"""
+    start = float(music.get("start", 0))
+    if music.get("bpm"):
+        period = 60.0 / float(music["bpm"])
+        first = float(music.get("first_beat", start)) - start
+        while first < 0:
+            first += period
+        return [first + k * period for k in range(int(total_hint / period) + 2)]
+    try:
+        import librosa, numpy as np
+    except ImportError:
+        print("! librosa not installed: pip install librosa  (or give music.bpm). Using 100 BPM.")
+        return [k * 0.6 for k in range(int(total_hint / 0.6) + 2)]
+    tmp = tempfile.mktemp(suffix=".wav")
+    run(["ffmpeg", "-nostdin", "-y", "-v", "error", "-ss", str(start), "-t", str(total_hint), "-i", music["src"],
+         "-ac", "1", "-ar", "22050", tmp])
+    y, sr = librosa.load(tmp, sr=22050)
+    os.remove(tmp)
+    tempo, frames = librosa.beat.beat_track(y=y, sr=sr, units="frames")
+    bt = librosa.frames_to_time(frames, sr=sr).tolist()
+    print(f"  music tempo ~{float(np.atleast_1d(tempo)[0]):.0f} BPM, {len(bt)} beats")
+    return bt
+
+
+def schedule(plan, grid):
+    """assign start/dur to every clip; beats-based clips snap to the grid"""
+    g = [0.0] + [b for b in grid if b > 0.12]
+    t, gi = 0.0, 0
+    for c in plan["clips"]:
+        if "beats" in c and g:
+            n = int(c["beats"])
+            while gi < len(g) and g[gi] < t - 0.02:
+                gi += 1
+            j = min(gi + n, len(g) - 1)
+            end = g[j] if j > gi else t + n * 0.6
+            gi = j
+        else:
+            end = t + float(c.get("dur", 1.2))
+            if plan.get("beat_sync") and g:
+                near = min(g, key=lambda b: abs(b - end))
+                if abs(near - end) < 0.35 and near > t + 0.3:
+                    end = near
+        c["_start"], c["_dur"] = round(t, 4), round(end - t, 4)
+        t = end
+    return t
+
+
+# ---------------------------------------------------------------- clip segment
+def move_filter(move, dur, focus):
+    """camera move on a 1080x1920 frame using zoompan on a 2x canvas (smooth)"""
+    fx, fy = focus
+    N = max(1, int(round(dur * FPS)))
+    if move in (None, "none"):
+        return ""
+    if move == "push_in":
+        z = f"1+0.045*on/{N}"
+    elif move == "pull_out":
+        z = f"1.045-0.045*on/{N}"
+    elif move == "punch":  # quick zoom hit at the cut then settle (beat accent)
+        z = f"1+0.13*max(0,1-on/{int(FPS*0.3)})^2"
+    elif move in ("pan_left", "pan_right", "pan_up", "pan_down"):
+        z = "1.1"
+    else:
+        return ""
+    x = f"(iw-iw/zoom)*{fx}"
+    y = f"(ih-ih/zoom)*{fy}"
+    if move == "pan_left":
+        x = f"(iw-iw/zoom)*(0.85-0.7*on/{N})"
+    if move == "pan_right":
+        x = f"(iw-iw/zoom)*(0.15+0.7*on/{N})"
+    if move == "pan_up":
+        y = f"(ih-ih/zoom)*(0.85-0.7*on/{N})"
+    if move == "pan_down":
+        y = f"(ih-ih/zoom)*(0.15+0.7*on/{N})"
+    return (f"scale={W*2}:{H*2}:flags=bicubic,zoompan=z='{z}':x='{x}':y='{y}':d=1:s={W}x{H}:fps={FPS},")
+
+
+LAYOUTS = {  # cells (x, y, w, h) with 6 px white gutters
+    "grid4": [(6, 6, 531, 951), (543, 6, 531, 951), (6, 963, 531, 951), (543, 963, 531, 951)],
+    "split_lr": [(6, 6, 531, 1908), (543, 6, 531, 1908)],
+    "split_tb": [(6, 6, 1068, 951), (6, 963, 1068, 951)],
+}
+
+
+def make_layout_segment(c, i, plan, tmpdir, crf):
+    """2x2 grid / split screen: several clips playing at once on a white board"""
+    cells = LAYOUTS[c["layout"]]
+    dur = c["_dur"]
+    gname = c.get("grade") or plan.get("grade", "appetite_warm")
+    grade = GRADES.get(gname, gname)
+    cmd = ["ffmpeg", "-nostdin", "-y", "-v", "error", "-f", "lavfi", "-t", str(dur + 0.2), "-i",
+           f"color=c=white:s={W}x{H}:r={FPS}", "-f", "lavfi", "-t", str(dur + 0.2), "-i", "anullsrc=r=48000:cl=stereo"]
+    fc, last = [], "[0:v]"
+    for k, (cell, item) in enumerate(zip(cells, c["srcs"])):
+        item = item if isinstance(item, dict) else {"src": item}
+        info = probe(item["src"])
+        if info["is_image"]:
+            cmd += ["-loop", "1", "-framerate", str(FPS), "-t", str(dur + 0.2), "-i", item["src"]]
+        else:
+            cmd += ["-ss", str(item.get("in", 0)), "-t", str(dur + 0.2), "-i", item["src"]]
+        x, y, w, h = cell
+        pre = HDR_TONEMAP + "," if info.get("hdr") else ""
+        fc.append(f"[{k+2}:v]{pre}setpts=PTS-STARTPTS,scale={w}:{h}:force_original_aspect_ratio=increase,"
+                  f"crop={w}:{h},fps={FPS},{grade},setsar=1[c{k}]")
+        fc.append(f"{last}[c{k}]overlay={x}:{y}:eof_action=repeat[g{k}]")
+        last = f"[g{k}]"
+    fc.append(f"{last}format=yuv420p,trim=duration={dur}[v]")
+    fc.append(f"[1:a]atrim=duration={dur}[a]")
+    out = os.path.join(tmpdir, f"seg_{i:03d}.mov")
+    cmd += ["-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast",
+            "-crf", str(crf), "-pix_fmt", "yuv420p", "-r", str(FPS), "-g", str(FPS), "-c:a", "pcm_s16le", "-ar", "48000",
+            "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", out + ".part.mov"]
+    run(cmd)
+    os.replace(out + ".part.mov", out)
+    return out
+
+
+def make_segment(c, i, plan, tmpdir, crf=16):
+    if c.get("layout"):
+        return make_layout_segment(c, i, plan, tmpdir, crf)
+    src = c["src"]
+    info = probe(src)
+    dur = c["_dur"]
+    speed = float(c.get("speed", 1.0))
+    src_in = float(c.get("in", 0))
+    need = dur * speed
+    gname = c.get("grade") or plan.get("grade", "appetite_warm")
+    grade = GRADES.get(gname, gname)  # preset name, or a raw ffmpeg filter chain
+    exp = float(c.get("exposure", 0))
+    focus = c.get("focus", [0.5, 0.5])
+    vf = []
+    if info.get("hdr"):
+        vf.append(HDR_TONEMAP)
+    vf.append(f"setpts=(PTS-STARTPTS)/{speed}" if not info["is_image"] else "setpts=PTS-STARTPTS")
+    # cover-crop to 9:16 around the focus point
+    vf.append(f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos")
+    vf.append(f"crop={W}:{H}:(iw-{W})*{focus[0]}:(ih-{H})*{focus[1]}")
+    vf.append(f"fps={FPS}")
+    mv = c.get("move", plan.get("default_move", "push_in"))
+    m = move_filter(mv, dur, focus)
+    if m:
+        vf.append(m.rstrip(","))
+    if exp:
+        vf.append(f"eq=brightness={exp}")
+    strength = float(c.get("grade_strength", plan.get("grade_strength", 1.0)))
+    if strength >= 0.99 or grade == "null":
+        vf.append(grade)
+    else:  # mix graded + ungraded (footage that is already vivid, e.g. iPhone "Vivid" mode)
+        vf.append(f"split[gp0][gp1];[gp1]{grade}[gp2];[gp0][gp2]blend=all_mode=normal:all_opacity={strength:.2f}")
+    for bi, b in enumerate(c.get("blur", [])):
+        bx, by, bw, bh = (b["box"] if isinstance(b, dict) else b)
+        k = int(b.get("strength", 22)) if isinstance(b, dict) else 22
+        X, Y, BW, BH = int(bx * W), int(by * H), max(8, int(bw * W)), max(8, int(bh * H))
+        vf.append(f"split[bl{bi}a][bl{bi}b];[bl{bi}b]crop={BW}:{BH}:{X}:{Y},boxblur={k}:2[bl{bi}c];"
+                  f"[bl{bi}a][bl{bi}c]overlay={X}:{Y}")
+    fx = c.get("fx")
+    if fx == "flash":
+        vf.append("fade=in:st=0:d=0.13:color=white")
+    if fx == "dip":
+        vf.append("fade=in:st=0:d=0.2:color=black")
+    if c.get("fade_out"):
+        vf.append(f"fade=out:st={max(0, dur-0.35)}:d=0.35")
+    vf.append("setsar=1,format=yuv420p")
+    vf.append(f"trim=duration={dur}")
+    out = os.path.join(tmpdir, f"seg_{i:03d}.mp4")
+    cmd = ["ffmpeg", "-nostdin", "-y", "-v", "error"]
+    if info["is_image"]:
+        cmd += ["-loop", "1", "-framerate", str(FPS), "-t", str(dur + 0.2), "-i", src]
+    else:
+        if src_in + need > info["dur"] + 0.05:
+            print(f"  ! clip {i} ({os.path.basename(src)}) is shorter than needed "
+                  f"({info['dur']:.2f}s < in {src_in}+{need:.2f}); last frame will hold")
+            vf.insert(-1, f"tpad=stop_mode=clone:stop_duration={need}")
+        cmd += ["-ss", str(src_in), "-t", str(need + 0.1), "-i", src]
+    cmd += ["-f", "lavfi", "-t", str(dur + 0.2), "-i", "anullsrc=r=48000:cl=stereo"]
+    keep = info["has_audio"] and not info["is_image"]
+    if keep:
+        at = []
+        s = speed
+        while s > 2.0:
+            at.append("atempo=2.0"); s /= 2
+        while s < 0.5:
+            at.append("atempo=0.5"); s /= 0.5
+        at.append(f"atempo={s}")
+        gain = c.get("audio_db")
+        a_chain = f"[0:a]aresample=48000,aformat=channel_layouts=stereo,{','.join(at)}" + (f",volume={db(gain)}" if gain is not None else "")
+        a_chain += f",apad,atrim=duration={dur},asetpts=PTS-STARTPTS[a]"
+    else:
+        a_chain = f"[1:a]atrim=duration={dur}[a]"
+    fc = f"[0:v]{','.join(vf)}[v];{a_chain}"
+    cmd += ["-filter_complex", fc, "-map", "[v]", "-map", "[a]",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf), "-pix_fmt", "yuv420p",
+            "-r", str(FPS), "-g", str(FPS), "-c:a", "pcm_s16le", "-ar", "48000",
+            "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
+            out.replace(".mp4", ".part.mov")]
+    run(cmd)
+    final = out.replace(".mp4", ".mov")
+    os.replace(cmd[-1], final)
+    return final
+
+
+# ---------------------------------------------------------------- time refs
+def tref(v, clips, end=False):
+    """number | "c3" (start of clip 3) | "c3e" (end of clip 3) | "c3+0.4" """
+    if isinstance(v, (int, float)):
+        return float(v)
+    s = str(v).strip()
+    off = 0.0
+    for sign in ("+", "-"):
+        if sign in s[1:]:
+            k = s.rindex(sign)
+            off = float(s[k:]); s = s[:k]
+            break
+    if s.startswith("c"):
+        idx = int(s[1:].rstrip("e"))
+        c = clips[idx]
+        base = c["_start"] + (c["_dur"] if s.endswith("e") else 0)
+        return base + off
+    if s == "end":
+        last = clips[-1]
+        return last["_start"] + last["_dur"] + off
+    return float(s) + off
+
+
+# ---------------------------------------------------------------- text overlays
+def build_cards(plan, styles, tmpdir, total):
+    preset = plan.get("style", "review_bold")
+    cards = []
+    texts = list(plan.get("texts", []))
+    if plan.get("watermark"):
+        texts.append({"role": "watermark", "text": plan["watermark"], "start": 0, "end": total, "anim": "none"})
+    for k, t in enumerate(texts):
+        start = tref(t.get("start", 0), plan["clips"])
+        end = tref(t.get("end", start + 2.5), plan["clips"])
+        end = min(end, total)
+        if end - start < 0.1:
+            continue
+        sp = t.get("style", preset)
+        if "image" in t:  # any PNG graphic: sticker, doodle, fake search screen, tier list, logo
+            from PIL import Image as _I
+            img = _I.open(t["image"]).convert("RGBA")
+            sc = float(t.get("scale", 1.0))
+            if sc != 1.0:
+                img = img.resize((max(1, int(img.width * sc)), max(1, int(img.height * sc))))
+            y = t.get("y", 0.5)
+            role = t.get("role", "label")
+            t = dict(t, text=t.get("text", os.path.basename(t["image"])))
+        elif "block" in t:
+            parts = [(textcard.style_for(styles, sp, p["role"], p.get("override")), p["text"]) for p in t["block"]]
+            img = textcard.render_block(parts, gap=t.get("gap", 0))
+            y = t.get("y", textcard.style_for(styles, sp, t["block"][0]["role"]).get("y", 0.3) + 0.04)
+            role = t["block"][0]["role"]
+        else:
+            st = textcard.style_for(styles, sp, t["role"], t.get("override"))
+            img = textcard.render(t["text"], st)
+            y = t.get("y", st.get("y", 0.3))
+            role = t["role"]
+            t = dict(t, x=t.get("x", st.get("x", 0.5)))
+        if img.width > W - 40:  # keep inside frame
+            r = (W - 40) / img.width
+            img = img.resize((int(img.width * r), int(img.height * r)))
+        x = t.get("x", 0.5)
+        p = os.path.join(tmpdir, f"txt_{k:03d}.png")
+        img.save(p)
+        cards.append({"png": p, "start": start, "end": end, "cx": x * W, "cy": y * H,
+                      "w": img.width, "h": img.height, "anim": t.get("anim", "pop" if role in ("title", "dish", "end_title") else "fade"),
+                      "role": role, "image": "image" in t, "text": t.get("text") or " / ".join(p_["text"] for p_ in t.get("block", []))})
+    check_collisions(cards)
+    return cards
+
+
+def check_collisions(cards):
+    """warn when two texts are on screen at the same time and their boxes touch,
+    and when a text leaves the TikTok safe area (right rail / bottom caption zone)."""
+    vis = [c for c in cards if c["role"] != "watermark"]
+    for i in range(len(vis)):
+        a = vis[i]
+        x0, x1 = a["cx"] - a["w"] / 2, a["cx"] + a["w"] / 2
+        y0, y1 = a["cy"] - a["h"] / 2, a["cy"] + a["h"] / 2
+        if y1 > 1450 or y0 < 200 or x0 < 60 or x1 > 1020 or (x1 > W * 0.86 and y1 > H * 0.48):
+            print(f"  ! text '{a['text'][:30]}' leaves the safe zone (y {y0:.0f}-{y1:.0f}, x {x0:.0f}-{x1:.0f})")
+        for b in vis[i + 1:]:
+            if min(a["end"], b["end"]) - max(a["start"], b["start"]) <= 0.05:
+                continue
+            if {a["role"], b["role"]} == {"dish", "dish_desc"}:
+                continue  # designed as a stacked pair (dish name + description)
+            if abs(a["cx"] - b["cx"]) * 2 < (a["w"] + b["w"]) * 0.9 and abs(a["cy"] - b["cy"]) * 2 < (a["h"] + b["h"]) * 0.8:
+                print(f"  ! texts overlap {max(a['start'], b['start']):.2f}-{min(a['end'], b['end']):.2f}s: "
+                      f"'{a['text'][:25]}' / '{b['text'][:25]}'  -> change start/end or y")
+
+
+def overlay_graph(cards, first_input):
+    parts, last = [], "[base]"
+    for n, c in enumerate(cards):
+        i = first_input + n
+        d = c["end"] - c["start"]
+        chain = f"[{i}:v]format=rgba"
+        if c["anim"] == "pop":
+            p = "min(1,t/0.24)"
+            chain += (f",scale=w='trunc(iw*(0.55+0.45*(1+2.70158*pow({p}-1,3)+1.70158*pow({p}-1,2)))/2)*2'"
+                      f":h=-2:eval=frame,fade=in:st=0:d=0.06:alpha=1")
+        elif c["anim"] in ("fade", "slide"):
+            chain += ",fade=in:st=0:d=0.18:alpha=1"
+        if c["anim"] != "none" and d > 0.5:
+            chain += f",fade=out:st={d-0.14:.3f}:d=0.14:alpha=1"
+        chain += f",setpts=PTS-STARTPTS+{c['start']:.3f}/TB[t{n}]"
+        parts.append(chain)
+        ys = f"{c['cy']:.1f}-h/2"
+        if c["anim"] == "slide":
+            ys += f"+46*pow(max(0,1-(t-{c['start']:.3f})/0.28),2)"
+        out = f"[o{n}]"
+        parts.append(f"{last}[t{n}]overlay=x='{c['cx']:.1f}-w/2':y='{ys}':eval=frame:eof_action=pass:"
+                     f"enable='between(t,{c['start']:.3f},{c['end']:.3f})'{out}")
+        last = out
+    return parts, last
+
+
+# ---------------------------------------------------------------- sfx
+CHEAP_WORDS = ("bình dân", "rẻ", "hạt dẻ", "xu ", "xu\n", "k/", "chỉ còn")
+
+
+def auto_sfx(plan, cards):
+    """Sound-design layer.
+    "cyhub" (default, the house rule): whoosh + boom on the title, soft pop on each caption,
+        swish on section changes (clips with "section": true), pop/boing on notes, labels and
+        stickers, kaching on cheap-price lines, ding on the end card.
+    "light": only title whoosh, dish pop, end ding.   false: none."""
+    mode = plan.get("auto_sfx", "cyhub")
+    if not mode:
+        return []
+    ev = []
+    title_done = False
+    for c in cards:
+        r, st = c["role"], c["start"]
+        if r in ("title", "kicker") and st < 1 and not title_done:
+            ev += [{"name": "whoosh", "at": max(0, st - 0.08), "gain_db": -11},
+                   {"name": "boom", "at": st + 0.12, "gain_db": -15}]
+            title_done = True
+        elif r == "end_title":
+            ev.append({"name": "ding", "at": st, "gain_db": -13})
+        elif r == "watermark":
+            continue
+        elif mode == "cyhub":
+            low = c["text"].lower()
+            if any(w in low for w in CHEAP_WORDS):
+                ev.append({"name": "kaching", "at": st, "gain_db": -12})
+            elif r in ("note", "label", "bubble") or c.get("image"):
+                ev.append({"name": "boing" if r == "label" else "pop", "at": st, "gain_db": -13})
+            elif r in ("caption", "dish", "dish_desc"):
+                if r == "dish_desc" and any(abs(o["start"] - st) < 0.05 and o["role"] == "dish" for o in cards):
+                    continue
+                ev.append({"name": "pop", "at": st, "gain_db": -16})
+        elif r == "dish":
+            ev.append({"name": "pop", "at": st, "gain_db": -13})
+    for c in plan["clips"]:
+        if c.get("section") and c["_start"] > 0.5 and mode == "cyhub":
+            ev.append({"name": "swoosh_s", "at": max(0, c["_start"] - 0.1), "gain_db": -14})
+        if c.get("fx") == "flash":
+            ev.append({"name": "whoosh", "at": max(0, c["_start"] - 0.12), "gain_db": -13})
+        if c.get("move") == "punch":
+            ev.append({"name": "boom", "at": c["_start"], "gain_db": -16})
+    return ev
+
+
+def sfx_path(name):
+    if os.path.exists(name):
+        return name
+    lib = os.path.expanduser("~/.cache/tiktok-food-review-edit/sfx")
+    p = os.path.join(lib, name + ".wav")
+    if not os.path.exists(p):
+        run([sys.executable, os.path.join(HERE, "make_sfx.py"), "--out", lib])
+    return p if os.path.exists(p) else None
+
+
+# ---------------------------------------------------------------- main
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("plan")
+    ap.add_argument("--preview", action="store_true", help="write still frames of each text moment, no video")
+    ap.add_argument("--only-segments", action="store_true")
+    ap.add_argument("--keep-temp", action="store_true")
+    ap.add_argument("--draft", action="store_true", help="fast low-quality render for checking timing")
+    ap.add_argument("--no-music", action="store_true",
+                    help="cut to the music's beat but leave the music out (add the trending sound inside the TikTok app)")
+    a = ap.parse_args()
+
+    plan_dir = os.path.dirname(os.path.abspath(a.plan))
+    with open(a.plan, encoding="utf-8") as f:
+        plan = json.load(f)
+    os.chdir(plan_dir)  # relative paths in plan are relative to the plan file
+    styles = textcard.load_styles(plan.get("styles_file"))
+    out = plan.get("output", "out.mp4")
+    if a.no_music:
+        out = os.path.splitext(out)[0] + "_nomusic.mp4"
+    music = plan.get("music")
+    grid = beat_grid(music, 240) if music and (plan.get("beat_sync") or any("beats" in c for c in plan["clips"])) else []
+    total = schedule(plan, grid)
+    if plan.get("max_duration"):
+        total = min(total, plan["max_duration"])
+    print(f"timeline {total:.2f}s, {len(plan['clips'])} clips, median shot "
+          f"{sorted(c['_dur'] for c in plan['clips'])[len(plan['clips'])//2]:.2f}s")
+
+    tmpdir = tempfile.mkdtemp(prefix="tfe_", dir=plan_dir)
+    try:
+        cards = build_cards(plan, styles, tmpdir, total)
+        if a.preview:
+            preview(plan, cards, out, tmpdir)
+            return
+        segs = []
+        for i, c in enumerate(plan["clips"]):
+            print(f"  seg {i:02d} {c['_start']:6.2f}s +{c['_dur']:.2f}s  {c.get('layout') or os.path.basename(c['src'])}", flush=True)
+            segs.append(make_segment(c, i, plan, tmpdir, crf=26 if a.draft else 16))
+        lst = os.path.join(tmpdir, "list.txt")
+        with open(lst, "w", encoding="utf-8") as f:
+            for s in segs:
+                f.write(f"file '{os.path.basename(s)}'\n")
+        base = os.path.join(tmpdir, "base.mov")
+        run(["ffmpeg", "-nostdin", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", base])
+        if a.only_segments:
+            a.keep_temp = True
+            print("segments in", tmpdir); return
+
+        # ------------- final pass: overlays + audio mix
+        cmd = ["ffmpeg", "-nostdin", "-y", "-v", "error", "-i", base]
+        for c in cards:
+            cmd += ["-loop", "1", "-framerate", str(FPS), "-t", f"{c['end']-c['start']+0.05:.3f}", "-i", c["png"]]
+        nin = 1 + len(cards)
+        fc = ["[0:v]null[base]"]
+        vparts, vlast = overlay_graph(cards, 1)
+        fc += vparts
+        fc.append(f"{vlast}trim=duration={total:.3f},setpts=PTS-STARTPTS[vout]")
+
+        mix = []
+        has_music = bool(music and music.get("src")) and music.get("mix", True) and not a.no_music
+        clip_gain = plan.get("clip_audio_db", -16 if has_music else 0)
+        if a.no_music:
+            clip_gain = plan.get("clip_audio_db_nomusic", -6)
+        fc.append(f"[0:a]volume={db(clip_gain)}[nat]"); mix.append("[nat]")
+        vo = plan.get("voiceover")
+        if has_music:
+            cmd += ["-ss", str(music.get("start", 0)), "-i", music["src"]]
+            mi = nin; nin += 1
+            fo = float(music.get("fade_out", 1.2))
+            fc.append(f"[{mi}:a]aresample=48000,aformat=channel_layouts=stereo,volume={db(music.get('gain_db', -3))},"
+                      f"atrim=duration={total:.3f},afade=t=in:d=0.05,afade=t=out:st={max(0,total-fo):.3f}:d={fo}[mus]")
+        if vo and vo.get("src"):
+            cmd += ["-i", vo["src"]]
+            vi = nin; nin += 1
+            fc.append(f"[{vi}:a]aresample=48000,aformat=channel_layouts=stereo,"
+                      f"adelay={int(float(vo.get('at',0))*1000)}|{int(float(vo.get('at',0))*1000)},"
+                      f"highpass=f=80,acompressor=threshold=0.08:ratio=3:attack=5:release=120,"
+                      f"volume={db(vo.get('gain_db', 0))},apad,atrim=duration={total:.3f},asplit=2[vo][vosc]")
+            if has_music:
+                fc.append(f"[mus][vosc]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=350:makeup=1[musd]")
+                mix.append("[musd]")
+            else:
+                fc.append("[vosc]anullsink")
+            mix.append("[vo]")
+        elif has_music:
+            mix.append("[mus]")
+        events = auto_sfx(plan, cards) + list(plan.get("sfx", []))
+        for k, e in enumerate(events):
+            p = sfx_path(e.get("src") or e["name"])
+            if not p:
+                continue
+            at = tref(e["at"], plan["clips"])
+            cmd += ["-i", p]
+            si = nin; nin += 1
+            ms = max(0, int(at * 1000))
+            fc.append(f"[{si}:a]aresample=48000,aformat=channel_layouts=stereo,volume={db(e.get('gain_db', -10))},"
+                      f"adelay={ms}|{ms}[sx{k}]")
+            mix.append(f"[sx{k}]")
+        fc.append(f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0:dropout_transition=0,"
+                  f"atrim=duration={total:.3f},loudnorm=I=-14:TP=-1.5:LRA=11,"
+                  f"aresample=192000,alimiter=limit=0.8:level=0,aresample=48000,afade=t=in:st=0:d=0.03[aout]")
+        script = os.path.join(tmpdir, "graph.txt")
+        with open(script, "w", encoding="utf-8") as f:
+            f.write(";\n".join(fc))
+        cmd += ["-filter_complex_script", script, "-map", "[vout]", "-map", "[aout]",
+                "-c:v", "libx264", "-preset", "veryfast" if a.draft else "slow", "-crf", "26" if a.draft else "15",
+                "-profile:v", "high", "-level", "4.2", "-pix_fmt", "yuv420p", "-r", str(FPS),
+                "-maxrate", "18M", "-bufsize", "36M", "-g", str(FPS * 2),
+                "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
+                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart",
+                "-t", f"{total:.3f}", out + ".part.mp4"]
+        print("  final mix ...", flush=True)
+        run(cmd)
+        master = os.path.splitext(out)[0] + "_master.mp4"
+        os.replace(out + ".part.mp4", master)
+        if a.draft:
+            os.replace(master, out)
+        else:  # house rule: render CRF 15 (master), deliver CRF 21 veryfast; never compress further
+            run(["ffmpeg", "-nostdin", "-y", "-v", "error", "-i", master, "-c:v", "libx264", "-preset", "veryfast",
+                 "-crf", "21", "-profile:v", "high", "-pix_fmt", "yuv420p", "-color_primaries", "bt709",
+                 "-color_trc", "bt709", "-colorspace", "bt709", "-c:a", "copy", "-movflags", "+faststart", out + ".part.mp4"])
+            os.replace(out + ".part.mp4", out)
+        write_manifest(plan, cards, total, out)
+        print("done ->", os.path.abspath(out), "" if a.draft else f"(master: {os.path.basename(master)})")
+    finally:
+        if not a.keep_temp:
+            shutil.rmtree(tmpdir, ignore_errors=True)
+
+
+def write_manifest(plan, cards, total, out):
+    man = {"duration": total, "style": plan.get("style"), "grade": plan.get("grade"),
+           "cuts": [c["_start"] for c in plan["clips"]],
+           "texts": [{k: c[k] for k in ("start", "end", "cx", "cy", "w", "h", "role", "text", "anim")} for c in cards]}
+    with open(out + ".manifest.json", "w", encoding="utf-8") as f:
+        json.dump(man, f, ensure_ascii=False, indent=1)
+
+
+def preview(plan, cards, out, tmpdir):
+    """one still per text moment, graded + all texts at that moment -> <out>_preview/"""
+    from PIL import Image
+    pdir = os.path.splitext(out)[0] + "_preview"
+    os.makedirs(pdir, exist_ok=True)
+    moments = sorted({round(c["start"] + min(0.6, (c["end"] - c["start"]) / 2), 2) for c in cards if c["role"] != "watermark"})
+    for mt in moments:
+        clip = next((c for c in plan["clips"] if c["_start"] <= mt < c["_start"] + c["_dur"]), plan["clips"][-1])
+        if clip.get("layout"):
+            first = clip["srcs"][0]
+            clip = dict(clip, **(first if isinstance(first, dict) else {"src": first}))
+        info = probe(clip["src"])
+        st = float(clip.get("in", 0)) + (mt - clip["_start"]) * float(clip.get("speed", 1))
+        gname = clip.get("grade") or plan.get("grade", "appetite_warm")
+        grade = GRADES.get(gname, gname)
+        focus = clip.get("focus", [0.5, 0.5])
+        vf = ([HDR_TONEMAP] if info.get("hdr") else []) + [
+            f"scale={W}:{H}:force_original_aspect_ratio=increase", f"crop={W}:{H}:(iw-{W})*{focus[0]}:(ih-{H})*{focus[1]}", grade]
+        fr = os.path.join(tmpdir, "f.png")
+        cmd = ["ffmpeg", "-nostdin", "-y", "-v", "error"] + ([] if info["is_image"] else ["-ss", f"{max(0, st):.3f}"]) + \
+              ["-i", clip["src"], "-frames:v", "1", "-vf", ",".join(vf), fr]
+        run(cmd)
+        im = Image.open(fr).convert("RGBA")
+        for c in cards:
+            if c["start"] <= mt <= c["end"]:
+                card = Image.open(c["png"])
+                im.alpha_composite(card, (int(c["cx"] - c["w"] / 2), int(c["cy"] - c["h"] / 2)))
+        p = os.path.join(pdir, f"t{mt:06.2f}.jpg")
+        im.convert("RGB").save(p, quality=90)
+    print("preview stills ->", pdir)
+
+
+if __name__ == "__main__":
+    main()

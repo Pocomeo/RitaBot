@@ -1,0 +1,374 @@
+#!/usr/bin/env python3
+"""Render one TikTok-style text card (transparent PNG) with Vietnamese-safe fonts.
+
+Markup inside `text`:
+  {chu}        -> keyword in the style's highlight colour (hl)
+  \\n          -> forced line break (otherwise auto-wrap to max_w)
+  :pin: :clock: :star: :heart: :spark:  -> small vector icons (no emoji font needed)
+
+Style keys (see assets/styles.json): font, fallback, weight, size, color, hl, upper,
+tracking, stroke [w, colour], shadow [dx, dy, blur, opacity, colour], line_gap,
+max_w, arc (degrees of bend, + = smile-down arch), rotate, jitter (px bounce per
+letter, handwritten feel), sparkles, star_doodles, opacity, first_letter_font,
+first_letter_scale, bg (pill/box behind text: [colour, opacity, radius, pad]).
+
+CLI quick test:
+  python textcard.py --style review_bold --role title --text "XIAO GE HOTPOT" -o t.png
+"""
+import argparse, json, math, os, random, re, unicodedata
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SKILL = os.path.dirname(HERE)
+FONT_DIRS = [os.path.join(SKILL, "assets", "fonts"), os.path.expanduser("~/.cache/tiktok-food-review-edit/fonts")]
+ICONS = {":pin:": "pin", ":clock:": "clock", ":star:": "star", ":heart:": "heart", ":spark:": "spark"}
+_font_cache = {}
+
+
+def hex2rgb(h, a=255):
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (a,)
+
+
+def find_font(name):
+    for d in FONT_DIRS:
+        p = os.path.join(d, name)
+        if os.path.exists(p):
+            return p
+    return None
+
+
+def load_font(st, size=None, name=None):
+    name = name or st.get("font")
+    path = find_font(name) if name else None
+    if not path and st.get("fallback"):
+        path = find_font(st["fallback"])
+    if not path:
+        path = find_font("BeVietnamPro-Bold.ttf")
+    size = int(size or st.get("size", 48))
+    key = (path, size, st.get("weight"))
+    if key in _font_cache:
+        return _font_cache[key]
+    f = ImageFont.truetype(path, size)
+    if st.get("weight"):
+        try:
+            axes = f.get_variation_axes()
+            vals = []
+            for ax in axes:
+                nm = ax.get("name", b"")
+                nm = nm.decode() if isinstance(nm, bytes) else str(nm)
+                if "eight" in nm or nm.lower().startswith("wght"):
+                    vals.append(max(ax["minimum"], min(ax["maximum"], st["weight"])))
+                else:
+                    vals.append(ax.get("default", ax["minimum"]))
+            f.set_variation_by_axes(vals)
+        except Exception:
+            pass
+    _font_cache[key] = f
+    return f
+
+
+def parse_runs(text, hl_on):
+    """-> list of tokens (kind, value, highlighted). kind in {'ch','icon','br'}"""
+    out, hl, i = [], False, 0
+    while i < len(text):
+        if text[i] == "\n":
+            out.append(("br", None, False)); i += 1; continue
+        m = next((k for k in ICONS if text.startswith(k, i)), None)
+        if m:
+            out.append(("icon", ICONS[m], hl)); i += len(m); continue
+        c = text[i]
+        if c == "{" and hl_on is not None:
+            hl = True; i += 1; continue
+        if c == "}" and hl_on is not None:
+            hl = False; i += 1; continue
+        out.append(("ch", c, hl)); i += 1
+    return out
+
+
+def draw_icon(d, kind, x, y, s, col):
+    """vector icon in a box of size s at top-left x,y"""
+    if kind == "pin":
+        r = s * 0.32; cx = x + s / 2; cy = y + s * 0.38
+        d.polygon([(cx - r * 0.85, cy + r * 0.45), (cx + r * 0.85, cy + r * 0.45), (cx, y + s * 0.95)], fill=(235, 64, 52, 255))
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(235, 64, 52, 255))
+        d.ellipse([cx - r * 0.4, cy - r * 0.4, cx + r * 0.4, cy + r * 0.4], fill=(255, 255, 255, 255))
+    elif kind == "clock":
+        p = s * 0.1
+        d.ellipse([x + p, y + p, x + s - p, y + s - p], fill=(255, 255, 255, 255), outline=(230, 60, 50, 255), width=max(2, int(s * 0.09)))
+        cx, cy = x + s / 2, y + s / 2
+        d.line([cx, cy, cx, y + s * 0.27], fill=(40, 40, 40, 255), width=max(2, int(s * 0.07)))
+        d.line([cx, cy, x + s * 0.7, cy], fill=(40, 40, 40, 255), width=max(2, int(s * 0.07)))
+    elif kind in ("star", "spark"):
+        cx, cy, R = x + s / 2, y + s / 2, s * 0.48
+        r = R * (0.38 if kind == "star" else 0.16)
+        n = 5 if kind == "star" else 4
+        pts = []
+        for k in range(n * 2):
+            a = -math.pi / 2 + k * math.pi / n
+            rr = R if k % 2 == 0 else r
+            pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a)))
+        d.polygon(pts, fill=col)
+    elif kind == "heart":
+        cx = x + s / 2; r = s * 0.24
+        d.ellipse([cx - 2 * r, y + s * 0.18, cx, y + s * 0.18 + 2 * r], fill=(255, 90, 120, 255))
+        d.ellipse([cx, y + s * 0.18, cx + 2 * r, y + s * 0.18 + 2 * r], fill=(255, 90, 120, 255))
+        d.polygon([(cx - 2 * r + 1, y + s * 0.18 + r * 1.3), (cx + 2 * r - 1, y + s * 0.18 + r * 1.3), (cx, y + s * 0.92)], fill=(255, 90, 120, 255))
+
+
+def layout(tokens, font, st):
+    """wrap tokens into lines; returns list of lines (list of tokens) and per-token advance"""
+    size = font.size
+    track = st.get("tracking", 0)
+    max_w = st.get("max_w", 900)
+
+    def adv(t):
+        if t[0] == "icon":
+            return size * 1.0 + track
+        return font.getlength(t[1]) + track
+
+    # split into words keeping spaces
+    lines, cur, words, w = [], [], [], []
+    for t in tokens:
+        if t[0] == "br":
+            if w: words.append(w); w = []
+            words.append("BR")
+        elif t[0] == "ch" and t[1] == " ":
+            if w: words.append(w)
+            words.append([t]); w = []
+        else:
+            w.append(t)
+    if w: words.append(w)
+    cur_w = 0
+    for wd in words:
+        if wd == "BR":
+            lines.append(cur); cur = []; cur_w = 0; continue
+        ww = sum(adv(t) for t in wd)
+        is_space = len(wd) == 1 and wd[0][0] == "ch" and wd[0][1] == " "
+        if cur and not is_space and cur_w + ww > max_w:
+            while cur and cur[-1][0] == "ch" and cur[-1][1] == " ":
+                cur.pop()
+            lines.append(cur); cur = []; cur_w = 0
+        if is_space and not cur:
+            continue
+        cur += wd; cur_w += ww
+    lines.append(cur)
+    return lines, adv
+
+
+def balance(text):
+    return text
+
+
+def render(text, st, scale=1.0, seed=7):
+    text = unicodedata.normalize("NFC", text)
+    if st.get("upper"):
+        text = re.sub(r"(:[a-z]+:)|([^:]+)", lambda m: m.group(1) or m.group(2).upper(), text)
+    st = dict(st)
+    st["size"] = st.get("size", 48) * scale
+    font = load_font(st)
+    hl_col = hex2rgb(st.get("hl", st.get("color", "#FFFFFF")))
+    col = hex2rgb(st.get("color", "#FFFFFF"))
+    tokens = parse_runs(text, st.get("hl"))
+    lines, adv = layout(tokens, font, st)
+    # titles: shrink (down to 72%) to stay on one line unless the writer forced a break
+    if st.get("fit", True) and st.get("size", 0) >= 80 and len(lines) > 1 and "\n" not in text:
+        base = st["size"]
+        for k in range(1, 15):
+            st["size"] = base * (1 - 0.02 * k)
+            font = load_font(st)
+            lines, adv = layout(tokens, font, st)
+            if len(lines) == 1:
+                break
+        if len(lines) > 1:
+            st["size"] = base
+            font = load_font(st)
+            lines, adv = layout(tokens, font, st)
+    asc, desc = font.getmetrics()
+    lh = (asc + desc) * st.get("line_gap", 1.08)
+    size = font.size
+    stroke_w = int(st["stroke"][0] * scale) if st.get("stroke") else 0
+    stroke_c = hex2rgb(st["stroke"][1]) if st.get("stroke") else None
+    sh = st.get("shadow")
+    pad = int(size * 0.9 + (sh[2] * 3 if sh else 0) + stroke_w * 2)
+    line_ws = [sum(adv(t) for t in ln) for ln in lines]
+    fl_font = None
+    if st.get("first_letter_font"):
+        fl_font = load_font({"font": st["first_letter_font"], "weight": 700}, size * st.get("first_letter_scale", 1.6))
+        if lines and lines[0] and lines[0][0][0] == "ch":
+            line_ws[0] += fl_font.getlength(lines[0][0][1]) - adv(lines[0][0])
+    W = int(max(line_ws + [1]) + pad * 2)
+    H = int(lh * len(lines) + pad * 2)
+    arc = st.get("arc", 0)
+    if arc:
+        H += int(size * 1.2)
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    rnd = random.Random(seed)
+    jit = st.get("jitter", 0) * scale
+    glyph_boxes = []
+
+    if arc and len(lines) == 1:
+        # text on a circular arc (like "The Crab Shack")
+        ln = lines[0]
+        total = line_ws[0]
+        ang = math.radians(arc)
+        R = total / ang
+        cx, cy = W / 2, pad + R + size * 0.2
+        a = -ang / 2
+        for t in ln:
+            w = adv(t)
+            mid = a + (w / 2) / R
+            g = Image.new("RGBA", (int(size * 2), int(size * 2)), (0, 0, 0, 0))
+            gd = ImageDraw.Draw(g)
+            c = hl_col if t[2] else col
+            if t[0] == "icon":
+                draw_icon(gd, t[1], size * 0.5, size * 0.5, size, c)
+            else:
+                gd.text((size * 0.5, size * 0.5), t[1], font=font, fill=c, stroke_width=stroke_w, stroke_fill=stroke_c)
+            g = g.rotate(-math.degrees(mid), resample=Image.BICUBIC, center=(size * 0.5 + w / 2, size * 0.5 + asc * 0.6))
+            px = cx + R * math.sin(mid) - (size * 0.5 + w / 2)
+            py = cy - R * math.cos(mid) - (size * 0.5 + asc * 0.6) + asc * 0.6
+            layer.alpha_composite(g, (int(px), int(py)))
+            a += w / R
+        y_after = pad + size * 1.6
+    else:
+        y = pad
+        for li, ln in enumerate(lines):
+            x = (W - line_ws[li]) / 2
+            per_char = st.get("tracking") or jit or fl_font
+            if not per_char:
+                # draw runs of same colour for proper kerning
+                run, run_hl = "", None
+                def flush(x):
+                    if run:
+                        d.text((x, y), run, font=font, fill=hl_col if run_hl else col, stroke_width=stroke_w, stroke_fill=stroke_c)
+                        return x + font.getlength(run)
+                    return x
+                for t in ln:
+                    if t[0] == "icon":
+                        x = flush(x); run = ""
+                        draw_icon(d, t[1], x, y + (asc - size) * 0.5 + size * 0.08, size * 0.95, col)
+                        x += adv(t); continue
+                    if run_hl is None or t[2] == run_hl:
+                        run += t[1]; run_hl = t[2]
+                    else:
+                        x = flush(x); run = t[1]; run_hl = t[2]
+                flush(x)
+            else:
+                for i, t in enumerate(ln):
+                    c = hl_col if t[2] else col
+                    dy = rnd.uniform(-jit, jit) if jit else 0
+                    if t[0] == "icon":
+                        draw_icon(d, t[1], x, y + dy + (asc - size) * 0.5, size * 0.95, c)
+                        x += adv(t); continue
+                    f = font
+                    yy = y + dy
+                    if fl_font and li == 0 and i == 0:
+                        f = fl_font
+                        yy = y - (fl_font.getmetrics()[0] - asc) * 0.78
+                    if jit and t[1] != " ":
+                        g = Image.new("RGBA", (int(size * 2), int(size * 2)), (0, 0, 0, 0))
+                        ImageDraw.Draw(g).text((size * 0.5, size * 0.3), t[1], font=f, fill=c, stroke_width=stroke_w, stroke_fill=stroke_c)
+                        g = g.rotate(rnd.uniform(-jit * 1.6, jit * 1.6), resample=Image.BICUBIC)
+                        layer.alpha_composite(g, (int(x - size * 0.5), int(yy - size * 0.3)))
+                    else:
+                        d.text((x, yy), t[1], font=f, fill=c, stroke_width=stroke_w, stroke_fill=stroke_c)
+                    x += f.getlength(t[1]) + st.get("tracking", 0)
+            y += lh
+        y_after = y
+
+    # sparkles / doodles around the block
+    bbox = layer.getbbox() or (0, 0, W, H)
+    if st.get("sparkles"):
+        s = size * 0.38
+        for (fx, fy, k) in [(-0.06, 0.15, 1.0), (1.02, 0.55, 0.8), (0.5, 1.05, 0.55)]:
+            px = bbox[0] + (bbox[2] - bbox[0]) * fx - s / 2
+            py = bbox[1] + (bbox[3] - bbox[1]) * fy - s / 2
+            draw_icon(d, "spark", px, py, s * k, (255, 255, 255, 235))
+    if st.get("star_doodles"):
+        s = size * 0.5
+        for fx, fy in [(-0.12, -0.1), (1.05, 1.0)]:
+            px = bbox[0] + (bbox[2] - bbox[0]) * fx; py = bbox[1] + (bbox[3] - bbox[1]) * fy
+            pts = []
+            for k in range(10):
+                a = -math.pi / 2 + k * math.pi / 5
+                rr = s / 2 if k % 2 == 0 else s / 5
+                pts.append((px + rr * math.cos(a), py + rr * math.sin(a)))
+            d.polygon(pts, outline=(255, 255, 255, 255), width=max(2, int(size * 0.04)))
+
+    out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    if st.get("bg"):
+        bc, bo, br, bp = st["bg"]
+        bb = layer.getbbox()
+        if bb:
+            bd = ImageDraw.Draw(out)
+            bd.rounded_rectangle([bb[0] - bp, bb[1] - bp * 0.6, bb[2] + bp, bb[3] + bp * 0.6], radius=br, fill=hex2rgb(bc, int(255 * bo)))
+    if sh:
+        dx, dy, blur, op, sc = sh
+        a = layer.split()[3].point(lambda v: int(v * op))
+        shadow = Image.new("RGBA", (W, H), hex2rgb(sc))
+        shadow.putalpha(a)
+        shadow = shadow.filter(ImageFilter.GaussianBlur(blur * scale))
+        out.alpha_composite(shadow, (int(dx * scale), int(dy * scale)))
+    out.alpha_composite(layer)
+    if st.get("rotate"):
+        out = out.rotate(st["rotate"], resample=Image.BICUBIC, expand=True)
+    if st.get("opacity", 1) < 1:
+        a = out.split()[3].point(lambda v: int(v * st["opacity"]))
+        out.putalpha(a)
+    bb = out.getbbox()
+    if bb:
+        m = int(8 + (sh[2] * 2 if sh else 0))
+        out = out.crop((max(0, bb[0] - m), max(0, bb[1] - m), min(out.width, bb[2] + m), min(out.height, bb[3] + m)))
+    return out
+
+
+def render_block(parts, gap=0.0):
+    """Stack several rendered cards vertically (kicker / title / subtitle ...),
+    centred, overlapping their transparent shadow margins so the spacing looks
+    like the reference videos. parts: list of (style_dict, text)."""
+    imgs = []
+    for st, txt in parts:
+        im = render(txt, st)
+        imgs.append((im, st))
+    if not imgs:
+        return Image.new("RGBA", (1, 1))
+    W = max(i.width for i, _ in imgs)
+    # each card carries ~shadow margin on top/bottom; overlap it
+    trims = [int(8 + (s.get("shadow", [0, 0, 0])[2] * 2)) for _, s in imgs]
+    ys, y = [], 0
+    for k, (im, st) in enumerate(imgs):
+        if k:
+            y -= int((trims[k - 1] + trims[k]) * 0.85) - int(gap)
+        ys.append(y)
+        y += im.height
+    out = Image.new("RGBA", (W, max(y, 1)), (0, 0, 0, 0))
+    for (im, st), yy in zip(imgs, ys):
+        out.alpha_composite(im, ((W - im.width) // 2, yy))
+    return out
+
+
+def load_styles(path=None):
+    path = path or os.path.join(SKILL, "assets", "styles.json")
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def style_for(styles, preset, role, override=None):
+    base = dict(styles[preset][role])
+    if override:
+        base.update({k: v for k, v in override.items() if v is not None})
+    return base
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--style", default="review_bold")
+    ap.add_argument("--role", default="title")
+    ap.add_argument("--text", required=True)
+    ap.add_argument("-o", "--out", default="card.png")
+    a = ap.parse_args()
+    S = load_styles()
+    render(a.text, style_for(S, a.style, a.role)).save(a.out)
+    print(a.out)

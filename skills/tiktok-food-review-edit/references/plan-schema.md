@@ -1,0 +1,107 @@
+# plan.json — định dạng đầy đủ
+
+Đường dẫn tương đối trong plan được tính từ thư mục chứa plan.json.
+
+```jsonc
+{
+  "output": "quan_xiaoge.mp4",
+  "style": "review_bold",          // preset chữ trong assets/styles.json
+  "grade": "red_spicy",            // preset màu (render.py GRADES) HOẶC chuỗi filter ffmpeg tuỳ ý
+  "grade_strength": 1.0,           // 0-1, trộn với bản chưa chỉnh (footage đã rực -> 0.5)
+  "beat_sync": true,               // clip dùng "dur" cũng được nắn về beat gần nhất (±0.35 s)
+  "max_duration": 45,              // cắt cứng (tuỳ chọn)
+  "auto_sfx": "cyhub",             // "cyhub" (mặc định: whoosh+boom title, pop mỗi caption, swish đổi phần,
+                                   //  pop/boing sticker, kaching "bình dân", ding end) | "light" | false
+  "default_move": "push_in",       // camera move mặc định mỗi clip (push-in 1.00 -> 1.045)
+  "watermark": "@cyhub.food",
+  "styles_file": null,             // dùng file preset riêng cho khách (tuỳ chọn)
+
+  "music": {
+    "src": "audio/song.mp3",
+    "start": 12.5,                 // bắt đầu nhạc từ giây này (chọn đoạn drop/hook của bài)
+    "mix": false,                  // luật nhà: false = chỉ dò beat, không trộn nhạc vào file giao
+    "gain_db": -3,
+    "fade_out": 1.2,
+    "bpm": null, "first_beat": null // chỉ cần khi không có librosa
+  },
+  "voiceover": {"src": "audio/vo.wav", "at": 0.3, "gain_db": 0},   // nhạc tự duck khi VO nói
+  "clip_audio_db": -16,            // tiếng gốc của footage (ASMR) dưới nhạc
+  "clip_audio_db_nomusic": -6,     // mức tiếng gốc cho bản --no-music
+
+  "clips": [
+    {
+      "src": "footage/IMG_1234.MOV",
+      "in": 3.4,                   // giây bắt đầu trong file gốc
+      "beats": 2,                  // độ dài tính bằng beat (khuyên dùng khi có nhạc)
+      // hoặc "dur": 1.2           // độ dài giây
+      "speed": 1.0,                // 0.6-0.7 slow-mo cho rưới sốt / phô mai
+      "move": "none",              // none | push_in | pull_out | punch | pan_left | pan_right | pan_up | pan_down
+      "focus": [0.5, 0.5],         // tâm crop 9:16 (x,y 0-1) — món lệch trái thì [0.3,0.5]
+      "fx": null,                  // flash | dip
+      "fade_out": false,           // fade đen cuối clip (chỉ clip cuối)
+      "grade": null,               // đổi preset màu riêng clip này
+      "grade_strength": null,
+      "exposure": 0.0,             // -0.1..+0.1
+      "audio_db": null,            // mức tiếng gốc riêng clip (vd -6 cho cảnh xèo xèo)
+      "section": false,            // true = mở phần mới (món mới, không gian, end) -> swish SFX
+      "blur": [[0.62, 0.18, 0.30, 0.05]]   // vùng làm mờ [x,y,w,h] theo tỉ lệ khung 9:16 sau crop
+                                   // (số điện thoại trên biển, mặt khách). {"box":[...],"strength":30} để mờ hơn
+    },
+    // lưới 2x2 / chia đôi: nhiều clip chạy cùng lúc trên nền trắng, gutter 6 px
+    {"layout": "grid4", "srcs": [{"src": "a.mp4", "in": 1.2}, "b.mp4", "c.jpg", "d.mp4"], "beats": 3, "move": "none"},
+    {"layout": "split_lr", "srcs": ["teamA.mp4", "teamB.mp4"], "beats": 4}   // hoặc "split_tb"
+    // ảnh tĩnh (.jpg/.png) cũng được: tự push_in
+  ],
+
+  "texts": [
+    // khối nhiều dòng (title block / end card)
+    {"block": [
+        {"role": "kicker",   "text": "小哥火锅"},
+        {"role": "title",    "text": "Xiao Ge Hotpot"},
+        {"role": "subtitle", "text": "Tiệm lẩu Trùng Khánh của anh chủ người Trung\nđang hot tại Quận 10"}],
+     "start": 0, "end": "c2e", "y": 0.31, "anim": "pop", "gap": 0},
+
+    // 1 dòng/1 vai
+    {"role": "caption", "text": "Nước lẩu cũng nhiều loại nha,\nmình gọi {Cà Chua và Trùng Khánh}", "start": "c4", "end": "c5e"},
+    {"role": "dish", "text": "Bò viên", "start": "c9", "end": "c10e"},
+    {"role": "dish_desc", "text": "dai giòn, {cắn là bể nước}", "start": "c9", "end": "c10e"},
+    {"role": "note", "text": "* miễn phí", "start": "c6", "end": "c6e", "x": 0.3, "y": 0.52},
+    {"role": "bubble", "text": "ê tối nay ăn gì?", "start": 0, "end": 1.5, "x": 0.4, "y": 0.25},   // chat POV
+    {"image": "gfx/tierlist.png", "scale": 0.9, "x": 0.5, "y": 0.45, "start": "c11", "end": "c12e", "anim": "pop"},
+
+    {"block": [
+        {"role": "end_title", "text": "Xiao Ge Hotpot"},
+        {"role": "end_line",  "text": ":pin: 424 Nguyễn Tri Phương, P. Vườn Lài\n:clock: 10h - 22h"}],
+     "start": "c14", "end": "end"}
+  ],
+
+  "sfx": [ {"name": "riser", "at": "c7-1.5", "gain_db": -12},
+           {"name": "sizzle", "at": "c8", "gain_db": -18},
+           {"src": "sfx/my_custom.wav", "at": 12.3, "gain_db": -8} ]
+}
+```
+
+## Thời gian (start / end / at)
+- số giây: `2.4`
+- `"c3"` = đầu clip số 3 (đếm từ 0), `"c3e"` = cuối clip 3, `"c3+0.4"`, `"c5e-0.2"`, `"end"`.
+Dùng tham chiếu clip để chữ luôn đổi đúng lúc cắt dù beat thay đổi.
+
+## Vai chữ (role) và tuỳ biến
+Role: `kicker`, `title`, `subtitle`, `caption`, `dish`, `dish_desc`, `note`, `end_title`, `end_line`, `watermark`, `bubble` (bong bóng chat nền trắng), `label` (nhãn có viền).
+`image`: PNG bất kỳ (sticker, doodle, tier list, checklist, màn hình tìm kiếm giả) — tự vẽ bằng Pillow, nền trong suốt, kích thước theo khung 1080x1920.
+Mỗi text có thể thêm: `"style": "cute_hand"` (đổi preset riêng dòng đó), `"x"`, `"y"` (0–1, tâm),
+`"anim"`: `pop | fade | slide | none`, `"override": {...}` (bất kỳ khoá style nào: `size`, `color`,
+`hl`, `font`, `weight`, `rotate`, `arc`, `jitter`, `sparkles`, `upper`, `bg`: ["#000000", 0.35, 18, 22] để có nền pill mờ).
+
+Markup trong text: `{từ khoá}` tô màu hl · `\n` xuống dòng · `:pin: :clock: :star: :heart: :spark:` icon vector.
+
+## Lệnh
+```
+python scripts/render.py plan.json --preview     # ảnh tĩnh mỗi khoảnh khắc có chữ
+python scripts/render.py plan.json --draft       # render nhanh để xem timing
+python scripts/render.py plan.json               # bản cuối: out.mp4 (CRF 21 giao) + out_master.mp4 (CRF 15)
+python scripts/render.py plan.json --no-music    # bản không nhạc (vẫn theo beat)
+python scripts/qc.py quan_xiaoge.mp4
+```
+Cảnh báo cần xử lý: `! texts overlap` (2 chữ đè nhau), `! ... leaves the safe zone`,
+`! clip N ... is shorter than needed` (giảm beats hoặc lùi `in`).

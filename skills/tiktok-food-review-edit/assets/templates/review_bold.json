@@ -1,0 +1,189 @@
+{
+ "output": "review_quan.mp4",
+ "style": "review_bold",
+ "grade": "appetite_warm",
+ "beat_sync": true,
+ "music": {
+  "src": "audio/music.mp3",
+  "start": 0,
+  "gain_db": -3,
+  "mix": false
+ },
+ "clip_audio_db": -6,
+ "watermark": "@cyhub.food",
+ "clips": [
+  {
+   "src": "footage/hero_money_shot.mp4",
+   "in": 0.0,
+   "beats": 2,
+   "move": "punch"
+  },
+  {
+   "src": "footage/hero_closeup.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/hero_action.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/space_wide.mp4",
+   "in": 0.0,
+   "beats": 2,
+   "section": true
+  },
+  {
+   "src": "footage/space_detail.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/space_people.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/dish1_overhead.mp4",
+   "in": 0.0,
+   "beats": 2,
+   "move": "punch",
+   "section": true
+  },
+  {
+   "src": "footage/dish1_close.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/dish1_action.mp4",
+   "in": 0.0,
+   "beats": 3,
+   "speed": 0.7
+  },
+  {
+   "src": "footage/dish2_overhead.mp4",
+   "in": 0.0,
+   "beats": 2,
+   "move": "punch"
+  },
+  {
+   "src": "footage/dish2_close.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/dish2_action.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/dish3_overhead.mp4",
+   "in": 0.0,
+   "beats": 2,
+   "move": "punch"
+  },
+  {
+   "src": "footage/dish3_action.mp4",
+   "in": 0.0,
+   "beats": 3,
+   "speed": 0.7
+  },
+  {
+   "src": "footage/sauce_bar.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/reaction_bite.mp4",
+   "in": 0.0,
+   "beats": 3
+  },
+  {
+   "src": "footage/cta_table.mp4",
+   "in": 0.0,
+   "beats": 4
+  },
+  {
+   "src": "footage/storefront_night.mp4",
+   "in": 0.0,
+   "beats": 5,
+   "fade_out": true,
+   "section": true
+  }
+ ],
+ "texts": [
+  {
+   "block": [
+    {
+     "role": "kicker",
+     "text": "小哥火锅"
+    },
+    {
+     "role": "title",
+     "text": "Tên Quán"
+    },
+    {
+     "role": "subtitle",
+     "text": "Lẩu Trùng Khánh chuẩn vị\nđang hot tại Quận 10"
+    }
+   ],
+   "start": 0,
+   "end": "c2e",
+   "y": 0.31
+  },
+  {
+   "role": "caption",
+   "text": "Không gian cực đẹp,\ntưởng ở bên {Trung} luôn",
+   "start": "c3",
+   "end": "c5e"
+  },
+  {
+   "role": "caption",
+   "text": "{TÊN MÓN 1} chuẩn vị,\nnước dùng đậm đà thơm lừng",
+   "start": "c6",
+   "end": "c8e"
+  },
+  {
+   "role": "caption",
+   "text": "{TÊN MÓN 2} mềm mọng,\nchấm sốt là cuốn",
+   "start": "c9",
+   "end": "c11e"
+  },
+  {
+   "role": "caption",
+   "text": "{TÊN MÓN 3} ngon nèee",
+   "start": "c12",
+   "end": "c13e"
+  },
+  {
+   "role": "caption",
+   "text": "Nước chấm nhiều loại,\n{refill miễn phí}",
+   "start": "c14",
+   "end": "c15e"
+  },
+  {
+   "role": "caption",
+   "text": "Cuối tuần này lập kèo ghé nha",
+   "start": "c16",
+   "end": "c16e"
+  },
+  {
+   "block": [
+    {
+     "role": "end_title",
+     "text": "Tên Quán"
+    },
+    {
+     "role": "end_line",
+     "text": ":pin: Số nhà, Đường, Phường, Quận\n:clock: 10h - 22h"
+    }
+   ],
+   "start": "c17",
+   "end": "end"
+  }
+ ],
+ "_note": "House rule: no background music in the export (user adds the sound in TikTok). music.src is only used for the beat grid; set music.mix true if the user asks for music baked in.",
+ "auto_sfx": "cyhub"
+}

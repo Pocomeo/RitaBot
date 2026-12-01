@@ -1,0 +1,130 @@
+# Style bible — học từ 10 video review food viral (TikTok VN)
+
+Nguồn: 10 video mẫu sếp gửi (576x1024, 30 fps, 25–128 s). Số liệu đo bằng ffmpeg
+(scene detect, signalstats) và librosa (tempo). Dùng file này để quyết định, không đoán.
+
+## 1. Bảng phân tích từng video
+
+| # | Quán / kênh | Dài | Nhịp cắt (median) | Kiểu chữ | Màu | Ghi chú đáng học |
+|---|---|---|---|---|---|---|
+| 1 | Hủ tíu mì gà cá Hảo Phát Q3 — @diuanhlaca | 63 s | 0,98 s | Viết tay mảnh (Pangolin) "hủ tíu mì gà cá" + 2 tag nhỏ màu bạc hà "ngon ngon" trái / "quận 3" phải | Tự nhiên, sáng (Y 135), ít bão hoà | Hook = muôi sốt đen rưới lên mì. Có VO kể chuyện. Tên món + 1 dòng mô tả giữa khung. End: biển hiệu + địa chỉ + danh sách món "(1) (2) (3)" |
+| 2 | Moggumeong BBQ Hàn Q2 — Đi Đi Ngại Chi | 36 s | 1,20 s (cực đều) | Chữ ký "M" script + sans đậm "OGGUMEONG", kicker tiếng Hàn xoay -6°, pin "Quận 2" | Ấm, đỏ thịt | Logo kênh góc phải trên. Caption kết thúc bằng ".." ("đặc biệt..", "thấy lạ hen.."). CTA mùa vụ "Noel này lập kèo ghé…" |
+| 3 | Thất Lý Tương (Tứ Xuyên) Q7 | 45 s | 1,23 s | Tên quán Baloo/rounded đen đậm HOA + mô tả rounded; caption trắng đậm, TÊN MÓN viết HOA ngay trong câu | Tối, ấm (Y 91) | 2,5 s đầu có riser/whoosh. Món: "CÁ NẤU CẢI CHUA chuẩn vị Hồ Nam…". End: phòng VIP + tên + địa chỉ + giờ |
+| 4 | Today with you (pizza & pasta) Thảo Điền — @diuanhlaca | 71 s | 1,13 s | "pizza & pasta" italic tròn xanh ngọc + "Thảo Điền" vàng + ngôi sao doodle; tên món viết tay giữa khung + mô tả nhỏ, keyword vàng | Sáng, ấm hồng | Selfie mở đầu cầm đĩa. Reaction chu môi. Kết bằng photobooth + mặt tiền. >1 phút |
+| 5 | Butoomac BBQ Hàn An Khánh | 41 s | 1,20 s (cực đều) | "BUTOOMAC" sans siêu đậm (Be Vietnam Black) + kicker Hàn + 2 dòng mô tả | Tối moody (Y 95), tủ thịt neon hồng | End card có icon 📍 ⏰. Caption "Điểm tui thích nhất là panchan ê hề nhiều cỡ này nèee" |
+| 6 | The Crab Shack (hải sản sốt Cajun) | 29 s | 1,30 s (đều) | "The Crab Shack" serif vàng UỐN CONG + sparkle ✦; caption viết tay trắng, dòng 2 vàng | Rực nhất (Sat cao nhất), đỏ cam | Ghi chú nghiêng "* miễn phí" cạnh bánh. "Chời ơi xuất sắc!!!", "Thêm miếng cơm nữa xỉuuu" |
+| 7 | Quán ốc Bách Khoa (Hà Nội) | 128 s | 1,20 s | HOA đậm "QUÁN ỐC NGON & ĐẦY ĐẶN" + dòng nhỏ kết thúc "~" | Đêm, vàng ấm | Mukbang có nói chuyện, nhiều cận phô mai kéo sợi, rưới sốt trứng muối, menu |
+| 8 | Xiao Ge Hotpot Q10 | 35 s | 1,23 s (đều) | "XIAO GE HOTPOT" condensed đậm (Oswald) + kicker "小哥火锅" + 2 dòng mô tả | Ấm, decor đèn lồng | Caption "Nhìn đẹp lắm luônnn", "Bò viên ngon nèee". End = mặt tiền + tên + địa chỉ + giờ |
+| 9 | Tiệm Nướng Trước Sân Tân Bình | 33 s | 1,00 s | Viết tay tròn (Mali) trắng, kicker Hàn màu cam, caption nghiêng nhẹ theo món | Ấm vừa | "rá siu hạt dẻ", "từ 30xu thui", "tin được khum". Tên món đặt xoay nghiêng cạnh món |
+| 10 | Tròn Kitchen (cơm Nhật) Q3 — @tuhoangdethuong | 25 s | 1,48 s | "Tròn Kitchen" viết tay vàng nảy chữ (jitter) + mô tả viết tay | Ấm, rực | Cận lòng đỏ trứng + đũa, khò lửa sushi, watermark "video by …" mờ |
+
+Tổng hợp: nhịp 1,0–1,3 s/cảnh (~2 beat ở 90–120 BPM); 4/10 video cắt đều tăm tắp (template beat);
+chữ luôn CĂN GIỮA; KHÔNG ai dùng hiệu ứng chuyển cảnh cầu kỳ; KHÔNG ai dùng viền chữ đen dày.
+
+## 2. Hệ thống chữ (đã mã hoá trong `assets/styles.json`)
+
+### Khối tiêu đề (hook, 0 → ~3,6 s, giữ qua 2–3 cảnh)
+```
+        호치민 2군 타오디엔          <- kicker: tiếng Hàn/Trung/Nhật hoặc tag nhỏ, 36–40 px, (có thể xoay -6°)
+     XIAO GE HOTPOT                 <- title: 100–135 px, trắng, HOA, bóng mềm (0,5,14px,60%)
+ Tiệm lẩu Trùng Khánh của anh chủ    <- subtitle: 42–46 px, rounded sans, 1–2 dòng, ≤ 860 px
+     người Trung đang hot tại Q10
+```
+- Tâm khối ở y ≈ 0.28–0.33 (trên 1/3) — ngay trên món, nhìn như chữ "đặt lên" đĩa.
+- Bề rộng title ≈ 75–90% khung. Không vượt 960 px.
+- Chữ không viền; độ đọc được nhờ bóng đổ mềm + chọn cảnh có vùng tối/đều phía trên.
+- Kiểu cute: title vàng #FFD84D có viền nâu cam 3 px + cong (arc 20–30°). Sparkle có trong mẫu gốc nhưng luật nhà tắt mặc định (`"override": {"sparkles": true}` khi sếp muốn).
+
+### Caption giữa video
+- 1–2 dòng, 34–50 px, trắng + bóng mềm 70%; dòng 2 hoặc cụm keyword tô vàng #FFE066.
+- Vị trí: hoặc y ≈ 0.29–0.31 (review), hoặc y ≈ 0.58–0.64 (vlog, đặt trên món). Cả video giữ 1 vị trí.
+- 1 caption sống qua 2–3 cảnh (2,4–3,6 s). Đổi caption = đổi ý, không đổi theo mỗi cut.
+- Tên món: dòng riêng to hơn (52–66 px) + dòng mô tả cảm giác ngay dưới (32–44 px).
+
+### End card (2–3 s cuối)
+- Nền: mặt tiền / biển hiệu / không gian về đêm (đèn ấm).
+- TÊN QUÁN (font title) + `:pin:` địa chỉ ngắn + `:clock:` giờ mở cửa. Căn giữa, y ≈ 0.33–0.40.
+
+### Watermark
+@handle 26–30 px, opacity 40–60%, giữa khung y≈0.6–0.66 hoặc logo góc trên phải. Mờ, không che món.
+
+### Font kit (Google Fonts, OFL, đủ dấu tiếng Việt — đã kiểm từng glyph)
+| Vai trò | Font | Giống mẫu |
+|---|---|---|
+| Title condensed | Oswald 700, Anton, Barlow Condensed | Xiao Ge Hotpot |
+| Title siêu đậm | Be Vietnam Pro Black / ExtraBold | Butoomac, quán ốc |
+| Title tròn | Baloo 2 800, Paytone One | Thất Lý Tương |
+| Subtitle / caption tròn | Quicksand 700, Baloo 2 700 | mô tả dưới title |
+| Viết tay dễ thương | Mali Bold, Itim, Sriracha | Tròn Kitchen, Trước Sân, Crab Shack caption |
+| Viết tay mảnh (vlog) | Pangolin, Patrick Hand | diuanhlaca |
+| Display serif/script | Lobster, Pacifico, Dancing Script, Playfair Italic | The Crab Shack, chữ M của Moggumeong |
+| Italic tròn | Nunito Italic 900 | pizza & pasta |
+| Kicker CJK | Noto Sans SC / KR / JP (tải bằng setup_fonts.py) | 小哥火锅, 호치민 |
+KHÔNG dùng Lilita One (thiếu dấu tiếng Việt).
+
+### Animation chữ (đo từ mẫu: rất tiết chế)
+- Title / tên món / end title: `pop` (scale 55%→105%→100% trong 0,24 s, easeOutBack) + whoosh/pop SFX.
+- Caption: `fade` 0,18 s vào, 0,14 s ra. `slide` (trượt lên 46 px) cho list.
+- Không typewriter, không chữ bay vòng, không glitch.
+
+## 3. Màu — đo được và cách làm
+
+Số đo mẫu (thang YUV 8-bit, median): Cr (V) 137–155 (luôn > 128 = ấm), Cb (U) 102–118 (< 128),
+độ sáng trung bình 91–135, vùng sáng 10% cao nhất 148–200 (không cháy), vùng tối 35–61 (không đen kịt).
+
+=> Công thức "ngon mắt": ấm lên (đỏ/vàng), bão hoà +15–30% chủ yếu qua vibrance (không làm cháy màu da),
+contrast nhẹ dạng S, giữ highlight mềm (phô mai/đĩa trắng không cháy), nét nhẹ (unsharp 0.5).
+
+| Preset | Dùng cho | Hiệu quả trên footage phẳng (Sat 19 → ) |
+|---|---|---|
+| appetite_warm | mặc định | Sat 28, V +4, U -8 |
+| red_spicy | lẩu, cay, tôm hùm đất, kimchi, thịt nướng | Sat 31, đỏ cam đậm, vàng óng |
+| night_glow | đêm, BBQ, neon | nâng tối, highlight ấm, bóng hơi lạnh |
+| bright_cafe | cafe, brunch, bánh | sáng +, contrast -, ấm nhẹ |
+| moody_film | decor Trung/Hàn cổ, quán sang | tối hơn, bóng teal, grain, vignette (giống video 3, 5) |
+| fresh_clean | sushi, salad, matcha, hải sản tươi | xanh lá sạch, trắng trung tính |
+
+Mẹo thực chiến:
+- Footage quay chế độ Vivid / đã có filter: `grade_strength` 0.4–0.6.
+- Cảnh tối (bright < 70): `exposure` +0.04…+0.08 trên clip đó, hoặc `night_glow`.
+- Da người trong khung (reaction) bị đỏ: hạ preset clip đó xuống `appetite_warm` + strength 0.6.
+- Đồng nhất: cùng 1 preset cả video; chỉ đổi preset ở end card ban đêm.
+
+## 4. Nhịp & dựng
+
+- Tempo nhạc mẫu: 80–123 BPM (đa số 90–117). Mỗi cảnh = 2 beat. Money shot = 3–4 beat.
+- Cắt TRÊN beat (render.py tự khớp `beats`). Không cắt giữa động tác: chọn `in` sao cho động tác
+  (rưới, gắp, cắn) bắt đầu ngay đầu cảnh — người xem phải thấy chuyển động ở frame đầu.
+- Trình tự món: toàn cảnh bàn (overhead) → cận món → action (gắp/kéo/rưới) → reaction/cắn.
+- Lặp cảnh hook: cảnh đẹp nhất có thể xuất hiện lại ở giữa video (mẫu 6, 10 làm vậy).
+- Camera move nhân tạo: ít. `punch` (zoom hit 13% → 0 trong 0,3 s) khi mở món mới,
+  `push_in` 7% cho cảnh tĩnh/ảnh chụp. Slow-mo 0.6–0.7x cho rưới sốt, phô mai kéo, khói.
+- Flash trắng 0,13 s (`fx: flash`): mặc định KHÔNG dùng (luật nhà: không zoom-blur/flash). Chỉ khi sếp yêu cầu.
+- Push-in 1.00 → 1.045 mỗi cảnh là mặc định (cảm giác máy quay "sống" dù footage tĩnh).
+
+## 5. Âm thanh (lớp)
+
+> Luật nhà CY HUB: file giao KHÔNG có nhạc nền (sếp gắn sound trong TikTok). Nhạc chỉ dùng để dò beat
+> (`"mix": false`). Các lớp 2–4 bên dưới luôn có; lớp 1 chỉ khi sếp yêu cầu.
+
+1. Nhạc nền: trending sound tươi, vocal nhẹ hoặc lo-fi/pop K/C-pop vui; gain -2…-4 dB khi không VO.
+2. Voice-over (nếu có): giọng tự nhiên kể như nói với bạn; nhạc tự duck ~10 dB khi có tiếng.
+   Làm VO bằng skill `voice-work-vieneu-voicestudio`.
+3. Âm thanh thật của món (ASMR): xèo xèo, sôi, giòn — giữ -14…-18 dB dưới nhạc; cảnh đắt -6 dB.
+   Nếu footage không có tiếng, lót `sizzle` SFX -18 dB dưới cảnh nướng/lẩu.
+4. SFX: whoosh lúc title vào (hoặc riser 1,5 s trước money shot), pop cho tên món, ding cho end card, kaching cho "bình dân"/"hạt dẻ",
+   sparkle cho preset cute, boom nhẹ cho punch zoom. KHÔNG gắn SFX mọi caption.
+5. Loudness -14 LUFS, true peak ≤ -1 dBTP (render.py tự làm).
+- Tài khoản doanh nghiệp (khách F&B) chỉ được dùng Commercial Music Library → xuất thêm `--no-music`
+  rồi chọn nhạc CML trong app. Tài khoản cá nhân/KOL: gắn trending sound trong app ở 5–15% để ăn
+  traffic từ trang âm thanh.
+
+## 6. Checklist "đạt chuẩn mẫu"
+- [ ] Frame 1 đã có món đẹp nhất + khối tiêu đề.
+- [ ] Không cảnh nào > 3 s trừ reaction/money shot.
+- [ ] Mọi chữ trong vùng an toàn, có bóng, đọc được trên nền.
+- [ ] Keyword vàng mỗi caption tối đa 1 cụm.
+- [ ] Màu ấm, không cháy, da người tự nhiên.
+- [ ] Có tiếng món ăn thật nghe được.
+- [ ] End card đủ tên + địa chỉ + giờ.
+- [ ] qc.py không còn WARN chưa giải thích.
