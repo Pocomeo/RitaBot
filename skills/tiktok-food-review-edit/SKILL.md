@@ -1,9 +1,12 @@
 ---
 name: tiktok-food-review-edit
-description: Edit/dựng video TikTok, Reels, Shorts review quán ăn, đồ ăn, nhà hàng, cafe, spa, beauty, F&B chuẩn trend cho CY HUB và khách (phong cách reviewer Sài Gòn - Đi Ăn Thôi, Đi Đi Ngại Chi, diuanhlaca). Dùng khi sếp nói edit video, dựng video, cắt ghép, làm video TikTok hàng loạt, review quán, video món ăn, video spa, chèn chữ, ghép meme, chèn SFX, chỉnh màu, làm video viral/xu hướng, hoặc gửi footage/ảnh thô cần thành phẩm 9:16. Có engine render + hệ thống tự kiểm lỗi (font, dấu, màu, chữ lệch, từ cấm, giọng quảng cáo), thư viện meme, review khách quan có chê nhẹ.
+description: LUÔN dùng skill này cho MỌI yêu cầu edit/dựng/cắt ghép video của sếp (TikTok, Reels, Shorts, video review quán ăn, đồ ăn, nhà hàng, cafe, spa, beauty, F&B cho CY HUB và khách), kể cả khi sếp chỉ nói ngắn 'edit video này', 'dựng video', 'làm video', 'chỉnh video', 'ghép meme', 'chèn chữ', 'chỉnh màu', 'làm hàng loạt video trend'. Phong cách reviewer Sài Gòn (Đi Ăn Thôi, Đi Đi Ngại Chi, diuanhlaca). Có engine render, cắt theo beat, 19 preset chữ tiếng Việt, chỉnh màu ngon mắt, SFX, thư viện meme, lời văn tự nhiên có chê nhẹ, và hệ thống tự kiểm lỗi bắt buộc (font, dấu, màu chưa chỉnh, chữ lệch, từ cấm, giọng quảng cáo) trước khi gửi.
 ---
 
 # TikTok food & spa review edit — engine + kiểm soát chất lượng
+
+> Áp dụng cho MỌI video sếp nhờ edit. Không dựng video theo cách khác (CapCut tay, ffmpeg tự viết, công cụ khác)
+> trừ khi sếp yêu cầu rõ. Không gửi video nào chưa qua `render.py` + `QC VERDICT: PASS`.
 
 Mục tiêu: footage thô -> video 1080x1920 như kênh review lớn: hook frame 1, cắt theo beat 1,0–1,4 s,
 chữ đẹp bám món/người, màu ngon mắt, SFX + meme đúng chỗ, lời văn tự nhiên như bạn bè kể (có khen có chê),
