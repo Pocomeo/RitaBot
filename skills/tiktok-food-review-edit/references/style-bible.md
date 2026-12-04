@@ -165,6 +165,15 @@ Mẹo thực chiến:
 | 21 | **Mô tả Nunito nghiêng đậm trắng, 2 dòng**, bóng tối đậm | role `subtitle` |
 Cả khối căn giữa, tâm y≈0.41 (thấp hơn sẽ đụng cột nút TikTok bên phải), đè lên cảnh bàn đầy món (tay đặt đĩa xuống). Dùng được `badge`/`counter_stars` cho preset khác qua `override`.
 
+### Hook câu hỏi theo địa điểm (Băng Nhi Ăn Gì Thế) — preset `question_hook`
+| # | Bố cục | Cách làm |
+|---|---|---|
+| 22 | **Kaomoji dễ thương trên cùng** ฅ^•ﻌ•^ฅ (mèo giơ tay) — thay emoji, vẫn hiển thị đúng | role `kicker` gõ thẳng kaomoji; engine tự lấy font phụ (Thái/Ả Rập/Symbols) cho ký tự lạ |
+| 23 | **TÊN THÀNH PHỐ/KHU VỰC chữ tròn siêu dày màu kem** ("SÀI GÒN", "QUẬN 3", "ĐÀ LẠT") | role `title` |
+| 24 | **Câu hỏi đúng nỗi băn khoăn của người xem, 1 dòng** ("Quán ăn healthy ở đâu ngon ?") | role `subtitle` (tự thu nhỏ để nằm 1 dòng) |
+Cả khối căn giữa, tâm y≈0.29, đè cảnh bàn đầy món nhìn từ trên. Kaomoji gợi ý: ฅ^•ﻌ•^ฅ · (˶ᵔ ᵕ ᵔ˶) · ʕ•ᴥ•ʔ · (◕‿◕) · ✧˖°.
+Ký tự kaomoji nào không có font nào vẽ được thì lint báo lỗi phông như emoji -> đổi kaomoji khác.
+
 Thêm: tên quán đặt **cạnh** biển hiệu, không đè chữ trên biển; ảnh me nu thì chữ ở trên/dưới, không che món;
 watermark mờ 40–60% đặt giữa khung dưới (y≈0.62–0.66) hoặc logo góc trên phải.
 

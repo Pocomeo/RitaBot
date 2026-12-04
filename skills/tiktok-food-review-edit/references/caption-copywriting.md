@@ -90,6 +90,7 @@ Không dùng: "dở", "tệ", "thất vọng", "không nên tới".
 | Núp hẻm / bất ngờ | "Quán Nhật núp hẻm mà ngon hơn tui tưởng" |
 | So sánh | "Thịt nướng y như phim Hàn mà khỏi bay qua Hàn" |
 | POV | "POV: rủ đứa bạn kén ăn đi ăn lẩu" |
+| Câu hỏi theo địa điểm (Băng Nhi Ăn Gì Thế) | "SÀI GÒN / Quán ăn healthy ở đâu ngon ?" · "QUẬN 1 / Ăn trưa dưới 100k ở đâu ?" — trả lời ngay bằng chính video; caption đăng bài hỏi lại người xem ("liệu đây có phải là nơi các bạn muốn đến?") |
 | Loại quán + hợp với dịp gì (Đi Ăn Thôi) | "TIỆM CAFE CHAY / nhẹ nhàng hợp hẹn hò lắm" · "Chân ái của team \"thích ăn chay thêm cafe\"" |
 | Câu khẳng định đời | "Đây là bữa ốc tui muốn ăn lại nhất năm nay" |
 Tránh: "Review quán…", "Hôm nay mình đi ăn…", "Xin chào mọi người".

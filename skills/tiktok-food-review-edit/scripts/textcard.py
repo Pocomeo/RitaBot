@@ -53,6 +53,29 @@ def resolve_font(st, name=None):
 _cmap_cache = {}
 
 
+# per-character fallback for symbols the main font lacks (kaomoji ฅ^•ﻌ•^ฅ, ✧ ♡ ★, Thai, Arabic forms)
+FALLBACK_CHAIN = ["NotoSansSymbols2-Regular.ttf", "NotoSansThai-VF.ttf", "NotoSansArabic-VF.ttf",
+                  "BeVietnamPro-Bold.ttf", "NotoSansKR-VF.ttf", "NotoSansSC-VF.ttf", "NotoSansJP-VF.ttf"]
+
+
+def _cmap(path):
+    if path not in _cmap_cache:
+        try:
+            from fontTools.ttLib import TTFont
+            _cmap_cache[path] = set(TTFont(path, fontNumber=0, lazy=True).getBestCmap().keys())
+        except Exception:
+            _cmap_cache[path] = None
+    return _cmap_cache[path]
+
+
+def fallback_path(ch):
+    for name in FALLBACK_CHAIN:
+        p = find_font(name)
+        if p and _cmap(p) and ord(ch) in _cmap(p):
+            return p
+    return None
+
+
 def missing_glyphs(text, st):
     """characters of `text` the resolved font cannot draw (would show as tofu boxes)"""
     try:
@@ -68,7 +91,7 @@ def missing_glyphs(text, st):
         t = t.replace(k, "")
     if st.get("upper"):
         t = t.upper()
-    bad = sorted({c for c in t if c not in "{}\n\r\t " and ord(c) not in cmap})
+    bad = sorted({c for c in t if c not in "{}\n\r\t " and ord(c) not in cmap and not fallback_path(c)})
     if st.get("first_letter_font") and t.strip():
         p2 = find_font(st["first_letter_font"])
         if p2:
@@ -250,7 +273,8 @@ def layout(tokens, font, st):
     def adv(t):
         if t[0] == "icon":
             return size * 1.0 + track
-        return font.getlength(t[1]) + track
+        ff = st["_font_for"](t[1]) if st.get("_font_for") else font
+        return ff.getlength(t[1]) + track
 
     # split into words keeping spaces
     lines, cur, words, w = [], [], [], []
@@ -311,9 +335,20 @@ def render(text, st, scale=1.0, seed=7):
     hl_col = hex2rgb(st.get("hl", st.get("color", "#FFFFFF")))
     col = hex2rgb(st.get("color", "#FFFFFF"))
     tokens = parse_runs(text, st.get("hl"))
+    # characters the main font lacks -> draw them one by one with a fallback font
+    main_path, _ = resolve_font(st)
+    main_cmap = _cmap(main_path)
+    need_fb = bool(main_cmap) and any(tk[0] == "ch" and tk[1] not in " \n" and ord(tk[1]) not in main_cmap for tk in tokens)
+    if need_fb:
+        def _font_for(ch, _st=st):
+            if ord(ch) in main_cmap or ch in " \n":
+                return load_font(_st)
+            p = fallback_path(ch)
+            return load_font({"font": os.path.basename(p), "weight": 700}, _st["size"]) if p else load_font(_st)
+        st["_font_for"] = _font_for
     lines, adv = layout(tokens, font, st)
     # titles: shrink (down to 72%) to stay on one line unless the writer forced a break
-    if st.get("fit", True) and st.get("size", 0) >= 80 and len(lines) > 1 and "\n" not in text:
+    if (st.get("fit") is True or (st.get("fit", True) and st.get("size", 0) >= 80)) and len(lines) > 1 and "\n" not in text:
         base = st["size"]
         for k in range(1, 15):
             st["size"] = base * (1 - 0.02 * k)
@@ -379,7 +414,7 @@ def render(text, st, scale=1.0, seed=7):
         y = pad
         for li, ln in enumerate(lines):
             x = (W - line_ws[li]) / 2
-            per_char = st.get("tracking") or jit or fl_font
+            per_char = st.get("tracking") or jit or fl_font or need_fb
             if not per_char:
                 # draw runs of same colour for proper kerning
                 run, run_hl = "", None
@@ -405,8 +440,10 @@ def render(text, st, scale=1.0, seed=7):
                     if t[0] == "icon":
                         draw_icon(d, t[1], x, y + dy + (asc - size) * 0.5, size * 0.95, c)
                         x += adv(t); continue
-                    f = font
+                    f = st["_font_for"](t[1]) if need_fb else font
                     yy = y + dy
+                    if f is not font:  # align the fallback glyph on the main baseline
+                        yy += asc - f.getmetrics()[0]
                     if fl_font and li == 0 and i == 0:
                         f = fl_font
                         yy = y - (fl_font.getmetrics()[0] - asc) * 0.78

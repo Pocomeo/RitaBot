@@ -151,3 +151,6 @@ Ví dụ khối tiêu đề quán Hàn:
   {"role": "title2", "text": "Korean Food"}, {"role": "subtitle", "text": "Quán ăn của anh chủ người Hàn\ncó món gà sốt và tokbokki siu ngon"}],
  "start": 0, "end": "c2e", "y": 0.41}
 ```
+- Kaomoji / ký tự đặc biệt (ฅ^•ﻌ•^ฅ, ✧, ♡, ★, chữ Thái…): gõ thẳng vào text, engine tự dùng font phụ cho ký tự font chính không có.
+  Emoji màu (😋🔥) vẫn KHÔNG được — lint chặn.
+- `"fit": true` — ép 1 dòng: tự thu nhỏ chữ (tối đa -28%) thay vì xuống dòng.

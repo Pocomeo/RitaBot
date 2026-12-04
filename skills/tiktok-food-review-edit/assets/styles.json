@@ -5004,5 +5004,251 @@
    "rotate": -8,
    "y": 0.5
   }
+ },
+ "question_hook": {
+  "_desc": "Hook dạng câu hỏi theo địa điểm (Băng Nhi Ăn Gì Thế): kaomoji dễ thương ฅ^•ﻌ•^ฅ trên cùng, TÊN THÀNH PHỐ/KHU VỰC chữ tròn siêu dày màu kem (Coiny), câu hỏi 'Quán ăn healthy ở đâu ngon ?' chữ tròn nét vui (Grandstander 800) trắng. Khối căn giữa ở 1/3 trên, đè cảnh bàn đầy món.",
+  "kicker": {
+   "font": "Coiny-Regular.ttf",
+   "size": 100,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#2A1C14"
+   ],
+   "shadow": [
+    0,
+    3,
+    8,
+    0.5,
+    "#000000"
+   ],
+   "y": 0.2
+  },
+  "title": {
+   "font": "Coiny-Regular.ttf",
+   "size": 190,
+   "color": "#FFF2B0",
+   "upper": true,
+   "shadow": [
+    0,
+    5,
+    16,
+    0.6,
+    "#3A2414"
+   ],
+   "y": 0.29,
+   "max_w": 900
+  },
+  "subtitle": {
+   "font": "Grandstander-VF.ttf",
+   "weight": 900,
+   "size": 66,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    4,
+    12,
+    0.75,
+    "#1A120C"
+   ],
+   "y": 0.36,
+   "max_w": 950,
+   "fit": true
+  },
+  "caption": {
+   "font": "Grandstander-VF.ttf",
+   "weight": 800,
+   "size": 50,
+   "color": "#FFFFFF",
+   "hl": "#FFF2B0",
+   "shadow": [
+    0,
+    4,
+    12,
+    0.75,
+    "#1A120C"
+   ],
+   "y": 0.3,
+   "line_gap": 1.08,
+   "max_w": 860
+  },
+  "dish": {
+   "font": "Coiny-Regular.ttf",
+   "size": 76,
+   "color": "#FFF2B0",
+   "shadow": [
+    0,
+    4,
+    12,
+    0.75,
+    "#1A120C"
+   ],
+   "y": 0.27
+  },
+  "dish_desc": {
+   "font": "Grandstander-VF.ttf",
+   "weight": 700,
+   "size": 46,
+   "color": "#FFFFFF",
+   "hl": "#FFF2B0",
+   "shadow": [
+    0,
+    4,
+    12,
+    0.75,
+    "#1A120C"
+   ],
+   "y": 0.325,
+   "line_gap": 1.08,
+   "max_w": 860
+  },
+  "minus": {
+   "font": "Grandstander-VF.ttf",
+   "weight": 800,
+   "size": 48,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "shadow": [
+    0,
+    4,
+    12,
+    0.75,
+    "#1A120C"
+   ],
+   "y": 0.3,
+   "line_gap": 1.08,
+   "max_w": 860
+  },
+  "note": {
+   "font": "Grandstander-VF.ttf",
+   "weight": 700,
+   "size": 42,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    4,
+    12,
+    0.75,
+    "#1A120C"
+   ],
+   "rotate": -10,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "Coiny-Regular.ttf",
+   "size": 120,
+   "color": "#FFF2B0",
+   "upper": true,
+   "shadow": [
+    0,
+    4,
+    12,
+    0.75,
+    "#1A120C"
+   ],
+   "y": 0.34
+  },
+  "end_line": {
+   "font": "Grandstander-VF.ttf",
+   "weight": 700,
+   "size": 44,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    4,
+    12,
+    0.75,
+    "#1A120C"
+   ],
+   "y": 0.4,
+   "line_gap": 1.15,
+   "max_w": 920
+  },
+  "watermark": {
+   "font": "Grandstander-VF.ttf",
+   "weight": 600,
+   "size": 26,
+   "color": "#FFFFFF",
+   "opacity": 0.45,
+   "y": 0.66
+  },
+  "bubble": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#111111",
+   "bg": [
+    "#FFFFFF",
+    0.96,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  }
  }
 }
