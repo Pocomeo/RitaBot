@@ -408,6 +408,16 @@ def make_card(t, sp, styles, fix=None):
     if "block" in t:
         parts, roles = [], []
         for p in t["block"]:
+            if "row" in p:  # horizontal row inside the block
+                rp = []
+                for q in p["row"]:
+                    ov = dict(q.get("override") or {})
+                    if fix:
+                        ov.update({k: v for k, v in fix.items() if not k.startswith("_")})
+                    rp.append((textcard.style_for(styles, sp, q["role"], ov), q["text"]))
+                parts.append((None, textcard.render_row(rp, p.get("gap", 36))))
+                roles.append(p["row"][0]["role"])
+                continue
             ov = dict(p.get("override") or {})
             if fix:
                 ov.update(fix)
@@ -448,7 +458,7 @@ def place_card(img, t, role, y_def, info, k, tmpdir, start, end, x_def=0.5):
             "role": role, "image": "image" in t, "custom_y": "y" in t, "allow_offsafe": t.get("allow_offsafe", False),
             "lines": info.get("lines", 1), "part_lines": info.get("part_lines"), "item": t,
             "text_color": info.get("text_color"), "has_bg": info.get("has_bg"),
-            "text": t.get("text") or " / ".join(p_["text"] for p_ in t.get("block", []))}
+            "text": t.get("text") or " / ".join(p_.get("text") or " ".join(q["text"] for q in p_["row"]) for p_ in t.get("block", []))}
 
 
 def build_cards(plan, styles, tmpdir, total):
@@ -468,7 +478,7 @@ def build_cards(plan, styles, tmpdir, total):
         img, role, y_def, info = make_card(t, sp, styles)
         c = place_card(img, t, role, y_def, info, k, tmpdir, start, end)
         c["k"], c["sp"] = k, sp
-        first_role = t["block"][0]["role"] if "block" in t else t.get("role")
+        first_role = (t["block"][0].get("role") or t["block"][0]["row"][0]["role"]) if "block" in t else t.get("role")
         st0 = styles.get(sp, {}).get(first_role, {}) if first_role else {}
         c["idle"] = t.get("idle", st0.get("idle"))
         c["phase"] = (k * 0.37) % 1

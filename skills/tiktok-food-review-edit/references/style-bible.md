@@ -205,6 +205,15 @@ Ký tự kaomoji nào không có font nào vẽ được thì lint báo lỗi ph
 Bản gốc đè lên cột nút TikTok và vùng caption; bản của skill giữ trong vùng an toàn (đáy ≤ 1450 px, mép phải < 950 px khi thấp hơn y 920),
 nên chữ hơi nhỏ hơn bản gốc. Dòng tự xuống `\n` mà quá dài thì engine tự thu nhỏ (không để rớt 1 chữ mồ côi).
 
+### Thương hiệu nhà hàng sang (Đi Đi Ngại Chi — GamDong Korean BBQ) — preset `brand_bold`
+| # | Bố cục | Cách làm |
+|---|---|---|
+| 39 | **Hàng ngang 3 mục trên cùng**: [nhãn địa điểm :pin: Quận 2] [Korean BBQ chữ mảnh] [chữ Hàn mảnh] | phần tử `{"row": [{"role":"kicker",...},{"role":"kicker2",...},{"role":"kicker3",...}]}` trong block |
+| 40 | **TÊN QUÁN chữ siêu đậm (Montserrat 900) trắng, rất to**, gần hết bề ngang | role `title` |
+| 41 | **2 dòng CHỮ HOA hẹp** (Barlow Condensed) trắng — câu định vị quán | role `subtitle` |
+| 42 | Logo kênh góc trên phải (nếu khách có logo PNG) | text `{"image": "logo.png", "x": 0.88, "y": 0.13, "scale": 0.5, "anim": "none"}` |
+Khối ở y≈0.28, nền là vỉ than/thịt đang nướng, màu `night_glow`. Hợp nhà hàng sang, chuỗi, khách muốn nhìn "brand".
+
 Thêm: tên quán đặt **cạnh** biển hiệu, không đè chữ trên biển; ảnh me nu thì chữ ở trên/dưới, không che món;
 watermark mờ 40–60% đặt giữa khung dưới (y≈0.62–0.66) hoặc logo góc trên phải.
 

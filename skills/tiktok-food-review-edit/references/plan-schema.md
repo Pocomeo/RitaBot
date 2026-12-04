@@ -163,3 +163,6 @@ Ví dụ khối tiêu đề quán Hàn:
   hoặc trong preset (role có `"idle"`). Không dùng `breathe` chung với `"anim": "type"`.
 - `"decor": "sparkles"` — 4 ngôi sao viền trắng quanh khối chữ, bật ra lần lượt rồi nhấp nháy, có tiếng sparkle.
 - Dấu "•" trong chữ luôn được vẽ thành chấm tròn vector (tránh font vẽ thành ô vuông).
+- Hàng ngang trong block: `{"block": [{"row": [{"role": "kicker", "text": ":pin: Quận 2"}, {"role": "kicker2", "text": "Korean BBQ"},
+  {"role": "kicker3", "text": "감동"}], "gap": 36}, {"role": "title", "text": "GamDong"}, ...]}` (role kicker2/kicker3 có trong `brand_bold`;
+  preset khác dùng `override`).

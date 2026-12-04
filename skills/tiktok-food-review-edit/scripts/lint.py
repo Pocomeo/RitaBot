@@ -161,7 +161,7 @@ def lint(plan, styles, cards, clips_info=None):
     all_text = []
     for t in plan.get("texts", []):
         sp = t.get("style", preset)
-        parts = [(p["role"], p["text"], p.get("override")) for p in t["block"]] if "block" in t else \
+        parts = [(q["role"], q["text"], q.get("override")) for p in t["block"] for q in (p["row"] if "row" in p else [p])] if "block" in t else \
                 ([(t["role"], t["text"], t.get("override"))] if "role" in t and "text" in t else [])
         for role, txt, ov in parts:
             if sp not in styles or role not in styles[sp]:

@@ -560,6 +560,9 @@ def render_block(parts, gap=0.0):
     like the reference videos. parts: list of (style_dict, text)."""
     imgs = []
     for st, txt in parts:
+        if st is None:  # pre-rendered image (e.g. a horizontal row)
+            imgs.append((txt, {"shadow": [0, 0, 6, 0, "#000000"]}))
+            continue
         im = render(txt, st)
         imgs.append((im, st))
     if not imgs:
@@ -577,6 +580,20 @@ def render_block(parts, gap=0.0):
     for (im, st), yy in zip(imgs, ys):
         out.alpha_composite(im, ((W - im.width) // 2, yy))
     out.info["lines"] = [im.info.get("lines", 1) for im, _ in imgs]
+    return out
+
+
+def render_row(parts, gap=36):
+    """several cards side by side, vertically centred: [pill 'Quận 2'] [Korean BBQ] [감동]"""
+    ims = [render(txt, st) for st, txt in parts]
+    W = sum(i.width for i in ims) + gap * (len(ims) - 1)
+    H = max(i.height for i in ims)
+    out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    x = 0
+    for im in ims:
+        out.alpha_composite(im, (x, (H - im.height) // 2))
+        x += im.width + gap
+    out.info["lines"] = 1
     return out
 
 

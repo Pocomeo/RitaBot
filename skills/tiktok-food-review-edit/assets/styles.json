@@ -6224,5 +6224,279 @@
    "rotate": -8,
    "y": 0.5
   }
+ },
+ "brand_bold": {
+  "_desc": "Thương hiệu nhà hàng sang (Đi Đi Ngại Chi - GamDong Korean BBQ): hàng ngang trên cùng [pill địa điểm :pin: Quận 2] [Korean BBQ chữ mảnh] [chữ Hàn mảnh]; TÊN QUÁN Montserrat 900 trắng rất to; 2 dòng CHỮ HOA hẹp (Barlow Condensed) trắng. Khối ở y≈0.27, cảnh nền là vỉ than/thịt đang nướng. Logo kênh góc trên phải nếu có (dùng 'image').",
+  "kicker": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 600,
+   "size": 40,
+   "color": "#5A4A42",
+   "bg": [
+    "#FFFFFF",
+    0.85,
+    24,
+    16
+   ],
+   "y": 0.215
+  },
+  "kicker2": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 400,
+   "size": 76,
+   "color": "#FFFFFF",
+   "tracking": -1,
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.215
+  },
+  "kicker3": {
+   "font": "NotoSansKR-VF.ttf",
+   "fallback": "Montserrat-VF.ttf",
+   "weight": 400,
+   "size": 66,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.215
+  },
+  "title": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 900,
+   "size": 176,
+   "color": "#FFFFFF",
+   "tracking": -6,
+   "shadow": [
+    0,
+    4,
+    14,
+    0.6,
+    "#000000"
+   ],
+   "y": 0.275,
+   "max_w": 960
+  },
+  "subtitle": {
+   "font": "BarlowCondensed-ExtraBold.ttf",
+   "size": 60,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.34,
+   "line_gap": 1.05,
+   "max_w": 900
+  },
+  "caption": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 600,
+   "size": 42,
+   "color": "#FFFFFF",
+   "hl": "#FFD27A",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.3,
+   "line_gap": 1.15,
+   "max_w": 860
+  },
+  "dish": {
+   "font": "BarlowCondensed-ExtraBold.ttf",
+   "size": 76,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.27
+  },
+  "dish_desc": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 500,
+   "size": 40,
+   "color": "#FFFFFF",
+   "hl": "#FFD27A",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.315,
+   "line_gap": 1.15,
+   "max_w": 860
+  },
+  "minus": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 600,
+   "size": 42,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.3,
+   "line_gap": 1.15,
+   "max_w": 860
+  },
+  "note": {
+   "font": "Itim-Regular.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "rotate": -10,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 900,
+   "size": 120,
+   "color": "#FFFFFF",
+   "tracking": -4,
+   "shadow": [
+    0,
+    4,
+    14,
+    0.6,
+    "#000000"
+   ],
+   "y": 0.33
+  },
+  "end_line": {
+   "font": "BarlowCondensed-ExtraBold.ttf",
+   "size": 50,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.39,
+   "line_gap": 1.1,
+   "max_w": 900
+  },
+  "watermark": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 500,
+   "size": 26,
+   "color": "#FFFFFF",
+   "opacity": 0.45,
+   "y": 0.66
+  },
+  "bubble": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#111111",
+   "bg": [
+    "#FFFFFF",
+    0.96,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  }
  }
 }
