@@ -156,6 +156,15 @@ Mẹo thực chiến:
 | 16 | **Nhãn món 2 tầng**: tên món tiếng Anh/tiếng gốc nhỏ, HOA, giãn chữ, màu vàng, có chấm hai bên + 2 dòng mô tả to hơn | `dish` = `":dot: Tên món :dot:"` + `dish_desc` (preset `cafe_chill`) |
 | 17 | **Tiêu đề có sticker lá + hàng ornament nhỏ** dưới dòng phụ | `"Tiệm cafe chay :leaf:"` + subtitle `":spark: :heart: :spark:"` size nhỏ |
 
+### Khối tiêu đề kiểu quán Hàn (SEEAT Korean Food) — preset `korean_pop`
+| # | Bố cục | Cách làm |
+|---|---|---|
+| 18 | **Logo chữ Hàn trong vòng oval vẽ tay** ở trên cùng (씨앗) | role `kicker` có `"badge": "oval"` (chữ Hàn cần `setup_fonts.py`) |
+| 19 | **TÊN QUÁN chữ tròn siêu dày màu vàng kem** (Coiny), to ~85% bề ngang | role `title` |
+| 20 | **Dòng 2 cùng màu, ngôi sao tối nằm trong lòng chữ o/a/e/d** ("Korean Food") | role `title2` (`"counter_stars": "#2A1A0E"` — engine tự tìm lòng chữ, tô kín rồi đặt sao) |
+| 21 | **Mô tả Nunito nghiêng đậm trắng, 2 dòng**, bóng tối đậm | role `subtitle` |
+Cả khối căn giữa, tâm y≈0.41 (thấp hơn sẽ đụng cột nút TikTok bên phải), đè lên cảnh bàn đầy món (tay đặt đĩa xuống). Dùng được `badge`/`counter_stars` cho preset khác qua `override`.
+
 Thêm: tên quán đặt **cạnh** biển hiệu, không đè chữ trên biển; ảnh me nu thì chữ ở trên/dưới, không che món;
 watermark mờ 40–60% đặt giữa khung dưới (y≈0.62–0.66) hoặc logo góc trên phải.
 

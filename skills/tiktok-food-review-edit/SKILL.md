@@ -60,7 +60,7 @@ và **không bao giờ gửi video lỗi**: render.py tự chặn lỗi trước
 Food (học từ video mẫu + preset cũ của CY HUB): `A_condensed` (Xiao Ge) · `B_script` (Moggumeong) · `C_cute_arc` (Tròn Kitchen) ·
 `D_vibe_hand` (Tiệm Nướng) · `E_bold_geo` (Butoomac) · `F_serif` (Thất Lý Tương) · `G_trend_city` ("X in my city") ·
 `H_kol_fast` (KOL nhanh) · `I_doodle` · `review_bold` · `brand_script` · `cute_hand` · `vlog_diary` (diuanhlaca) ·
-`pastel_pop` · `street_night` · `cafe_chill` (cafe chay/healthy/hẹn hò — Đi Ăn Thôi Zeroism).
+`pastel_pop` · `street_night` · `cafe_chill` (cafe chay/healthy/hẹn hò — Đi Ăn Thôi Zeroism) · `korean_pop` (quán Hàn/chủ nước ngoài: logo chữ Hàn trong oval vẽ tay, tên quán chữ tròn dày vàng kem, dòng 2 có sao trong lòng chữ — dùng role `title2`).
 Spa: `spa_luxe` · `spa_soft` · `spa_clean` · `spa_vintage` (chi tiết `references/spa.md`).
 Mỗi preset có role: kicker, title, subtitle, caption, dish, dish_desc, minus, note, end_title, end_line, watermark,
 bubble (chat POV), label, pov, stamp, meme_top, meme_bottom. Markup: `{keyword}` tô màu · `\n` · `:pin: :clock: :star: :heart: :spark:`.

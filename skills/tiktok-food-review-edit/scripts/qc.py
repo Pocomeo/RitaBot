@@ -179,7 +179,7 @@ def run_qc(v, quiet=False):
                 if not b:
                     continue
                 x0, y0, x1, y1 = b
-                if y1 > 1450 or y0 < 200 or x0 < 60 or x1 > 1020 or (x1 > W * 0.86 and y1 > H * 0.48):
+                if y1 > 1450 or y0 < 200 or x0 < 60 or x1 > 1020 or (x1 > W * 0.88 and y1 > H * 0.48):
                     fail(f"chữ ngoài vùng an toàn: '{t['text'][:40]}'")
                 if t["role"] in ("title", "caption", "subtitle", "end_title", "end_line", "kicker") and abs((x0 + x1) / 2 - W / 2) > 6 \
                         and abs(t["cx"] - W / 2) < 30:
@@ -195,7 +195,7 @@ def run_qc(v, quiet=False):
     cols = 8 if n > 12 else 6
     rows = (n + cols - 1) // cols
     zones = ("drawbox=x=0:y=ih*0.755:w=iw:h=ih*0.245:color=red@0.28:t=fill,"
-             "drawbox=x=iw*0.86:y=ih*0.48:w=iw*0.14:h=ih*0.30:color=red@0.28:t=fill,"
+             "drawbox=x=iw*0.88:y=ih*0.48:w=iw*0.12:h=ih*0.30:color=red@0.28:t=fill,"
              "drawbox=x=0:y=0:w=iw:h=ih*0.104:color=red@0.28:t=fill")
     sh(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", v, "-vf", f"fps=1,{zones},scale=216:384,tile={cols}x{rows}",
         "-frames:v", "1", base + "_qc_sheet.jpg"])

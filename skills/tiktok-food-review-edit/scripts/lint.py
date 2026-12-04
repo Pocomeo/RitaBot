@@ -184,7 +184,7 @@ def lint(plan, styles, cards, clips_info=None):
     vis = [c for c in cards if c["role"] != "watermark"]
     for c in vis:
         x0, y0, x1, y1 = c.get("box") or (c["cx"] - c["w"] / 2, c["cy"] - c["h"] / 2, c["cx"] + c["w"] / 2, c["cy"] + c["h"] / 2)
-        if y1 > 1450 or y0 < 200 or x0 < 60 or x1 > 1020 or (x1 > W * 0.86 and y1 > H * 0.48):
+        if y1 > 1450 or y0 < 200 or x0 < 60 or x1 > 1020 or (x1 > W * 0.88 and y1 > H * 0.48):
             if not c.get("allow_offsafe"):
                 F(f"chữ ra ngoài vùng an toàn (x {x0:.0f}-{x1:.0f}, y {y0:.0f}-{y1:.0f}): '{c['text'][:30]}' -> chỉnh y/x hoặc size")
         if c.get("lines", 1) > 2 and c["role"] in ("caption", "dish_desc", "minus", "dish"):

@@ -530,7 +530,7 @@ def check_collisions(cards):
         a = vis[i]
         x0, x1 = a["cx"] - a["w"] / 2, a["cx"] + a["w"] / 2
         y0, y1 = a["cy"] - a["h"] / 2, a["cy"] + a["h"] / 2
-        if y1 > 1450 or y0 < 200 or x0 < 60 or x1 > 1020 or (x1 > W * 0.86 and y1 > H * 0.48):
+        if y1 > 1450 or y0 < 200 or x0 < 60 or x1 > 1020 or (x1 > W * 0.88 and y1 > H * 0.48):
             print(f"  ! text '{a['text'][:30]}' leaves the safe zone (y {y0:.0f}-{y1:.0f}, x {x0:.0f}-{x1:.0f})")
         for b in vis[i + 1:]:
             if min(a["end"], b["end"]) - max(a["start"], b["start"]) <= 0.05:

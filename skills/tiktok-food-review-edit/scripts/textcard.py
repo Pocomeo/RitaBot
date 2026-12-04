@@ -174,6 +174,73 @@ def draw_icon(d, kind, x, y, s, col):
         d.polygon([(cx - 2 * r + 1, y + s * 0.18 + r * 1.3), (cx + 2 * r - 1, y + s * 0.18 + r * 1.3), (cx, y + s * 0.92)], fill=(255, 90, 120, 255))
 
 
+def _counter_stars(layer, d, size, col, fill=None):
+    """find enclosed holes of the glyphs and put a small 5-point star in each"""
+    import numpy as np
+    a = np.array(layer.split()[3]) > 110
+    H_, W_ = a.shape
+    outside = np.zeros_like(a)
+    # flood fill the background from the border (4-neighbour BFS on the free pixels)
+    from collections import deque
+    q = deque()
+    for x in range(W_):
+        for y in (0, H_ - 1):
+            if not a[y, x] and not outside[y, x]:
+                outside[y, x] = True; q.append((y, x))
+    for y in range(H_):
+        for x in (0, W_ - 1):
+            if not a[y, x] and not outside[y, x]:
+                outside[y, x] = True; q.append((y, x))
+    while q:
+        y, x = q.popleft()
+        for yy, xx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+            if 0 <= yy < H_ and 0 <= xx < W_ and not a[yy, xx] and not outside[yy, xx]:
+                outside[yy, xx] = True; q.append((yy, xx))
+    holes = ~a & ~outside
+    seen = np.zeros_like(holes)
+    min_area = (size * 0.07) ** 2
+    for y0, x0 in zip(*np.nonzero(holes)):
+        if seen[y0, x0]:
+            continue
+        comp, q = [], deque([(y0, x0)])
+        seen[y0, x0] = True
+        while q:
+            y, x = q.popleft(); comp.append((y, x))
+            for yy, xx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                if 0 <= yy < H_ and 0 <= xx < W_ and holes[yy, xx] and not seen[yy, xx]:
+                    seen[yy, xx] = True; q.append((yy, xx))
+        if len(comp) < min_area:
+            continue
+        ys, xs = zip(*comp)
+        cy, cx = sum(ys) / len(ys), sum(xs) / len(xs)
+        if fill:  # close the counter with the letter colour, star sits on a solid bowl
+            for (y, x) in comp:
+                for yy, xx in ((y, x), (y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                    if 0 <= yy < H_ and 0 <= xx < W_:
+                        layer.putpixel((int(xx), int(yy)), fill)
+        r = max(max(max(ys) - min(ys), max(xs) - min(xs)) * 0.5, size * 0.12)
+        if r < 3:
+            continue
+        pts = []
+        for k in range(10):
+            ang = -math.pi / 2 + k * math.pi / 5
+            rr = r if k % 2 == 0 else r * 0.42
+            pts.append((cx + rr * math.cos(ang), cy + rr * math.sin(ang)))
+        d.polygon(pts, fill=col)
+
+
+def _oval_badge(d, layer, size, col):
+    """two slightly offset ellipse strokes = hand-drawn circle around the text"""
+    bb = layer.getbbox()
+    if not bb:
+        return
+    w = max(3, int(size * 0.075))
+    px, py = (bb[2] - bb[0]) * 0.16 + size * 0.35, (bb[3] - bb[1]) * 0.32 + size * 0.22
+    box = [bb[0] - px, bb[1] - py, bb[2] + px, bb[3] + py]
+    d.ellipse(box, outline=col, width=w)
+    d.arc([box[0] + w * 0.8, box[1] - w * 0.9, box[2] + w * 1.2, box[3] - w * 0.4], start=200, end=320, fill=col, width=max(2, w - 2))
+
+
 def layout(tokens, font, st):
     """wrap tokens into lines; returns list of lines (list of tokens) and per-token advance"""
     size = font.size
@@ -265,6 +332,8 @@ def render(text, st, scale=1.0, seed=7):
     stroke_c = hex2rgb(st["stroke"][1]) if st.get("stroke") else None
     sh = st.get("shadow")
     pad = int(size * 0.9 + (sh[2] * 3 if sh else 0) + stroke_w * 2)
+    if st.get("badge"):
+        pad += int(size * 0.8)
     line_ws = [sum(adv(t) for t in ln) for ln in lines]
     fl_font = None
     if st.get("first_letter_font"):
@@ -352,6 +421,12 @@ def render(text, st, scale=1.0, seed=7):
             y += lh
         y_after = y
 
+    # stars inside the letter counters (o, a, d, e, A...): "Korean Food" look
+    if st.get("counter_stars"):
+        _counter_stars(layer, d, size, hex2rgb(st["counter_stars"]), fill=col)
+    # hand-drawn oval badge around the text (Korean logo "씨앗" look)
+    if st.get("badge") == "oval":
+        _oval_badge(d, layer, size, hex2rgb(st.get("badge_color", st.get("color", "#FFFFFF"))))
     # sparkles / doodles around the block
     bbox = layer.getbbox() or (0, 0, W, H)
     if st.get("sparkles"):

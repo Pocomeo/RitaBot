@@ -4744,5 +4744,265 @@
    "rotate": -8,
    "y": 0.5
   }
+ },
+ "korean_pop": {
+  "_desc": "Quán Hàn / quán có chủ người nước ngoài (SEEAT Korean Food): logo chữ Hàn trong vòng oval vẽ tay, TÊN QUÁN chữ tròn siêu dày (Coiny) vàng kem, dòng 2 'Korean Food' cùng màu có ngôi sao trong lòng chữ, dòng mô tả Nunito nghiêng đậm trắng. Cả khối căn giữa, giữa khung (y≈0.45), đè lên bàn đầy món.",
+  "kicker": {
+   "font": "NotoSansKR-VF.ttf",
+   "fallback": "Coiny-Regular.ttf",
+   "weight": 800,
+   "size": 86,
+   "color": "#FFFFFF",
+   "badge": "oval",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.5,
+    "#000000"
+   ],
+   "y": 0.37
+  },
+  "title": {
+   "font": "Coiny-Regular.ttf",
+   "size": 200,
+   "color": "#F7E27F",
+   "upper": true,
+   "shadow": [
+    0,
+    4,
+    12,
+    0.7,
+    "#1A0F08"
+   ],
+   "y": 0.43,
+   "max_w": 860
+  },
+  "title2": {
+   "font": "Coiny-Regular.ttf",
+   "size": 106,
+   "color": "#F7E27F",
+   "counter_stars": "#2A1A0E",
+   "shadow": [
+    0,
+    4,
+    12,
+    0.7,
+    "#1A0F08"
+   ],
+   "y": 0.5,
+   "max_w": 860
+  },
+  "subtitle": {
+   "font": "Nunito-Italic-VF.ttf",
+   "weight": 900,
+   "size": 46,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.56,
+   "line_gap": 1.12,
+   "max_w": 900
+  },
+  "caption": {
+   "font": "Nunito-Italic-VF.ttf",
+   "weight": 900,
+   "size": 46,
+   "color": "#FFFFFF",
+   "hl": "#F7E27F",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.3,
+   "line_gap": 1.1,
+   "max_w": 860
+  },
+  "dish": {
+   "font": "Coiny-Regular.ttf",
+   "size": 72,
+   "color": "#F7E27F",
+   "counter_stars": "#2A1A0E",
+   "shadow": [
+    0,
+    4,
+    12,
+    0.7,
+    "#1A0F08"
+   ],
+   "y": 0.27
+  },
+  "dish_desc": {
+   "font": "Nunito-Italic-VF.ttf",
+   "weight": 900,
+   "size": 44,
+   "color": "#FFFFFF",
+   "hl": "#F7E27F",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.325,
+   "line_gap": 1.1,
+   "max_w": 860
+  },
+  "minus": {
+   "font": "Nunito-Italic-VF.ttf",
+   "weight": 900,
+   "size": 44,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.3,
+   "line_gap": 1.1,
+   "max_w": 860
+  },
+  "note": {
+   "font": "Itim-Regular.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    2,
+    6,
+    0.6,
+    "#000000"
+   ],
+   "rotate": -10,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "Coiny-Regular.ttf",
+   "size": 120,
+   "color": "#F7E27F",
+   "upper": true,
+   "shadow": [
+    0,
+    4,
+    12,
+    0.7,
+    "#1A0F08"
+   ],
+   "y": 0.34
+  },
+  "end_line": {
+   "font": "Nunito-Italic-VF.ttf",
+   "weight": 900,
+   "size": 42,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.4,
+   "line_gap": 1.2,
+   "max_w": 920
+  },
+  "watermark": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 26,
+   "color": "#FFFFFF",
+   "opacity": 0.45,
+   "y": 0.66
+  },
+  "bubble": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#111111",
+   "bg": [
+    "#FFFFFF",
+    0.96,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  }
  }
 }

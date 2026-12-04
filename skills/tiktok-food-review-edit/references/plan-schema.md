@@ -140,3 +140,14 @@ Làm hàng loạt: `python scripts/batch.py plans/*.json --lint-only` rồi `pyt
 ```
 `food_sfx` nhận 1 tên hoặc danh sách; `food_sfx_at` (giây tính từ đầu clip) 1 số hoặc danh sách. Gain mặc định theo catalog.
 Tên SFX sai -> lint FAIL.
+
+## Hiệu ứng chữ đặc biệt (dùng qua preset hoặc `override`)
+- `"badge": "oval"` — vòng oval vẽ tay bao quanh chữ (`badge_color` đổi màu vòng).
+- `"counter_stars": "#2A1A0E"` — tô kín lòng chữ (o, a, e, d, A…) và đặt ngôi sao màu này vào giữa.
+- `:leaf:` `:dot:` — icon lá xanh, chấm tròn (nhãn món `:dot: TÊN :dot:`).
+Ví dụ khối tiêu đề quán Hàn:
+```jsonc
+{"style": "korean_pop", "block": [{"role": "kicker", "text": "씨앗"}, {"role": "title", "text": "Seeat"},
+  {"role": "title2", "text": "Korean Food"}, {"role": "subtitle", "text": "Quán ăn của anh chủ người Hàn\ncó món gà sốt và tokbokki siu ngon"}],
+ "start": 0, "end": "c2e", "y": 0.41}
+```
