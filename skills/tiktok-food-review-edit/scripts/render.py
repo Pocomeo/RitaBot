@@ -468,8 +468,47 @@ def build_cards(plan, styles, tmpdir, total):
         img, role, y_def, info = make_card(t, sp, styles)
         c = place_card(img, t, role, y_def, info, k, tmpdir, start, end)
         c["k"], c["sp"] = k, sp
+        first_role = t["block"][0]["role"] if "block" in t else t.get("role")
+        st0 = styles.get(sp, {}).get(first_role, {}) if first_role else {}
+        c["idle"] = t.get("idle", st0.get("idle"))
+        c["phase"] = (k * 0.37) % 1
         cards.append(c)
+        if t.get("decor", st0.get("decor")) == "sparkles":
+            cards += sparkle_decor(c, k, tmpdir)
     return cards
+
+
+def sparkle_decor(c, k, tmpdir):
+    """4 outline sparkles around a title that pop in and twinkle (Đi Ăn Thôi 'QUÁN NƯỚNG HÀN')"""
+    from PIL import Image, ImageDraw, ImageFilter
+    x0, y0, x1, y1 = c["box"]
+    w, h = x1 - x0, y1 - y0
+    spots = [(x0 - 0.045 * w, y0 + 0.45 * h, 74), (x0 + 0.03 * w, y0 + 0.02 * h, 46),
+             (x1 + 0.035 * w, y0 + 0.62 * h, 64), (x1 - 0.02 * w, y0 + 0.08 * h, 40)]
+    out = []
+    for j, (sx, sy, s) in enumerate(spots):
+        sx = min(max(sx, 40 + s / 2), W - 40 - s / 2)
+        im = Image.new("RGBA", (s + 20, s + 20), (0, 0, 0, 0))
+        dd = ImageDraw.Draw(im)
+        cxx, cyy, R_, r_ = (s + 20) / 2, (s + 20) / 2, s * 0.48, s * 0.13
+        pts = []
+        for q in range(8):
+            a = -math.pi / 2 + q * math.pi / 4
+            rr = R_ if q % 2 == 0 else r_
+            pts.append((cxx + rr * math.cos(a), cyy + rr * math.sin(a)))
+        dd.polygon(pts, outline=(255, 255, 255, 255), width=max(2, s // 16))
+        sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        sh.putalpha(im.split()[3].point(lambda v: int(v * 0.5)))
+        sh = sh.filter(ImageFilter.GaussianBlur(3))
+        fin = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        fin.alpha_composite(sh, (1, 2)); fin.alpha_composite(im)
+        p = os.path.join(tmpdir, f"spark_{k:03d}_{j}.png")
+        fin.save(p)
+        out.append({"png": p, "start": c["start"] + 0.12 + 0.06 * j, "end": c["end"], "cx": sx, "cy": sy,
+                    "w": fin.width, "h": fin.height, "box": (sx - s / 2, sy - s / 2, sx + s / 2, sy + s / 2),
+                    "anim": "pop", "role": "decor", "image": True, "text": "", "idle": ["twinkle"],
+                    "phase": 0.31 * j, "k": k, "sp": c["sp"], "item": {}})
+    return out
 
 
 def expand_typing(plan, cards, styles, tmpdir):
@@ -579,10 +618,25 @@ def overlay_graph(cards, first_input):
         i = first_input + n
         d = c["end"] - c["start"]
         chain = f"[{i}:v]format=rgba"
+        # idle motion = small continuous movement that keeps the eye on the text (Đi Ăn Thôi style)
+        idle = c.get("idle") or []
+        idle = [idle] if isinstance(idle, str) else list(idle)
+        ph = float(c.get("phase", 0.0))
+        if "wiggle" in idle:  # tiny rocking +-1.7 deg (rotate before any per-frame scale)
+            chain += (f",pad=iw+40:ih+40:20:20:color=black@0,rotate=a='0.03*sin(2*PI*(t+{c['start']:.3f}+{ph})/1.8)'"
+                      f":c=none")
+        factors = []
         if c["anim"] == "pop":
             p = "min(1,t/0.24)"
-            chain += (f",scale=w='trunc(iw*(0.55+0.45*(1+2.70158*pow({p}-1,3)+1.70158*pow({p}-1,2)))/2)*2'"
-                      f":h=-2:eval=frame,fade=in:st=0:d=0.06:alpha=1")
+            factors.append(f"(0.55+0.45*(1+2.70158*pow({p}-1,3)+1.70158*pow({p}-1,2)))")
+        if "breathe" in idle:  # 'breathing' +-2.8 %
+            factors.append(f"(1+0.028*sin(2*PI*(t+{c['start']:.3f}+{ph})/2.2))")
+        if "twinkle" in idle:  # sparkles: shrink/grow like a blinking star
+            factors.append(f"(0.62+0.45*abs(sin(PI*(t+{ph})/1.25)))")
+        if factors:
+            chain += f",scale=w='trunc(iw*{'*'.join(factors)}/2)*2':h=-2:eval=frame"
+        if c["anim"] == "pop":
+            chain += ",fade=in:st=0:d=0.06:alpha=1"
         elif c["anim"] in ("fade", "slide"):
             chain += ",fade=in:st=0:d=0.18:alpha=1"
         if c["anim"] != "none" and d > 0.5:
@@ -592,6 +646,8 @@ def overlay_graph(cards, first_input):
         ys = f"{c['cy']:.1f}-h/2"
         if c["anim"] == "slide":
             ys += f"+46*pow(max(0,1-(t-{c['start']:.3f})/0.28),2)"
+        if "float" in idle:  # gentle up/down drift, same phase for every typing step -> no jumps
+            ys += f"+7*sin(2*PI*t/2.4+{ph * 6.283:.3f})"
         out = f"[o{n}]"
         parts.append(f"{last}[t{n}]overlay=x='{c['cx']:.1f}-w/2':y='{ys}':eval=frame:eof_action=pass:"
                      f"enable='between(t,{c['start']:.3f},{c['end']:.3f})'{out}")
@@ -623,6 +679,10 @@ def auto_sfx(plan, cards):
         elif r == "end_title":
             ev.append({"name": "ding", "at": st, "gain_db": -13})
         elif r == "watermark":
+            continue
+        elif r == "decor":
+            if c["png"].endswith("_0.png"):
+                ev.append({"name": "sparkle", "at": st, "gain_db": -16})
             continue
         elif c.get("typing_step"):
             if mode == "cyhub":

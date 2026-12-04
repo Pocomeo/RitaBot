@@ -327,6 +327,8 @@ def balance(text):
 
 def render(text, st, scale=1.0, seed=7):
     text = unicodedata.normalize("NFC", text)
+    # some fonts (Mali...) draw "•" as a square that looks like a tofu box -> always use the vector dot
+    text = text.replace("•", ":dot:")
     if st.get("upper"):
         text = re.sub(r"(:[a-z]+:)|([^:]+)", lambda m: m.group(1) or m.group(2).upper(), text)
     st = dict(st)

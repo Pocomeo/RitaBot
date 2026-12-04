@@ -5734,5 +5734,253 @@
    "rotate": -8,
    "y": 0.5
   }
+ },
+ "sparkle_float": {
+  "_desc": "Đi Ăn Thôi 'QUÁN NƯỚNG HÀN': chữ Hàn viết tay kẹp giữa dấu ~ uốn cong nhẹ (Gaegu), TIÊU ĐỀ chữ tròn đậm HOA trắng (Baloo 800), dòng phụ viết tay; 4 ngôi sao viền trắng quanh tiêu đề nhấp nháy; cả khối lơ lửng + thở nhẹ liên tục để giữ mắt người xem. Căn giữa y≈0.38 trên cảnh mặt tiền/người bước vào.",
+  "kicker": {
+   "font": "Gaegu-Bold.ttf",
+   "fallback": "Mali-Bold.ttf",
+   "size": 88,
+   "color": "#FFFFFF",
+   "arc": 14,
+   "shadow": [
+    0,
+    3,
+    8,
+    0.55,
+    "#000000"
+   ],
+   "y": 0.31
+  },
+  "title": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 118,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    4,
+    10,
+    0.6,
+    "#1A120C"
+   ],
+   "y": 0.37,
+   "max_w": 900,
+   "idle": [
+    "float",
+    "breathe"
+   ],
+   "decor": "sparkles"
+  },
+  "subtitle": {
+   "font": "Mali-Bold.ttf",
+   "size": 54,
+   "color": "#FFFFFF",
+   "jitter": 1.6,
+   "shadow": [
+    0,
+    3,
+    9,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.425,
+   "max_w": 880
+  },
+  "caption": {
+   "font": "Mali-Bold.ttf",
+   "size": 46,
+   "color": "#FFFFFF",
+   "hl": "#FFE58A",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.3,
+   "line_gap": 1.12,
+   "max_w": 860
+  },
+  "dish": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    4,
+    10,
+    0.6,
+    "#1A120C"
+   ],
+   "y": 0.27,
+   "idle": "float"
+  },
+  "dish_desc": {
+   "font": "Mali-Bold.ttf",
+   "size": 44,
+   "color": "#FFFFFF",
+   "hl": "#FFE58A",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.32,
+   "line_gap": 1.12,
+   "max_w": 860
+  },
+  "minus": {
+   "font": "Mali-Bold.ttf",
+   "size": 46,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.3,
+   "line_gap": 1.12,
+   "max_w": 860
+  },
+  "note": {
+   "font": "Mali-Bold.ttf",
+   "size": 42,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.7,
+    "#000000"
+   ],
+   "rotate": -10,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    4,
+    10,
+    0.6,
+    "#1A120C"
+   ],
+   "y": 0.34,
+   "idle": "float"
+  },
+  "end_line": {
+   "font": "Mali-Bold.ttf",
+   "size": 42,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.395,
+   "line_gap": 1.2,
+   "max_w": 920
+  },
+  "watermark": {
+   "font": "Mali-SemiBold.ttf",
+   "size": 26,
+   "color": "#FFFFFF",
+   "opacity": 0.45,
+   "y": 0.66
+  },
+  "bubble": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#111111",
+   "bg": [
+    "#FFFFFF",
+    0.96,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  }
  }
 }

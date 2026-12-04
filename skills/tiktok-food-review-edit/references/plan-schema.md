@@ -158,3 +158,8 @@ Ví dụ khối tiêu đề quán Hàn:
 - `"line_bg": ["#000000", 0.88, 14, 6]` — hộp màu sau TỪNG dòng chữ (màu, độ đậm, đệm, bo góc).
 - `"check_tiktok_logo": true` (mặc định) — lint dò logo TikTok trong mọi đoạn footage sẽ dùng.
 - Grade `cine_dark` — tối điện ảnh, vùng sáng nén, ấm.
+- `"idle"` — chuyển động nhẹ LIÊN TỤC sau khi chữ xuất hiện (giữ mắt người xem): `"float"` (trôi lên xuống ±7 px, chu kỳ 2,4 s),
+  `"breathe"` (phóng to/thu nhỏ ±2,8 %), `"wiggle"` (lắc ±1,7°), `"twinkle"` (nhấp nháy, cho sticker/sao). Một chuỗi hoặc danh sách; đặt trên text/block
+  hoặc trong preset (role có `"idle"`). Không dùng `breathe` chung với `"anim": "type"`.
+- `"decor": "sparkles"` — 4 ngôi sao viền trắng quanh khối chữ, bật ra lần lượt rồi nhấp nháy, có tiếng sparkle.
+- Dấu "•" trong chữ luôn được vẽ thành chấm tròn vector (tránh font vẽ thành ô vuông).

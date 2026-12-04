@@ -8,3 +8,4 @@ Cormorant Garamond, Ephesis, Imperial Script, Josefin Sans, Lora, Maven Pro, Mon
 Nunito Sans, Pinyon Script, Playfair Display SC, Prata, Raleway. Variable fonts were renamed from Name[wght].ttf to Name-VF.ttf.
 Also: Coiny, Sigmar (OFL).
 Also: Grandstander, Noto Sans Thai, Noto Sans Arabic, Noto Sans Symbols 2 (OFL) - fallback fonts for kaomoji/symbols.
+Also: Gaegu (OFL) - Korean handwriting for kicker lines.

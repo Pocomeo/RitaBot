@@ -185,7 +185,7 @@ def run_qc(v, quiet=False):
 
     # ---------- text placement (from the manifest boxes = solid glyph pixels)
     if man:
-        texts = [t for t in man["texts"] if t["role"] != "watermark"]
+        texts = [t for t in man["texts"] if t["role"] not in ("watermark", "decor")]
         if texts:
             (ok if min(t["start"] for t in texts) <= 0.3 else fail)("có chữ hook ngay frame đầu")
             for t in texts:

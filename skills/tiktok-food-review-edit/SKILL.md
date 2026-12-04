@@ -37,7 +37,7 @@ và **không bao giờ gửi video lỗi**: render.py tự chặn lỗi trước
 5. **Bố cục chữ** theo 10 bố cục ở `references/style-bible.md` §7 (nhãn món cố định + bình luận đổi; chữ dưới mặt;
    nhãn uốn theo vành bát; nhãn nghiêng theo khay; câu kể chia nhiều cảnh; chia đôi màn hình có dải đen chứa chữ
    `split_band`; bookend mở/kết cùng cảnh bước vào quán; nhãn món 2 tầng `:dot: TÊN :dot:`; chữ gõ từng ký tự `"anim": "type"`;
-   câu hỏi lựa chọn A hay B; cảnh hoá đơn…).
+   câu hỏi lựa chọn A hay B; cảnh hoá đơn; chữ chuyển động nhẹ liên tục `"idle": ["float","breathe"]` + sao nhấp nháy `"decor": "sparkles"`…).
 6. **Meme** theo `references/meme-catalog.md`: tối đa 1 meme/10 s, không ở hook/end card, chê nhẹ đi kèm
    `diem_tru_nho`/`khoan_da`/`freeze_zoom` rất hợp.
 7. **plan.json** từ `assets/templates/` (review_bold, vlog_diary_vo, cute_hand, cafe_chill, story_dark, spa_soft). Chữ bám cảnh bằng
@@ -63,7 +63,7 @@ Food (học từ video mẫu + preset cũ của CY HUB): `A_condensed` (Xiao Ge)
 `D_vibe_hand` (Tiệm Nướng) · `E_bold_geo` (Butoomac) · `F_serif` (Thất Lý Tương) · `G_trend_city` ("X in my city") ·
 `H_kol_fast` (KOL nhanh) · `I_doodle` · `review_bold` · `brand_script` · `cute_hand` · `vlog_diary` (diuanhlaca) ·
 `pastel_pop` · `street_night` · `cafe_chill` (cafe chay/healthy/hẹn hò — Đi Ăn Thôi Zeroism) · `korean_pop` (quán Hàn/chủ nước ngoài: logo chữ Hàn trong oval vẽ tay, tên quán chữ tròn dày vàng kem, dòng 2 có sao trong lòng chữ — dùng role `title2`) · `story_dark` (@utcungdidau: hook câu hỏi lựa chọn có chữ gõ từng ký tự, caption nhỏ, nhận xét thật, màu cine_dark) ·
-`bbq_night` (quán nướng đêm: tên quán vàng viền nâu uốn cong, end card từng dòng trên hộp đen) · `question_hook` (hook câu hỏi theo địa điểm: kaomoji ฅ^•ﻌ•^ฅ + "SÀI GÒN" chữ tròn dày kem + "Quán ăn healthy ở đâu ngon ?").
+`bbq_night` (quán nướng đêm: tên quán vàng viền nâu uốn cong, end card từng dòng trên hộp đen) · `sparkle_float` (Đi Ăn Thôi: chữ Hàn viết tay ~ ~, QUÁN NƯỚNG HÀN trắng có sao viền nhấp nháy, cả khối lơ lửng/thở nhẹ) · `question_hook` (hook câu hỏi theo địa điểm: kaomoji ฅ^•ﻌ•^ฅ + "SÀI GÒN" chữ tròn dày kem + "Quán ăn healthy ở đâu ngon ?").
 Spa: `spa_luxe` · `spa_soft` · `spa_clean` · `spa_vintage` (chi tiết `references/spa.md`).
 Mỗi preset có role: kicker, title, subtitle, caption, dish, dish_desc, minus, note, end_title, end_line, watermark,
 bubble (chat POV), label, pov, stamp, meme_top, meme_bottom. Markup: `{keyword}` tô màu · `\n` · `:pin: :clock: :star: :heart: :spark:`.

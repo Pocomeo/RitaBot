@@ -212,7 +212,7 @@ def lint(plan, styles, cards, clips_info=None):
               "vd 'giờ trưa lên món hơi lâu', 'trời mưa chỉ ngồi được bên trong'. Tắt bằng 'honest_review': false nếu khách không cho")
 
     # ---------- layout checks on rendered cards
-    vis = [c for c in cards if c["role"] != "watermark"]
+    vis = [c for c in cards if c["role"] not in ("watermark", "decor")]
     for c in vis:
         x0, y0, x1, y1 = c.get("box") or (c["cx"] - c["w"] / 2, c["cy"] - c["h"] / 2, c["cx"] + c["w"] / 2, c["cy"] + c["h"] / 2)
         if y1 > 1450 or y0 < 200 or x0 < 60 or x1 > 1020 or (x1 > W * 0.88 and y1 > H * 0.48):

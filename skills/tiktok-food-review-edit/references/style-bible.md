@@ -186,6 +186,15 @@ Ký tự kaomoji nào không có font nào vẽ được thì lint báo lỗi ph
 | 29 | **End card chữ nhỏ trắng ở trên khung** (story_dark) hoặc **từng dòng trên hộp đen** (bbq_night) | `end_title`/`end_line` của preset; `"line_bg": ["#000000", 0.88, 14, 6]` dùng cho preset khác |
 | 30 | **Màu tối điện ảnh**: sáng thấp, vùng sáng nén (không trắng loá), ấm | `"grade": "cine_dark"` |
 
+### Chữ chuyển động nhẹ để giữ mắt (Đi Ăn Thôi "QUÁN NƯỚNG HÀN") — preset `sparkle_float`
+| # | Bố cục / chuyển động | Cách làm |
+|---|---|---|
+| 31 | **Chữ Hàn viết tay kẹp giữa 2 dấu ~**, uốn cong nhẹ, trên cùng | kicker `"~ 사랑해요 ~"` (font Gaegu — chỉ cho chữ Hàn/Latin, không có dấu tiếng Việt) |
+| 32 | **TIÊU ĐỀ chữ tròn đậm HOA trắng + 4 ngôi sao viền trắng quanh chữ, sao bật ra rồi nhấp nháy** | `"decor": "sparkles"` (preset đã bật cho title) |
+| 33 | **Cả khối lơ lửng lên xuống + "thở" phóng to thu nhỏ rất nhẹ suốt thời gian hiện** — chữ không đứng im nên mắt người xem bám theo | `"idle": ["float", "breathe"]`; thêm `"wiggle"` (lắc ±1,7°) cho sticker/nhãn |
+| 34 | **Dòng phụ viết tay nét nảy nhẹ**, kết bằng dấu chấm ("rẻ xịn giống phim Hàn •") | subtitle Mali + `jitter`; dấu "•" tự đổi sang chấm vector (font Mali vẽ "•" thành ô vuông) |
+Đặt khối ở tâm y≈0.37 trên cảnh mặt tiền/người bước vào quán. Chuyển động phải NHẸ (±7 px, ±3%): mạnh hơn sẽ thành rẻ tiền.
+
 Thêm: tên quán đặt **cạnh** biển hiệu, không đè chữ trên biển; ảnh me nu thì chữ ở trên/dưới, không che món;
 watermark mờ 40–60% đặt giữa khung dưới (y≈0.62–0.66) hoặc logo góc trên phải.
 
