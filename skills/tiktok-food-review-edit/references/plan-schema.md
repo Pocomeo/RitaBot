@@ -154,3 +154,7 @@ Ví dụ khối tiêu đề quán Hàn:
 - Kaomoji / ký tự đặc biệt (ฅ^•ﻌ•^ฅ, ✧, ♡, ★, chữ Thái…): gõ thẳng vào text, engine tự dùng font phụ cho ký tự font chính không có.
   Emoji màu (😋🔥) vẫn KHÔNG được — lint chặn.
 - `"fit": true` — ép 1 dòng: tự thu nhỏ chữ (tối đa -28%) thay vì xuống dòng.
+- `"anim": "type"` — chữ hiện từng ký tự kèm con trỏ `|` (chỉ cho text đơn, không cho block). Gõ trong ~0,07 s/ký tự (tối đa 1,1 s), có tiếng tick nhẹ.
+- `"line_bg": ["#000000", 0.88, 14, 6]` — hộp màu sau TỪNG dòng chữ (màu, độ đậm, đệm, bo góc).
+- `"check_tiktok_logo": true` (mặc định) — lint dò logo TikTok trong mọi đoạn footage sẽ dùng.
+- Grade `cine_dark` — tối điện ảnh, vùng sáng nén, ấm.

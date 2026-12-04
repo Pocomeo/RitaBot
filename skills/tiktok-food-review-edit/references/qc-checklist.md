@@ -11,6 +11,7 @@ FAIL = dừng, không render (chỉ vượt bằng `--force` khi sếp đồng �
 | Font chưa cài / bị thay bằng font dự phòng / font mặc định hệ thống (Arial, DejaVu, Roboto…) | `resolve_font` |
 | Chưa chỉnh màu (`grade` thiếu hoặc `none`) | plan |
 | Từ cấm, số điện thoại, claim y tế/spa | regex |
+| **Footage dính logo TikTok** (logo nảy góc, outro) — trừ khi đã `blur` đúng vùng logo | `tiktok_mark.py` (dò viền cyan+đỏ của logo) |
 | Giọng quảng cáo (≥3 cụm sáo rỗng) | danh sách `AD_SPEAK` |
 | Review toàn khen (không có ý chê nhẹ) | role `minus` / `tone: minus` / từ khoá chê |
 | Chữ đè chữ, meme đè chữ, chữ ra ngoài vùng an toàn (y 200–1450, x 60–1020, tránh cột nút phải) | hộp chữ thật (không tính bóng) |
@@ -37,6 +38,7 @@ FAIL -> file bị đổi tên `*_QC_FAILED.mp4`:
 | **Chưa chỉnh màu thật** (khung ra gần y hệt footage gốc) | so khung output với khung nguồn cùng thời điểm |
 | **Ám vàng/cam** (vùng trắng/trung tính lệch R-B > 38; mẫu viral 10–27) | vùng trung tính |
 | Cháy sáng > 4% khung | histogram |
+| **Video ra dính logo TikTok / outro TikTok** | `tiktok_mark.py` mỗi 0,5 s |
 | Chữ lệch tâm > 6 px, chữ ngoài vùng an toàn, không hook | manifest |
 WARN: loudness lệch, cảnh tối, màu lạnh, khung đen, hình đứng im, nhịp cắt lệch mẫu, thiếu end card.
 

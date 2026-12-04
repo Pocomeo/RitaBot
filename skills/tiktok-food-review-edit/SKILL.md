@@ -21,6 +21,7 @@ và **không bao giờ gửi video lỗi**: render.py tự chặn lỗi trước
 | `render.py plan.json --preview` | ảnh tĩnh mọi khoảnh khắc có chữ (đã chỉnh màu) |
 | `render.py plan.json` | LINT -> tự sửa độ đọc -> dựng -> QC. Ra `out.mp4` (CRF 21 giao) + `out_master.mp4` (CRF 15). QC FAIL -> `*_QC_FAILED.mp4` |
 | `qc.py out.mp4` | QC lại 1 file bất kỳ |
+| `tiktok_mark.py file.mp4` | dò logo TikTok / outro TikTok trong footage hoặc thành phẩm (lint + QC tự gọi) |
 | `batch.py plans/*.json` | làm hàng loạt: kiểm trùng lặp giữa các video, render, bảng bàn giao đánh số |
 | `meme_lib.py list / search / add / import-folder / card / sheet` | thư viện meme (24 thẻ tự tạo + meme team sưu tầm) |
 | `sfx_lib.py list / search / split / add / preview` | SFX: 11 âm thật đang trend cho đồ ăn (âm mở đầu trend, cắn giòn, nhai, húp mì, hút ống hút, chiên, xé gói snack) + thư viện team + tách SFX từ video sếp gửi |
@@ -35,10 +36,11 @@ và **không bao giờ gửi video lỗi**: render.py tự chặn lỗi trước
 4. **Viết chữ** theo `references/caption-copywriting.md`: kể như nhắn cho bạn, cụ thể, 1 ý chê nhẹ có mẹo, không sáo rỗng.
 5. **Bố cục chữ** theo 10 bố cục ở `references/style-bible.md` §7 (nhãn món cố định + bình luận đổi; chữ dưới mặt;
    nhãn uốn theo vành bát; nhãn nghiêng theo khay; câu kể chia nhiều cảnh; chia đôi màn hình có dải đen chứa chữ
-   `split_band`; bookend mở/kết cùng cảnh bước vào quán; nhãn món 2 tầng `:dot: TÊN :dot:`…).
+   `split_band`; bookend mở/kết cùng cảnh bước vào quán; nhãn món 2 tầng `:dot: TÊN :dot:`; chữ gõ từng ký tự `"anim": "type"`;
+   câu hỏi lựa chọn A hay B; cảnh hoá đơn…).
 6. **Meme** theo `references/meme-catalog.md`: tối đa 1 meme/10 s, không ở hook/end card, chê nhẹ đi kèm
    `diem_tru_nho`/`khoan_da`/`freeze_zoom` rất hợp.
-7. **plan.json** từ `assets/templates/` (review_bold, vlog_diary_vo, cute_hand, cafe_chill, spa_soft). Chữ bám cảnh bằng
+7. **plan.json** từ `assets/templates/` (review_bold, vlog_diary_vo, cute_hand, cafe_chill, story_dark, spa_soft). Chữ bám cảnh bằng
    `"c3"`/`"c5e"`, clip đo bằng `beats`. Schema: `references/plan-schema.md`.
 8. `render.py --preview` -> xem ảnh -> sửa. Rồi `render.py` (tự lint + QC). Sửa hết `[FAIL]`, xử lý `[WARN]`.
 9. **Tự nhìn trước khi gửi** (bắt buộc, xem `references/qc-checklist.md`): mở `*_text_check.jpg` và `*_qc_sheet.jpg`,
@@ -60,7 +62,8 @@ và **không bao giờ gửi video lỗi**: render.py tự chặn lỗi trước
 Food (học từ video mẫu + preset cũ của CY HUB): `A_condensed` (Xiao Ge) · `B_script` (Moggumeong) · `C_cute_arc` (Tròn Kitchen) ·
 `D_vibe_hand` (Tiệm Nướng) · `E_bold_geo` (Butoomac) · `F_serif` (Thất Lý Tương) · `G_trend_city` ("X in my city") ·
 `H_kol_fast` (KOL nhanh) · `I_doodle` · `review_bold` · `brand_script` · `cute_hand` · `vlog_diary` (diuanhlaca) ·
-`pastel_pop` · `street_night` · `cafe_chill` (cafe chay/healthy/hẹn hò — Đi Ăn Thôi Zeroism) · `korean_pop` (quán Hàn/chủ nước ngoài: logo chữ Hàn trong oval vẽ tay, tên quán chữ tròn dày vàng kem, dòng 2 có sao trong lòng chữ — dùng role `title2`) · `question_hook` (hook câu hỏi theo địa điểm: kaomoji ฅ^•ﻌ•^ฅ + "SÀI GÒN" chữ tròn dày kem + "Quán ăn healthy ở đâu ngon ?").
+`pastel_pop` · `street_night` · `cafe_chill` (cafe chay/healthy/hẹn hò — Đi Ăn Thôi Zeroism) · `korean_pop` (quán Hàn/chủ nước ngoài: logo chữ Hàn trong oval vẽ tay, tên quán chữ tròn dày vàng kem, dòng 2 có sao trong lòng chữ — dùng role `title2`) · `story_dark` (@utcungdidau: hook câu hỏi lựa chọn có chữ gõ từng ký tự, caption nhỏ, nhận xét thật, màu cine_dark) ·
+`bbq_night` (quán nướng đêm: tên quán vàng viền nâu uốn cong, end card từng dòng trên hộp đen) · `question_hook` (hook câu hỏi theo địa điểm: kaomoji ฅ^•ﻌ•^ฅ + "SÀI GÒN" chữ tròn dày kem + "Quán ăn healthy ở đâu ngon ?").
 Spa: `spa_luxe` · `spa_soft` · `spa_clean` · `spa_vintage` (chi tiết `references/spa.md`).
 Mỗi preset có role: kicker, title, subtitle, caption, dish, dish_desc, minus, note, end_title, end_line, watermark,
 bubble (chat POV), label, pov, stamp, meme_top, meme_bottom. Markup: `{keyword}` tô màu · `\n` · `:pin: :clock: :star: :heart: :spark:`.
@@ -68,11 +71,14 @@ KHÔNG dùng emoji màu trong chữ (font không vẽ được -> lint chặn); 
 (engine tự lấy font phụ cho từng ký tự).
 
 ## Grade — màu
-Food: `appetite_warm` (mặc định) · `red_spicy` · `night_glow` · `bright_cafe` · `moody_film` · `fresh_clean`.
+Food: `appetite_warm` (mặc định) · `red_spicy` · `night_glow` · `bright_cafe` · `moody_film` · `fresh_clean` · `cine_dark` (tối điện ảnh, vùng sáng nén).
 Spa: `spa_soft` · `spa_clean` · `spa_candle`. `grade_strength` 0.6–0.85 thường dùng; footage rực -> 0.4–0.5.
 Màu ngon nhưng KHÔNG ngả vàng; da người tự nhiên.
 
 ## Luật cứng CY HUB (lint thực thi)
+- **KHÔNG BAO GIỜ để dính logo TikTok** (logo nảy ở góc + @username, outro màn đen logo cuối video) trong video giao.
+  Video tải từ app TikTok chỉ để học phong cách, không làm footage. Footage có logo: lấy bản không watermark,
+  hoặc `blur` đúng vùng logo, cắt outro. lint chặn footage dính logo; QC chặn video ra có logo (`tiktok_mark.py`).
 - Không đè chữ lên chữ có sẵn trong footage (biển, caption KOL, bảng rá) — kiểm bằng `--preview`.
 - Làm mờ số điện thoại trên biển (`"blur": [[x,y,w,h]]`); không hotline; không "đặt bàn" (-> giữ chỗ).
 - "rá" không "giá", "me nu", "dép lào" (không Zalo); không "rượu", "soju", "giải phẫu"; không ghi rá khi chưa có rá hiện tại.

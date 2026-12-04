@@ -18,6 +18,7 @@ Writes:
   <out>.qc.txt          the report
 """
 import json, os, re, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 W, H = 1080, 1920
 
@@ -142,6 +143,19 @@ def run_qc(v, quiet=False):
                 (fail if d < 1.2 else ok)(f"màu đã chỉnh (độ khác so với footage gốc: {d:.1f}; dưới 1.2 = coi như CHƯA chỉnh màu)")
         elif man and man.get("grade") in (None, "none") and not man.get("grade_ok_none"):
             fail("plan không có grade: video chưa chỉnh màu")
+
+    # ---------- TikTok logo / watermark / outro: never allowed in a delivered video
+    try:
+        import tiktok_mark
+        tm = tiktok_mark.scan(v, step=0.5)
+        if tiktok_mark.verdict(tm):
+            fail(f"DÍNH LOGO TIKTOK ở {len(tm['hits'])} khung (vd {tm['hits'][0][0]}s, vị trí {tm['hits'][0][2]})"
+                 + (f"; có outro TikTok từ {tm['outro_start']}s" if tm["outro_start"] else "")
+                 + " -> dùng footage không watermark / blur vùng logo / cắt outro")
+        else:
+            ok("không có logo TikTok")
+    except ImportError:
+        warn("thiếu numpy: không kiểm được logo TikTok")
 
     # ---------- black / frozen frames
     bd = sh(["ffmpeg", "-nostdin", "-i", v, "-vf", "blackdetect=d=0.08:pix_th=0.06", "-an", "-f", "null", "-"]).stderr

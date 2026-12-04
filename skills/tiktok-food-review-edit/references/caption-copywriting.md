@@ -42,6 +42,8 @@ Khuyến mãi dùng "chỉ còn". Không ghi con số rá nếu sếp chưa đư
 ## 3. Công thức câu hay
 - **[Chi tiết] + [cảm giác]**: "Sốt sệt bám từng sợi mì, cuộn 1 đũa là đủ vị."
 - **[Kỳ vọng] -> [thực tế]**: "Tưởng quán nhỏ trong hẻm chắc bình thường… ai dè."
+- **[Tip thật có giờ giấc]** (@utcungdidau): "Đi từ 17h–18h còn được tặng bánh hẹ" · "Các bạn nhân viên sẽ nướng cho mình từ a–z, việc của mình chỉ việc ăn thôi".
+- **[Cảnh hoá đơn]**: "Rá okilah" / "2 đứa no căng mà hoá đơn nhẹ nhàng" (không ghi số nếu chưa có rá thật).
 - **[Mẹo dùng]**: "Chấm sốt xanh trước, sốt đỏ sau mới đã." · "Đi 2 người gọi 1 phần là đủ, để bụng ăn món khác."
 - **[Người thật]**: "Đứa bạn tui không ăn cay mà gắp hoài." · "Bàn bên cạnh gọi thêm phần thứ hai."
 - **[Con số cụ thể]**: "Ngồi 1 tiếng mà than vẫn đỏ." · "Tô to bằng mặt tui."
@@ -76,6 +78,9 @@ Mỗi video review có **đúng 1 ý chê** (2 nếu video > 60 s). Lint FAIL n�
 | Me nu | "Món chay {chưa nhiều}, đi với bạn ăn chay thì cân nhắc" |
 | Giờ mở cửa | "Quán bán {tới 9h tối} thôi, cú đêm thì hơi tiếc" |
 | Món phụ | "Món tráng miệng thì {bình thường}, tập trung món chính là đủ" |
+| Ít nhân viên | "Mình đi giờ trưa khá đông, quán chỉ có {1 cô bếp & 1 bạn phục vụ}" (để người xem tự hiểu là sẽ chờ) |
+| Nêm nếm | "Canh nêm nhạt, có thể thêm {muối/tiêu/ớt} cho đậm đà hơn" |
+| Panchan/đồ kèm | "Panchan {đơn giản}" — nói ngắn, không chê nặng |
 | Spa | "Cuối tuần {kín lịch}, nhớ giữ chỗ trước 1–2 ngày" · "Phòng máy lạnh {hơi lạnh}, mang theo áo khoác mỏng" |
 
 **Cách nói khéo**: "Điểm trừ nhỏ:", "Nói thiệt là…", "Chỉ tiếc là…", "Lưu ý xíu:", "Nếu khó tính thì…", "Bù lại…".
@@ -90,6 +95,7 @@ Không dùng: "dở", "tệ", "thất vọng", "không nên tới".
 | Núp hẻm / bất ngờ | "Quán Nhật núp hẻm mà ngon hơn tui tưởng" |
 | So sánh | "Thịt nướng y như phim Hàn mà khỏi bay qua Hàn" |
 | POV | "POV: rủ đứa bạn kén ăn đi ăn lẩu" |
+| Hoàn cảnh + lựa chọn A hay B (@utcungdidau, rất dễ lên xu hướng) | "Trời mưa / mọi người sẽ chọn đi ăn {mì lạnh} hay {canh nóng}?" · "Trời nóng / chọn {trà sữa} hay {nước mía}?" — video sau đó trả lời "quán này có cả 2" |
 | Câu hỏi theo địa điểm (Băng Nhi Ăn Gì Thế) | "SÀI GÒN / Quán ăn healthy ở đâu ngon ?" · "QUẬN 1 / Ăn trưa dưới 100k ở đâu ?" — trả lời ngay bằng chính video; caption đăng bài hỏi lại người xem ("liệu đây có phải là nơi các bạn muốn đến?") |
 | Loại quán + hợp với dịp gì (Đi Ăn Thôi) | "TIỆM CAFE CHAY / nhẹ nhàng hợp hẹn hò lắm" · "Chân ái của team \"thích ăn chay thêm cafe\"" |
 | Câu khẳng định đời | "Đây là bữa ốc tui muốn ăn lại nhất năm nay" |

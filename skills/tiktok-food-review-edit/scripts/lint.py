@@ -117,6 +117,37 @@ def lint(plan, styles, cards, clips_info=None):
     for n, where in names:
         if n and not (os.path.exists(n) or sfx_lib.sfx_info(n)):
             F(f"{where}: không có âm thanh '{n}' (python scripts/sfx_lib.py list)")
+    # footage saved from the TikTok app carries the bouncing logo + outro -> never deliver it
+    if plan.get("check_tiktok_logo", True):
+        try:
+            import tiktok_mark
+            per_file = {}
+            for i, c in enumerate(plan["clips"]):
+                items = [c] if "src" in c else [s if isinstance(s, dict) else {"src": s} for s in c.get("srcs", [])]
+                for it in items:
+                    if not it.get("src") or not os.path.exists(it["src"]):
+                        continue
+                    st0 = float(it.get("in", c.get("in", 0) if it is c else 0))
+                    dd = float(c.get("_dur", 1.2)) * float(c.get("speed", 1))
+                    n_s = max(3, min(8, int(dd / 0.25)))
+                    per_file.setdefault(it["src"], []).append((i, [st0 + dd * (k + 0.5) / n_s for k in range(n_s)]))
+            for src, uses in per_file.items():
+                times = [t for _, ts in uses for t in ts]
+                r = tiktok_mark.scan(src, times=times)
+                def covered(i, pt):
+                    for b in plan["clips"][i].get("blur", []):
+                        bx, by, bw, bh = b["box"] if isinstance(b, dict) else b
+                        if bx <= pt[0] <= bx + bw and by <= pt[1] <= by + bh:
+                            return True
+                    return False
+                hits = [h for h in r["hits"] if not any(covered(i, h[2]) for i, ts in uses for t in ts if abs(h[0] - t) < 0.01)]
+                r["hits"] = hits
+                if r["hits"]:
+                    bad = sorted({i for i, ts in uses for t in ts if any(abs(h[0] - t) < 0.01 for h in r["hits"])})
+                    F(f"footage DÍNH LOGO TIKTOK: {os.path.basename(src)} (clip {bad}, vị trí {r['hits'][0][2]}) -> "
+                      "tải bản không watermark, hoặc thêm \"blur\" đúng vùng logo, hoặc bỏ đoạn đó; nhớ cắt outro TikTok")
+        except ImportError:
+            Wn("thiếu numpy: không kiểm được logo TikTok trong footage")
     seen = {}
     for i, c in enumerate(plan["clips"]):
         if "src" not in c:
@@ -155,7 +186,7 @@ def lint(plan, styles, cards, clips_info=None):
             plain = strip_markup(txt)
             if re.search(r"  +", plain) or re.search(r" [,.!?…:]", plain) or re.search(r"[,][^\s\d\n]", plain):
                 Wn(f"khoảng trắng/dấu câu lệch: '{plain[:40]}'")
-            if txt.count("{") > 1 and role in ("caption", "dish_desc", "minus"):
+            if txt.count("{") > 1 and role in ("caption", "dish_desc", "minus") and " hay " not in plain.lower():
                 Wn(f"nhiều hơn 1 cụm tô màu: '{plain[:40]}' (chỉ tô 1 cụm đắt nhất)")
             if role not in ("watermark",):
                 all_text.append((role, txt))

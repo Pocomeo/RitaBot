@@ -118,6 +118,17 @@ def main():
             if w_ and h_ and w_ / h_ > 0.6:
                 flags.append(f"NOT 9:16 -> crop loses {100*(1-(h_*9/16)/w_):.0f}% width, set focus [x,y]")
             info["flags"] = flags
+        try:
+            sys.path.insert(0, HERE)
+            import tiktok_mark
+            tm = tiktok_mark.scan(f, step=1.0)
+            if tiktok_mark.verdict(tm):
+                info.setdefault("flags", []).append(
+                    f"DÍNH LOGO TIKTOK ({len(tm['hits'])} khung) -> lấy bản không watermark / blur / bỏ"
+                    + (f"; outro TikTok từ {tm['outro_start']}s" if tm["outro_start"] else ""))
+                info["tiktok_logo"] = tm
+        except Exception:
+            pass
         info["sheet_every_s"] = sheet(f, os.path.join(a.out, os.path.splitext(os.path.basename(f))[0] + "_sheet.jpg"), info["dur"])
         report.append(info)
         print(f"{os.path.basename(f)[:28]:28} {info['dur']:5.1f} {str(info['w'])+'x'+str(info['h']):>10} {info['fps']:5.1f} "

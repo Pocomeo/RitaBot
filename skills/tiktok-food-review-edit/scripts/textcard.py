@@ -386,6 +386,8 @@ def render(text, st, scale=1.0, seed=7):
     jit = st.get("jitter", 0) * scale
     glyph_boxes = []
 
+    reveal = st.get("_reveal")
+    line_rects = []
     if arc and len(lines) == 1:
         # text on a circular arc (like "The Crab Shack")
         ln = lines[0]
@@ -394,12 +396,18 @@ def render(text, st, scale=1.0, seed=7):
         R = total / ang
         cx, cy = W / 2, pad + R + size * 0.2
         a = -ang / 2
-        for t in ln:
+        for ti, t in enumerate(ln):
             w = adv(t)
             mid = a + (w / 2) / R
             g = Image.new("RGBA", (int(size * 2), int(size * 2)), (0, 0, 0, 0))
             gd = ImageDraw.Draw(g)
             c = hl_col if t[2] else col
+            if reveal is not None and ti >= reveal:
+                if ti == reveal and st.get("cursor", True):
+                    t = ("ch", "|", False)
+                else:
+                    a += w / R
+                    continue
             if t[0] == "icon":
                 draw_icon(gd, t[1], size * 0.5, size * 0.5, size, c)
             else:
@@ -412,9 +420,14 @@ def render(text, st, scale=1.0, seed=7):
         y_after = pad + size * 1.6
     else:
         y = pad
+        ci = 0  # running token index for the typewriter reveal
         for li, ln in enumerate(lines):
             x = (W - line_ws[li]) / 2
-            per_char = st.get("tracking") or jit or fl_font or need_fb
+            if st.get("line_bg"):  # box behind each line (black label boxes, end card)
+                lc, lo, lp, lr = st["line_bg"]
+                line_rects.append(([x - lp, y + asc * 0.12 - lp * 0.55, x + line_ws[li] + lp, y + asc + desc * 0.3 + lp * 0.55],
+                                   hex2rgb(lc, int(255 * lo)), lr))
+            per_char = st.get("tracking") or jit or fl_font or need_fb or reveal is not None
             if not per_char:
                 # draw runs of same colour for proper kerning
                 run, run_hl = "", None
@@ -437,6 +450,11 @@ def render(text, st, scale=1.0, seed=7):
                 for i, t in enumerate(ln):
                     c = hl_col if t[2] else col
                     dy = rnd.uniform(-jit, jit) if jit else 0
+                    ci += 1
+                    if reveal is not None and ci > reveal:
+                        if ci == reveal + 1 and st.get("cursor", True):
+                            d.text((x, y), "|", font=font, fill=col)
+                        x += adv(t); continue
                     if t[0] == "icon":
                         draw_icon(d, t[1], x, y + dy + (asc - size) * 0.5, size * 0.95, c)
                         x += adv(t); continue
@@ -484,6 +502,10 @@ def render(text, st, scale=1.0, seed=7):
             d.polygon(pts, outline=(255, 255, 255, 255), width=max(2, int(size * 0.04)))
 
     out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    if line_rects:
+        od = ImageDraw.Draw(out)
+        for rect, fill, rad in line_rects:
+            od.rounded_rectangle(rect, radius=rad, fill=fill)
     if st.get("bg"):
         bc, bo, br, bp = st["bg"]
         bb = layer.getbbox()
@@ -505,11 +527,13 @@ def render(text, st, scale=1.0, seed=7):
         out.putalpha(a)
     out.info["lines"] = len(lines)
     bb = out.getbbox()
-    if bb:
+    if bb or st.get("_crop"):
         m = int(8 + (sh[2] * 2 if sh else 0))
         n = out.info["lines"]
-        out = out.crop((max(0, bb[0] - m), max(0, bb[1] - m), min(out.width, bb[2] + m), min(out.height, bb[3] + m)))
+        box = st.get("_crop") or (max(0, bb[0] - m), max(0, bb[1] - m), min(out.width, bb[2] + m), min(out.height, bb[3] + m))
+        out = out.crop(box)
         out.info["lines"] = n
+        out.info["crop"] = box
     return out
 
 

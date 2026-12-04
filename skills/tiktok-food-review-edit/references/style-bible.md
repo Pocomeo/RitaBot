@@ -18,8 +18,10 @@ Nguồn: 10 video mẫu sếp gửi (576x1024, 30 fps, 25–128 s). Số liệu 
 | 9 | Tiệm Nướng Trước Sân Tân Bình | 33 s | 1,00 s | Viết tay tròn (Mali) trắng, kicker Hàn màu cam, caption nghiêng nhẹ theo món | Ấm vừa | "rá siu hạt dẻ", "từ 30xu thui", "tin được khum". Tên món đặt xoay nghiêng cạnh món |
 | 10 | Tròn Kitchen (cơm Nhật) Q3 — @tuhoangdethuong | 25 s | 1,48 s | "Tròn Kitchen" viết tay vàng nảy chữ (jitter) + mô tả viết tay | Ấm, rực | Cận lòng đỏ trứng + đũa, khò lửa sushi, watermark "video by …" mờ |
 | 11 | Zeroism vegan (tiệm cafe chay) Thảo Điền — Đi Ăn Thôi | 27 s | 1,23 s (cực đều) | Tên quán viết tay nghiêng nhỏ + "TIỆM CAFE CHAY" Baloo HOA trắng + lá xanh + dòng phụ viết tay + hàng sparkle; nhãn món 2 tầng "• SOURDOUGH ROASTED BAGUETTE •" vàng nhỏ giãn chữ + 2 dòng mô tả viết tay; keyword xanh bạc hà | Tự nhiên sáng (Y 116, Sat thấp 19, ấm nhẹ) | **Chia đôi trên/dưới có dải đen giữa, caption nằm trên dải**; mở và kết bằng cùng cảnh người bước vào quán (bookend); cảnh thành phố về đêm làm mood; caption USP trên cảnh pha chế/nguyên liệu ("Không dùng sữa bò, trứng, mật ong…"); preset `cafe_chill`, template `cafe_chill.json` |
+| 12 | Jinji Korean Food Q7 — @utcungdidau | 32 s | ~1,3 s | Hook câu hỏi lựa chọn: "Trời mưa" **gõ từng chữ có con trỏ** trên đường cong nhẹ + "mọi người sẽ chọn / đi ăn {mì lạnh} hay {canh nóng}?" (2 từ khoá vàng); caption nhỏ trắng đậm (Be Vietnam Pro) ở y≈0.24 | **Tối điện ảnh** (Y 79, vùng sáng nén ~117–138, ấm) | Kể chuyện ngôi thứ nhất, nhận xét THẬT: "giờ trưa đông, chỉ 1 cô bếp & 1 bạn nhân viên", "canh nêm nhạt, thêm muối/tiêu/ớt", "panchan đơn giản"; cảnh **hoá đơn**; end card chữ trắng nhỏ ở trên khung. Preset `story_dark`, template `story_dark.json` |
+| 13 | Jang Gun BBQ Q7 — @utcungdidau | 40 s | ~1,0 s (đều) | Chữ Hàn vàng nhỏ + "QUÁN THỊT NƯỚNG" chữ tròn dày vàng viền nâu uốn cong + 2 dòng phụ giãn chữ; caption chữ tròn giãn chữ; **end card từng dòng trên hộp đen** | Tối điện ảnh, ấm | Tip thật: "Đi từ 17h–18h còn được tặng bánh hẹ", "Các bạn nhân viên sẽ nướng cho mình từ a–z"; preset `bbq_night` |
 
-Tổng hợp: nhịp 1,0–1,3 s/cảnh (~2 beat ở 90–120 BPM); 5/11 video cắt đều tăm tắp (template beat);
+Tổng hợp: nhịp 1,0–1,3 s/cảnh (~2 beat ở 90–120 BPM); 6/13 video cắt đều tăm tắp (template beat);
 chữ luôn CĂN GIỮA; KHÔNG ai dùng hiệu ứng chuyển cảnh cầu kỳ; KHÔNG ai dùng viền chữ đen dày.
 
 ## 2. Hệ thống chữ (đã mã hoá trong `assets/styles.json`)
@@ -174,10 +176,24 @@ Cả khối căn giữa, tâm y≈0.41 (thấp hơn sẽ đụng cột nút TikT
 Cả khối căn giữa, tâm y≈0.29, đè cảnh bàn đầy món nhìn từ trên. Kaomoji gợi ý: ฅ^•ﻌ•^ฅ · (˶ᵔ ᵕ ᵔ˶) · ʕ•ᴥ•ʔ · (◕‿◕) · ✧˖°.
 Ký tự kaomoji nào không có font nào vẽ được thì lint báo lỗi phông như emoji -> đổi kaomoji khác.
 
+### Học thêm từ @utcungdidau (video 12–13) — dễ lên xu hướng
+| # | Bố cục / kỹ thuật | Cách làm |
+|---|---|---|
+| 25 | **Chữ gõ từng ký tự có con trỏ** ("Trời mưa\|") làm hook, dòng câu hỏi đứng yên bên dưới | text `"anim": "type"` (engine tự tạo từng bước, giữ nguyên vị trí chữ, kèm tiếng tick nhẹ) |
+| 26 | **Câu hỏi lựa chọn A hay B theo hoàn cảnh** ("Trời mưa… đi ăn {mì lạnh} hay {canh nóng}?") — người xem tự trả lời trong đầu, giữ chân tới cuối | 2 cụm `{}` được phép khi câu có "hay" |
+| 27 | **Nhận xét thật, có số liệu nhỏ** (đông khách mà ít nhân viên; nêm nhạt -> tự thêm gia vị) | role `minus` + caption thường — xem caption-copywriting §4 |
+| 28 | **Cảnh hoá đơn** để nói về rá ("Rá okilah") — không ghi con số khi sếp chưa đưa rá | 1 clip 2 beat cận hoá đơn |
+| 29 | **End card chữ nhỏ trắng ở trên khung** (story_dark) hoặc **từng dòng trên hộp đen** (bbq_night) | `end_title`/`end_line` của preset; `"line_bg": ["#000000", 0.88, 14, 6]` dùng cho preset khác |
+| 30 | **Màu tối điện ảnh**: sáng thấp, vùng sáng nén (không trắng loá), ấm | `"grade": "cine_dark"` |
+
 Thêm: tên quán đặt **cạnh** biển hiệu, không đè chữ trên biển; ảnh me nu thì chữ ở trên/dưới, không che món;
 watermark mờ 40–60% đặt giữa khung dưới (y≈0.62–0.66) hoặc logo góc trên phải.
 
 ## 8. Kiểm soát chất lượng (tự động, không cần nhớ)
+
+**Logo TikTok: tuyệt đối không có trong video giao.** Video mẫu tải từ app TikTok có logo nảy góc + outro logo cuối — chỉ để học,
+không dùng làm footage. lint chặn footage dính logo, QC chặn video ra có logo (`scripts/tiktok_mark.py`).
+
 Xem `references/qc-checklist.md`. Tóm tắt: `render.py` tự chạy LINT trước khi dựng (chặn lỗi font, dấu, từ cấm,
 chưa chỉnh màu, chữ đè/lệch/ra ngoài, review toàn khen…), tự tăng độ đọc cho chữ trên nền sáng, rồi chạy QC
 sau khi dựng (chặn màu chưa chỉnh/ám vàng/cháy sáng, chữ lệch tâm, sai định dạng, im tiếng). File lỗi bị đổi tên `_QC_FAILED`.

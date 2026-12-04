@@ -58,6 +58,10 @@ GRADES = {
     "fresh_clean": "eq=contrast=1.05:saturation=1.06:brightness=0.015,"
                    "selectivecolor=greens=-0.08 0 0.06 0:cyans=-0.05 0 0 0,"
                    "colorbalance=rm=0.015:bh=0.015,vibrance=intensity=0.15," + SHARP,
+    # Dark cinematic warm (@utcungdidau): matte highlights (~Y 122), low key (~Y 80), warm, soft saturation.
+    # Measured on the reference: Y 79-83, top 10% 117-138, Cr 137-141. Food still reads warm and appetising.
+    "cine_dark": "eq=contrast=1.0:saturation=1.18:gamma=0.9,curves=master='0/0.025 0.5/0.43 1/0.74',"
+                 "colorbalance=bs=0.015:rm=0.05:bm=-0.045:rh=0.06:bh=-0.06,vignette=angle=PI/5",
     # ---- spa / beauty
     # Soft Korean-spa look: lifted blacks, lower contrast, gentle glow, peachy-pink skin, calm greens.
     "spa_soft": "eq=contrast=0.94:brightness=0.025:saturation=0.96:gamma=1.04,"
@@ -468,6 +472,33 @@ def build_cards(plan, styles, tmpdir, total):
     return cards
 
 
+def expand_typing(plan, cards, styles, tmpdir):
+    """anim "type": the text appears letter by letter with a cursor (utcungdidau hook "Trời mưa|").
+    Each step is a separate card rendered on the SAME canvas/crop as the full text, so letters never jump."""
+    import math as _m
+    out = []
+    for c in cards:
+        t = c.get("item") or {}
+        if c.get("anim") != "type" or "block" in t or "image" in t or "text" not in t:
+            out.append(c); continue
+        n = sum(1 for tk in textcard.parse_runs(t["text"], "{") if tk[0] in ("ch", "icon"))
+        steps = max(2, min(n, 16))
+        typing = min(1.1, 0.07 * n, (c["end"] - c["start"]) * 0.5)
+        dt = typing / steps
+        full = textcard.render(t["text"], textcard.style_for(styles, c["sp"], t["role"], {**(t.get("override") or {}), **(c.get("fix") or {})}))
+        crop = full.info.get("crop")
+        for s in range(1, steps):
+            k = _m.ceil(s * n / steps)
+            fix = {**(c.get("fix") or {}), "_reveal": k, "_crop": crop}
+            img, role, y_def, info = make_card(t, c["sp"], styles, fix)
+            p = os.path.join(tmpdir, f"txt_{c['k']:03d}_t{s:02d}.png")
+            img.save(p)
+            out.append({**c, "png": p, "start": c["start"] + (s - 1) * dt, "end": c["start"] + s * dt, "anim": "none",
+                        "typing_step": True})
+        out.append({**c, "start": c["start"] + (steps - 1) * dt, "anim": "none", "typed_from": c["start"]})
+    return out
+
+
 def contrast_autofix(plan, cards, styles, tmpdir):
     """Look at the graded frame behind every light-coloured text. If the background is
     bright/busy there, re-render the text with a stronger shadow, and if still weak, with a
@@ -515,7 +546,7 @@ def contrast_autofix(plan, cards, styles, tmpdir):
             fix["bg"] = ["#000000", 0.34, 26, 22]
         img, role, y_def, info = make_card(c["item"], c["sp"], styles, fix)
         nc = place_card(img, c["item"], role, y_def, info, c["k"], tmpdir, c["start"], c["end"])
-        nc.update({"k": c["k"], "sp": c["sp"], "bg_luma": c["bg_luma"], "autofix": level})
+        nc.update({"k": c["k"], "sp": c["sp"], "bg_luma": c["bg_luma"], "autofix": level, "fix": fix})
         c.clear(); c.update(nc)
         fixed += 1
         print(f"  auto-fix chữ khó đọc (nền sáng {mean:.2f}) -> {'nền mờ' if level == 'pill' else 'bóng đậm'}: '{c['text'][:40]}'")
@@ -592,6 +623,12 @@ def auto_sfx(plan, cards):
         elif r == "end_title":
             ev.append({"name": "ding", "at": st, "gain_db": -13})
         elif r == "watermark":
+            continue
+        elif c.get("typing_step"):
+            if mode == "cyhub":
+                ev.append({"name": "tick", "at": st, "gain_db": -20})
+            continue
+        elif c.get("typed_from") is not None:
             continue
         elif mode == "cyhub":
             low = c["text"].lower()
@@ -713,6 +750,7 @@ def main():
         lint.report(fails, warns, "LINT (trước khi render)")
         if a.lint_only:
             raise SystemExit(1 if fails else 0)
+        cards = expand_typing(plan, cards, styles, tmpdir)
         if fails and not a.force:
             if a.preview:
                 print("  (preview vẫn xuất để xem lỗi)")

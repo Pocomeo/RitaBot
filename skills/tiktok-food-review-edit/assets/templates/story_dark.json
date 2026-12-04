@@ -1,0 +1,242 @@
+{
+ "output": "story_dark.mp4",
+ "style": "story_dark",
+ "grade": "cine_dark",
+ "grade_strength": 0.85,
+ "beat_sync": true,
+ "account": "business",
+ "_note": "Học từ @utcungdidau (Jinji Korean Food Q7). Hook = câu hỏi lựa chọn theo hoàn cảnh ('Trời mưa' gõ từng chữ). Kể chuyện ngôi thứ nhất, nhận xét thật (đông khách ít nhân viên, canh nêm nhạt, panchan đơn giản), có cảnh hoá đơn. Màu tối điện ảnh. Footage phải KHÔNG có logo TikTok. Không trộn nhạc nền.",
+ "music": {
+  "src": "audio/music.mp3",
+  "start": 0,
+  "mix": false
+ },
+ "intro_sfx": "intro_trend",
+ "intro_gain_db": -10,
+ "clip_audio_db": -8,
+ "auto_sfx": "cyhub",
+ "watermark": "@cyhub.food",
+ "clips": [
+  {
+   "src": "footage/hook_cold_noodles_pour.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/hook_soup_lid.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/hook_soup_ladle.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/storefront.mp4",
+   "in": 0.0,
+   "beats": 2,
+   "section": true
+  },
+  {
+   "src": "footage/door_sign.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/menu_1.mp4",
+   "in": 0.0,
+   "beats": 2,
+   "section": true
+  },
+  {
+   "src": "footage/menu_2.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/interior.mp4",
+   "in": 0.0,
+   "beats": 4,
+   "section": true
+  },
+  {
+   "src": "footage/kitchen_busy.mp4",
+   "in": 0.0,
+   "beats": 3,
+   "section": true
+  },
+  {
+   "src": "footage/staff_tray.mp4",
+   "in": 0.0,
+   "beats": 3
+  },
+  {
+   "src": "footage/dish1_set.mp4",
+   "in": 0.0,
+   "beats": 2,
+   "section": true,
+   "food_sfx": "deep_fry",
+   "food_sfx_gain_db": -12
+  },
+  {
+   "src": "footage/dish1_rice.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/dish1_season.mp4",
+   "in": 0.0,
+   "beats": 3,
+   "section": true
+  },
+  {
+   "src": "footage/dish1_ladle.mp4",
+   "in": 0.0,
+   "beats": 3,
+   "food_sfx": "slurp_noodles"
+  },
+  {
+   "src": "footage/crispy_rice_scrape.mp4",
+   "in": 0.0,
+   "beats": 3,
+   "food_sfx": "bite_crunch_2",
+   "food_sfx_at": 0.4
+  },
+  {
+   "src": "footage/dish2_cold_noodles.mp4",
+   "in": 0.0,
+   "beats": 2,
+   "section": true
+  },
+  {
+   "src": "footage/dish2_lift.mp4",
+   "in": 0.0,
+   "beats": 3,
+   "food_sfx": "slurp_noodles",
+   "food_sfx_at": 0.3
+  },
+  {
+   "src": "footage/dish3_mandu.mp4",
+   "in": 0.0,
+   "beats": 3,
+   "section": true
+  },
+  {
+   "src": "footage/panchan.mp4",
+   "in": 0.0,
+   "beats": 2,
+   "section": true
+  },
+  {
+   "src": "footage/bill_receipt.mp4",
+   "in": 0.0,
+   "beats": 2,
+   "section": true
+  },
+  {
+   "src": "footage/interior_people_end.mp4",
+   "in": 0.0,
+   "beats": 5,
+   "fade_out": true
+  }
+ ],
+ "texts": [
+  {
+   "role": "kicker",
+   "text": "Trời mưa",
+   "start": 0,
+   "end": "c2e",
+   "anim": "type",
+   "y": 0.255
+  },
+  {
+   "role": "subtitle",
+   "text": "mọi người sẽ chọn\nđi ăn {mì lạnh} hay {canh nóng}?",
+   "start": 0,
+   "end": "c2e",
+   "y": 0.3
+  },
+  {
+   "role": "caption",
+   "text": "Mình vừa tìm được\nmột quán Hàn này ở Quận 7",
+   "start": "c3",
+   "end": "c4e"
+  },
+  {
+   "role": "caption",
+   "text": "Đáp ứng được cả 2 nhu cầu trên\nvới me nu nhiều lựa chọn",
+   "start": "c5",
+   "end": "c6e"
+  },
+  {
+   "role": "caption",
+   "text": "Brand mới của một nhà hàng\n{canh lòng} nổi tiếng",
+   "start": "c7",
+   "end": "c7e"
+  },
+  {
+   "role": "minus",
+   "text": "Giờ trưa khá đông, quán chỉ có\n{1 cô bếp & 1 bạn phục vụ}",
+   "start": "c8",
+   "end": "c9e"
+  },
+  {
+   "role": "caption",
+   "text": "Gọi canh lòng bò\nđược kèm {một thố cơm to}",
+   "start": "c10",
+   "end": "c11e"
+  },
+  {
+   "role": "caption",
+   "text": "Canh nêm nhạt, có thể thêm\n{muối/tiêu/ớt} cho đậm đà hơn",
+   "start": "c12",
+   "end": "c13e"
+  },
+  {
+   "role": "caption",
+   "text": "Vét nồi được {cơm cháy} siêu ngon",
+   "start": "c14",
+   "end": "c14e"
+  },
+  {
+   "role": "caption",
+   "text": "Mì lạnh ở đây dùng sợi nhỏ dai\nmà {nước chua ngon lắm}",
+   "start": "c15",
+   "end": "c16e"
+  },
+  {
+   "role": "caption",
+   "text": "Gọi thêm soup {mandu bánh gạo}\năn chơi cũng ổn",
+   "start": "c17",
+   "end": "c17e"
+  },
+  {
+   "role": "caption",
+   "text": "Panchan đơn giản",
+   "start": "c18",
+   "end": "c18e"
+  },
+  {
+   "role": "caption",
+   "text": "Rá {okilah}",
+   "start": "c19",
+   "end": "c19e"
+  },
+  {
+   "block": [
+    {
+     "role": "end_title",
+     "text": "Tên quán"
+    },
+    {
+     "role": "end_line",
+     "text": "Số nhà, Đường, khu, Quận\n9:00 - 21:00"
+    }
+   ],
+   "start": "c20",
+   "end": "end",
+   "y": 0.23
+  }
+ ]
+}
