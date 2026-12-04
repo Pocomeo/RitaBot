@@ -60,7 +60,9 @@
    "src": "footage/dish1_action.mp4",
    "in": 0.0,
    "beats": 3,
-   "meme_fx": "dramatic_zoom"
+   "meme_fx": "dramatic_zoom",
+   "food_sfx": "bite_crunch_2",
+   "food_sfx_at": 0.3
   },
   {
    "src": "footage/dish2_overhead.mp4",
@@ -82,7 +84,9 @@
    "src": "footage/dish3_overhead.mp4",
    "in": 0.0,
    "beats": 2,
-   "move": "punch"
+   "move": "punch",
+   "food_sfx": "slurp_noodles",
+   "food_sfx_at": 0.1
   },
   {
    "src": "footage/dish3_action.mp4",
@@ -190,5 +194,6 @@
  ],
  "_note": "House rule: no background music in the export (user adds the sound in TikTok). music.src is only used for the beat grid; set music.mix true if the user asks for music baked in.",
  "auto_sfx": "cyhub",
- "account": "business"
+ "account": "business",
+ "intro_sfx": "intro_trend"
 }

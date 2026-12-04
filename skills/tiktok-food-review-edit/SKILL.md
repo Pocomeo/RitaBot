@@ -23,6 +23,7 @@ và **không bao giờ gửi video lỗi**: render.py tự chặn lỗi trước
 | `qc.py out.mp4` | QC lại 1 file bất kỳ |
 | `batch.py plans/*.json` | làm hàng loạt: kiểm trùng lặp giữa các video, render, bảng bàn giao đánh số |
 | `meme_lib.py list / search / add / import-folder / card / sheet` | thư viện meme (24 thẻ tự tạo + meme team sưu tầm) |
+| `sfx_lib.py list / search / split / add / preview` | SFX: 11 âm thật đang trend cho đồ ăn (âm mở đầu trend, cắn giòn, nhai, húp mì, hút ống hút, chiên, xé gói snack) + thư viện team + tách SFX từ video sếp gửi |
 | `make_sfx.py` | 23 SFX tự tổng hợp (pop, whoosh, ding, kaching, vine boom, record scratch, kèn buồn, bonk, airhorn, dế…) |
 
 ## Quy trình bắt buộc
@@ -75,6 +76,9 @@ Màu ngon nhưng KHÔNG ngả vàng; da người tự nhiên.
 - "rá" không "giá", "me nu", "dép lào" (không Zalo); không "rượu", "soju", "giải phẫu"; không ghi rá khi chưa có rá hiện tại.
 - Làm mờ nhẹ mặt KHÁCH (nhân viên/KOL giữ rõ).
 - File giao KHÔNG có nhạc nền (sếp gắn sound trong TikTok): `"music": {"src": ..., "mix": false}` chỉ để dò beat.
+- Video food: LUÔN mở đầu bằng âm trend `"intro_sfx": "intro_trend"` (tự kèm `intro_pop` ở lần cắt đầu). Gắn âm ăn uống thật
+  theo cảnh bằng `food_sfx` (cắn/nhai/húp/hút/chiên/xé gói) khớp đúng frame (`references/sfx-catalog.md`).
+- Sếp gửi video tổng hợp âm thanh mới -> `sfx_lib.py split` + `add` để lưu vào thư viện (sfx-catalog.md §4).
 - SFX mặc định `"auto_sfx": "cyhub"`: pop mỗi caption, swish đổi phần, whoosh+boom title, pop/boing sticker, kaching "bình dân", ding end card.
   Spa dùng `"light"`.
 - Push-in 1.00 -> 1.045 mỗi cảnh; cắt thẳng; không zoom-blur/flash/sparkle trừ khi sếp yêu cầu.
@@ -94,4 +98,4 @@ chuyển cảnh xoay/lật · màu cam lè, da đỏ, phô mai cháy sáng · ch
 
 ## Tài liệu
 `references/style-bible.md` (10 video mẫu + 10 bố cục chữ–món–người) · `references/caption-copywriting.md` ·
-`references/qc-checklist.md` · `references/meme-catalog.md` · `references/spa.md` · `references/plan-schema.md`.
+`references/qc-checklist.md` · `references/sfx-catalog.md` · `references/meme-catalog.md` · `references/spa.md` · `references/plan-schema.md`.

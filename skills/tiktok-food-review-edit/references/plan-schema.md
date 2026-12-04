@@ -131,3 +131,11 @@ Cảnh báo cần xử lý: `! texts overlap` (2 chữ đè nhau), `! ... leaves
 ```
 Lệnh: `--lint-only` (chỉ kiểm), `--force` (render dù lint FAIL — chỉ khi sếp chấp nhận), `--no-autofix`.
 Làm hàng loạt: `python scripts/batch.py plans/*.json --lint-only` rồi `python scripts/batch.py plans/*.json`.
+
+## Âm thanh đồ ăn (xem references/sfx-catalog.md)
+```jsonc
+{"intro_sfx": "intro_trend", "intro_gain_db": -6, "intro_pop": true,
+ "clips": [{"src": "a.mp4", "beats": 2, "food_sfx": "bite_crunch_1", "food_sfx_at": 0.35, "food_sfx_gain_db": -6}]}
+```
+`food_sfx` nhận 1 tên hoặc danh sách; `food_sfx_at` (giây tính từ đầu clip) 1 số hoặc danh sách. Gain mặc định theo catalog.
+Tên SFX sai -> lint FAIL.

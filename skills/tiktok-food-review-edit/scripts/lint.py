@@ -105,6 +105,18 @@ def lint(plan, styles, cards, clips_info=None):
     n_meme = sum(1 for c in plan["clips"] if c.get("meme") or c.get("meme_fx")) + sum(1 for t in plan.get("texts", []) if "meme" in t)
     if n_meme > max(3, len(plan["clips"]) // 5):
         Wn(f"{n_meme} meme trong 1 video - nhiều quá thành loãng, 1 meme mỗi ~10 giây là vừa")
+    # SFX names must exist (bundled real SFX, team library or synth kit)
+    import sfx_lib
+    names = [(e.get("src") or e.get("name"), "sfx") for e in plan.get("sfx", [])]
+    if plan.get("intro_sfx"):
+        names.append((plan["intro_sfx"], "intro_sfx"))
+    for c in plan["clips"]:
+        fs = c.get("food_sfx")
+        for n in (fs if isinstance(fs, list) else [fs] if fs else []):
+            names.append((n, "food_sfx"))
+    for n, where in names:
+        if n and not (os.path.exists(n) or sfx_lib.sfx_info(n)):
+            F(f"{where}: không có âm thanh '{n}' (python scripts/sfx_lib.py list)")
     seen = {}
     for i, c in enumerate(plan["clips"]):
         if "src" not in c:

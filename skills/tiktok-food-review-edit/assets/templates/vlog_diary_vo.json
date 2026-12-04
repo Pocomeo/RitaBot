@@ -61,12 +61,16 @@
    "src": "footage/dish1_lift.mp4",
    "in": 0.0,
    "beats": 2,
-   "speed": 0.7
+   "speed": 0.7,
+   "food_sfx": "slurp_noodles",
+   "food_sfx_at": 0.1
   },
   {
    "src": "footage/me_bite1.mp4",
    "in": 0.0,
-   "beats": 3
+   "beats": 3,
+   "food_sfx": "chew",
+   "food_sfx_at": 0.2
   },
   {
    "src": "footage/dish2_close.mp4",
@@ -200,5 +204,6 @@
   }
  ],
  "_note": "House rule: no background music in the export (user adds the sound in TikTok). music.src is only used for the beat grid; set music.mix true if the user asks for music baked in.",
- "auto_sfx": "cyhub"
+ "auto_sfx": "cyhub",
+ "intro_sfx": "intro_trend"
 }

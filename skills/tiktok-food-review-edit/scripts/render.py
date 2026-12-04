@@ -581,7 +581,7 @@ def auto_sfx(plan, cards):
     title_done = False
     for c in cards:
         r, st = c["role"], c["start"]
-        if r in ("title", "kicker") and st < 1 and not title_done:
+        if r in ("title", "kicker") and st < 1 and not title_done and not plan.get("intro_sfx"):
             ev += [{"name": "whoosh", "at": max(0, st - 0.08), "gain_db": -11},
                    {"name": "boom", "at": st + 0.12, "gain_db": -15}]
             title_done = True
@@ -621,13 +621,36 @@ def auto_sfx(plan, cards):
 
 
 def sfx_path(name):
-    if os.path.exists(name):
-        return name
-    lib = os.path.expanduser("~/.cache/tiktok-food-review-edit/sfx")
-    p = os.path.join(lib, name + ".wav")
-    if not os.path.exists(p):
-        run([sys.executable, os.path.join(HERE, "make_sfx.py"), "--out", lib])
-    return p if os.path.exists(p) else None
+    """bundled real SFX -> team SFX library -> synthesised kit (see sfx_lib.py)"""
+    import sfx_lib
+    return sfx_lib.resolve(name)
+
+
+def sfx_gain(name, default=-10):
+    import sfx_lib
+    it = sfx_lib.sfx_info(name)
+    return it.get("gain_db", default) if it else default
+
+
+def food_and_intro_sfx(plan):
+    """intro trend sound at 0 s (+ pop at the first cut after it) and per-clip food ASMR SFX"""
+    ev = []
+    intro = plan.get("intro_sfx")
+    if intro:
+        ev.append({"name": intro, "at": 0.0, "gain_db": plan.get("intro_gain_db", sfx_gain(intro, -6))})
+        if intro == "intro_trend" and plan.get("intro_pop", True):
+            cuts = [c["_start"] for c in plan["clips"] if c["_start"] >= 2.4]
+            if cuts:
+                ev.append({"name": "intro_pop", "at": max(0, min(cuts) - 0.05), "gain_db": sfx_gain("intro_pop", -8)})
+    for c in plan["clips"]:
+        fs = c.get("food_sfx")
+        if not fs:
+            continue
+        for k, name in enumerate(fs if isinstance(fs, list) else [fs]):
+            off = c.get("food_sfx_at", 0.05)
+            off = off[k] if isinstance(off, list) else off + k * 0.4
+            ev.append({"name": name, "at": c["_start"] + off, "gain_db": c.get("food_sfx_gain_db", sfx_gain(name, -6))})
+    return ev
 
 
 # ---------------------------------------------------------------- main
@@ -776,7 +799,7 @@ def main():
             mix.append("[vo]")
         elif has_music:
             mix.append("[mus]")
-        events = auto_sfx(plan, cards) + list(plan.get("sfx", []))
+        events = auto_sfx(plan, cards) + food_and_intro_sfx(plan) + list(plan.get("sfx", []))
         for k, e in enumerate(events):
             p = sfx_path(e.get("src") or e["name"])
             if not p:
@@ -785,7 +808,8 @@ def main():
             cmd += ["-i", p]
             si = nin; nin += 1
             ms = max(0, int(at * 1000))
-            fc.append(f"[{si}:a]aresample=48000,aformat=channel_layouts=stereo,volume={db(e.get('gain_db', -10))},"
+            g = e.get("gain_db", sfx_gain(e.get("src") or e["name"], -10))
+            fc.append(f"[{si}:a]aresample=48000,aformat=channel_layouts=stereo,volume={db(g)},"
                       f"adelay={ms}|{ms}[sx{k}]")
             mix.append(f"[sx{k}]")
         fc.append(f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0:dropout_transition=0,"
