@@ -76,6 +76,8 @@ Spa: `spa_soft` · `spa_clean` · `spa_candle`. `grade_strength` 0.6–0.85 thư
 Màu ngon nhưng KHÔNG ngả vàng; da người tự nhiên.
 
 ## Luật cứng CY HUB (lint thực thi)
+- **Chữ trắng / chữ sáng LUÔN có bóng đen phía sau** để nổi trên video: engine tự thêm quầng tối mềm + bóng đậm sát chữ
+  (+ viền tối mảnh cho font mảnh), bất kể preset ghi gì. Chỉ bỏ khi chữ nằm trên hộp/pill nền tối riêng. Không được tắt (`no_shadow` -> lint chặn).
 - **KHÔNG BAO GIỜ để dính logo TikTok** (logo nảy ở góc + @username, outro màn đen logo cuối video) trong video giao.
   Video tải từ app TikTok chỉ để học phong cách, không làm footage. Footage có logo: lấy bản không watermark,
   hoặc `blur` đúng vùng logo, cắt outro. lint chặn footage dính logo; QC chặn video ra có logo (`tiktok_mark.py`).

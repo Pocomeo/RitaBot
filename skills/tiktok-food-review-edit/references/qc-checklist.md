@@ -23,6 +23,7 @@ WARN = sửa nếu không có lý do: sáo rỗng 1–2 cụm, "nhất" > 2 lầ
 dấu câu/khoảng trắng lệch, dùng lại cùng đoạn footage, quá nhiều meme, chữ hơi ngắn.
 
 ## Lớp 2 — Tự sửa trong lúc dựng (không cần ra lệnh)
+- **Chữ trắng/sáng luôn có bóng đen**: quầng tối mềm rộng + bóng đậm sát chữ; font mảnh thêm viền tối 1–2 px (luật nhà).
 - **Căn giữa theo mắt**: canh tâm theo nét chữ thật, không theo khung có bóng đổ -> chữ không bị lệch.
 - **Cân dòng**: dòng cuối quá ngắn thì tự ngắt lại cho 2 dòng đều nhau.
 - **Tiêu đề quá dài** tự thu nhỏ (tối đa -28%) để nằm 1 dòng.

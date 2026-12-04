@@ -26,6 +26,12 @@ ICONS = {":pin:": "pin", ":clock:": "clock", ":star:": "star", ":heart:": "heart
 _font_cache = {}
 
 
+def _luma(h):
+    h = h.lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return (0.299 * r + 0.587 * g + 0.114 * b) / 255
+
+
 def hex2rgb(h, a=255):
     h = h.lstrip("#")
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (a,)
@@ -383,6 +389,18 @@ def render(text, st, scale=1.0, seed=7):
     stroke_w = int(st["stroke"][0] * scale) if st.get("stroke") else 0
     stroke_c = hex2rgb(st["stroke"][1]) if st.get("stroke") else None
     sh = st.get("shadow")
+    # HOUSE RULE: white / light text ALWAYS gets a dark shadow behind it (soft halo + tight contact shadow)
+    # so it stands out on any footage. Only skipped when the text sits on its own box (bg / line_bg).
+    light = _luma(st.get("color", "#FFFFFF")) > 0.6
+    boxed = bool(st.get("bg") or st.get("line_bg"))
+    contact = None
+    if light and not boxed and not st.get("no_shadow"):
+        if not sh or sh[3] < 0.85 or _luma(sh[4]) > 0.35:
+            sh = [sh[0] if sh else 0, max(3, sh[1] if sh else 3), max(10, sh[2] if sh else 10), 0.88, "#000000"]
+        # wide soft dark halo (lifts text off busy food) + tight contact shadow (crisp edge)
+        contact = [[0, 0, max(18, size * 0.22), 0.5, "#000000"], [0, 2, 2.5, 0.8, "#000000"]]
+        if not stroke_w and st.get("weight") and st["weight"] <= 400:  # thin fonts: hairline dark outline
+            stroke_w, stroke_c = max(1, int(size * 0.025)), hex2rgb("#1A1410")
     pad = int(size * 0.9 + (sh[2] * 3 if sh else 0) + stroke_w * 2)
     if st.get("badge"):
         pad += int(size * 0.8)
@@ -529,9 +547,9 @@ def render(text, st, scale=1.0, seed=7):
         if bb:
             bd = ImageDraw.Draw(out)
             bd.rounded_rectangle([bb[0] - bp, bb[1] - bp * 0.6, bb[2] + bp, bb[3] + bp * 0.6], radius=br, fill=hex2rgb(bc, int(255 * bo)))
-    if sh:
-        dx, dy, blur, op, sc = sh
-        a = layer.split()[3].point(lambda v: int(v * op))
+    for s_ in (contact[:1] if contact else []) + ([sh] if sh else []) + (contact[1:] if contact else []):
+        dx, dy, blur, op, sc = s_
+        a = layer.split()[3].point(lambda v, op=op: int(v * op))
         shadow = Image.new("RGBA", (W, H), hex2rgb(sc))
         shadow.putalpha(a)
         shadow = shadow.filter(ImageFilter.GaussianBlur(blur * scale))

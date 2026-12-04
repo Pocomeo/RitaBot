@@ -175,6 +175,8 @@ def lint(plan, styles, cards, clips_info=None):
                 Wn(f"{note} ('{txt[:30]}')")
             if any(sf in os.path.basename(path).lower() for sf in SYSTEM_FONTS):
                 F(f"font mặc định hệ thống '{os.path.basename(path)}' cho '{txt[:30]}' - phải dùng font của preset")
+            if st.get("no_shadow") and textcard._luma(st.get("color", "#FFFFFF")) > 0.6 and not (st.get("bg") or st.get("line_bg")):
+                F(f"chữ trắng/sáng tắt bóng (no_shadow): '{txt[:30]}' -> luật nhà: chữ trắng LUÔN có bóng đen phía sau")
             miss = textcard.missing_glyphs(txt, st)
             if miss is None:
                 Wn("thiếu fonttools nên KHÔNG kiểm được lỗi phông: pip install fonttools")
