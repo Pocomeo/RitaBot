@@ -91,7 +91,6 @@ Không dùng: "dở", "tệ", "thất vọng", "không nên tới".
 | So sánh | "Thịt nướng y như phim Hàn mà khỏi bay qua Hàn" |
 | POV | "POV: rủ đứa bạn kén ăn đi ăn lẩu" |
 | Loại quán + hợp với dịp gì (Đi Ăn Thôi) | "TIỆM CAFE CHAY / nhẹ nhàng hợp hẹn hò lắm" · "Chân ái của team \"thích ăn chay thêm cafe\"" |
-| Loại quán + hợp với dịp gì (Đi Ăn Thôi) | "TIỆM CAFE CHAY / nhẹ nhàng hợp hẹn hò lắm" · "Chân ái của team {\"thích ăn chay thêm cafe\"}" |
 | Câu khẳng định đời | "Đây là bữa ốc tui muốn ăn lại nhất năm nay" |
 Tránh: "Review quán…", "Hôm nay mình đi ăn…", "Xin chào mọi người".
 
