@@ -21,7 +21,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.dirname(HERE)
 FONT_DIRS = [os.path.join(SKILL, "assets", "fonts"), os.path.expanduser("~/.cache/tiktok-food-review-edit/fonts")]
-ICONS = {":pin:": "pin", ":clock:": "clock", ":star:": "star", ":heart:": "heart", ":spark:": "spark"}
+ICONS = {":pin:": "pin", ":clock:": "clock", ":star:": "star", ":heart:": "heart", ":spark:": "spark",
+         ":leaf:": "leaf", ":dot:": "dot"}
 _font_cache = {}
 
 
@@ -149,6 +150,23 @@ def draw_icon(d, kind, x, y, s, col):
             rr = R if k % 2 == 0 else r
             pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a)))
         d.polygon(pts, fill=col)
+    elif kind == "leaf":  # green leaf sticker (cafe chay / healthy / spa thảo mộc)
+        g1, g2 = (96, 178, 74, 255), (40, 110, 46, 255)
+        cx, cy, L = x + s * 0.5, y + s * 0.5, s * 0.46
+        ang = math.radians(-40)
+        pts = []
+        for k in range(41):  # leaf outline: two arcs meeting at pointed tips
+            u = k / 40
+            side = 1 if k <= 20 else -1
+            v = (u * 2) if k <= 20 else (2 - u * 2)
+            px, py = (v * 2 - 1) * L, side * math.sin(math.pi * v) * L * 0.42
+            pts.append((cx + px * math.cos(ang) - py * math.sin(ang), cy + px * math.sin(ang) + py * math.cos(ang)))
+        d.polygon(pts, fill=g1)
+        d.line([cx - L * math.cos(ang) * 1.05, cy - L * math.sin(ang) * 1.05, cx + L * math.cos(ang) * 0.8, cy + L * math.sin(ang) * 0.8],
+               fill=g2, width=max(2, int(s * 0.06)))
+    elif kind == "dot":  # bullet "•" around dish names, e.g. ":dot: SOURDOUGH BAGUETTE :dot:"
+        r = s * 0.11
+        d.ellipse([x + s / 2 - r, y + s * 0.5 - r, x + s / 2 + r, y + s * 0.5 + r], fill=col)
     elif kind == "heart":
         cx = x + s / 2; r = s * 0.24
         d.ellipse([cx - 2 * r, y + s * 0.18, cx, y + s * 0.18 + 2 * r], fill=(255, 90, 120, 255))

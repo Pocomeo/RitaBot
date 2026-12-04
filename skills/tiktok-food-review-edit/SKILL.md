@@ -34,10 +34,11 @@ và **không bao giờ gửi video lỗi**: render.py tự chặn lỗi trước
 3. **Chọn preset + grade** (bảng §Preset). Làm nhiều video: mỗi video preset khác, footage không lặp, mở/kết khác nhau.
 4. **Viết chữ** theo `references/caption-copywriting.md`: kể như nhắn cho bạn, cụ thể, 1 ý chê nhẹ có mẹo, không sáo rỗng.
 5. **Bố cục chữ** theo 10 bố cục ở `references/style-bible.md` §7 (nhãn món cố định + bình luận đổi; chữ dưới mặt;
-   nhãn uốn theo vành bát; nhãn nghiêng theo khay; câu kể chia nhiều cảnh…).
+   nhãn uốn theo vành bát; nhãn nghiêng theo khay; câu kể chia nhiều cảnh; chia đôi màn hình có dải đen chứa chữ
+   `split_band`; bookend mở/kết cùng cảnh bước vào quán; nhãn món 2 tầng `:dot: TÊN :dot:`…).
 6. **Meme** theo `references/meme-catalog.md`: tối đa 1 meme/10 s, không ở hook/end card, chê nhẹ đi kèm
    `diem_tru_nho`/`khoan_da`/`freeze_zoom` rất hợp.
-7. **plan.json** từ `assets/templates/` (review_bold, vlog_diary_vo, cute_hand, spa_soft). Chữ bám cảnh bằng
+7. **plan.json** từ `assets/templates/` (review_bold, vlog_diary_vo, cute_hand, cafe_chill, spa_soft). Chữ bám cảnh bằng
    `"c3"`/`"c5e"`, clip đo bằng `beats`. Schema: `references/plan-schema.md`.
 8. `render.py --preview` -> xem ảnh -> sửa. Rồi `render.py` (tự lint + QC). Sửa hết `[FAIL]`, xử lý `[WARN]`.
 9. **Tự nhìn trước khi gửi** (bắt buộc, xem `references/qc-checklist.md`): mở `*_text_check.jpg` và `*_qc_sheet.jpg`,
@@ -59,7 +60,7 @@ và **không bao giờ gửi video lỗi**: render.py tự chặn lỗi trước
 Food (học từ video mẫu + preset cũ của CY HUB): `A_condensed` (Xiao Ge) · `B_script` (Moggumeong) · `C_cute_arc` (Tròn Kitchen) ·
 `D_vibe_hand` (Tiệm Nướng) · `E_bold_geo` (Butoomac) · `F_serif` (Thất Lý Tương) · `G_trend_city` ("X in my city") ·
 `H_kol_fast` (KOL nhanh) · `I_doodle` · `review_bold` · `brand_script` · `cute_hand` · `vlog_diary` (diuanhlaca) ·
-`pastel_pop` · `street_night`.
+`pastel_pop` · `street_night` · `cafe_chill` (cafe chay/healthy/hẹn hò — Đi Ăn Thôi Zeroism).
 Spa: `spa_luxe` · `spa_soft` · `spa_clean` · `spa_vintage` (chi tiết `references/spa.md`).
 Mỗi preset có role: kicker, title, subtitle, caption, dish, dish_desc, minus, note, end_title, end_line, watermark,
 bubble (chat POV), label, pov, stamp, meme_top, meme_bottom. Markup: `{keyword}` tô màu · `\n` · `:pin: :clock: :star: :heart: :spark:`.

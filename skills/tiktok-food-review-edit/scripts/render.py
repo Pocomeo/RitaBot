@@ -191,7 +191,11 @@ LAYOUTS = {  # cells (x, y, w, h) with 6 px white gutters
     "grid4": [(6, 6, 531, 951), (543, 6, 531, 951), (6, 963, 531, 951), (543, 963, 531, 951)],
     "split_lr": [(6, 6, 531, 1908), (543, 6, 531, 1908)],
     "split_tb": [(6, 6, 1068, 951), (6, 963, 1068, 951)],
+    # 2 clips stacked full-width on BLACK with a 220 px band in the middle for the caption
+    # (Đi Ăn Thôi / Zeroism). Put the caption of this clip at y 0.5 -> it sits inside the band.
+    "split_band": [(0, 0, 1080, 850), (0, 1070, 1080, 850)],
 }
+LAYOUT_BG = {"split_band": "black"}
 
 
 def make_layout_segment(c, i, plan, tmpdir, crf):
@@ -201,7 +205,7 @@ def make_layout_segment(c, i, plan, tmpdir, crf):
     gname = c.get("grade") or plan.get("grade", "appetite_warm")
     grade = GRADES.get(gname, gname)
     cmd = ["ffmpeg", "-nostdin", "-y", "-v", "error", "-f", "lavfi", "-t", str(dur + 0.2), "-i",
-           f"color=c=white:s={W}x{H}:r={FPS}", "-f", "lavfi", "-t", str(dur + 0.2), "-i", "anullsrc=r=48000:cl=stereo"]
+           f"color=c={LAYOUT_BG.get(c['layout'], 'white')}:s={W}x{H}:r={FPS}", "-f", "lavfi", "-t", str(dur + 0.2), "-i", "anullsrc=r=48000:cl=stereo"]
     fc, last = [], "[0:v]"
     for k, (cell, item) in enumerate(zip(cells, c["srcs"])):
         item = item if isinstance(item, dict) else {"src": item}
@@ -595,6 +599,8 @@ def auto_sfx(plan, cards):
                 ev.append({"name": "kaching", "at": st, "gain_db": -12})
             elif r in ("note", "label", "bubble") or c.get("image"):
                 ev.append({"name": "boing" if r == "label" else "pop", "at": st, "gain_db": -13})
+            elif r in ("caption", "dish", "dish_desc") and any(o is not c and o["text"] == c["text"] and abs(o["end"] - st) < 0.1 for o in cards):
+                continue  # same caption continued on the next shot: no second pop
             elif r in ("caption", "dish", "dish_desc"):
                 if r == "dish_desc" and any(abs(o["start"] - st) < 0.05 and o["role"] == "dish" for o in cards):
                     continue

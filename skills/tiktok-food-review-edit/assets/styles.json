@@ -4504,5 +4504,245 @@
    "line_gap": 1.15,
    "max_w": 840
   }
+ },
+ "cafe_chill": {
+  "_desc": "Cafe chay / healthy / quán chill hẹn hò (Đi Ăn Thôi - Zeroism vegan). Tên thương hiệu viết tay nghiêng phía trên, TIÊU ĐỀ Baloo HOA trắng + lá xanh :leaf:, dòng phụ viết tay, hàng sparkle nhỏ. Nhãn món 2 tầng: ':dot: TÊN MÓN :dot:' vàng nhỏ giãn chữ + 2 dòng mô tả viết tay trắng. Keyword xanh bạc hà. Caption y≈0.30, nhịp 1,2 s, grade bright_cafe/appetite_warm 0.6.",
+  "kicker": {
+   "font": "DancingScript-VF.ttf",
+   "weight": 700,
+   "size": 46,
+   "color": "#FFFFFF",
+   "rotate": -7,
+   "shadow": [
+    0,
+    3,
+    9,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.245
+  },
+  "title": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 104,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    4,
+    12,
+    0.6,
+    "#000000"
+   ],
+   "y": 0.3,
+   "max_w": 940
+  },
+  "subtitle": {
+   "font": "Mali-SemiBold.ttf",
+   "size": 44,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.345,
+   "max_w": 860
+  },
+  "caption": {
+   "font": "Mali-Bold.ttf",
+   "size": 44,
+   "color": "#FFFFFF",
+   "hl": "#BDF5A6",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.3,
+   "line_gap": 1.12,
+   "max_w": 840
+  },
+  "dish": {
+   "font": "PatrickHand-Regular.ttf",
+   "size": 42,
+   "color": "#F6D44C",
+   "upper": true,
+   "tracking": 3,
+   "shadow": [
+    0,
+    3,
+    9,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.25
+  },
+  "dish_desc": {
+   "font": "Mali-Bold.ttf",
+   "size": 44,
+   "color": "#FFFFFF",
+   "hl": "#BDF5A6",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.295,
+   "line_gap": 1.12,
+   "max_w": 840
+  },
+  "minus": {
+   "font": "Mali-Bold.ttf",
+   "size": 44,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.3,
+   "line_gap": 1.12,
+   "max_w": 840
+  },
+  "note": {
+   "font": "Itim-Regular.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.65,
+    "#000000"
+   ],
+   "rotate": -10,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 92,
+   "color": "#F6D44C",
+   "upper": true,
+   "shadow": [
+    0,
+    4,
+    12,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.33
+  },
+  "end_line": {
+   "font": "Mali-Bold.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.375,
+   "line_gap": 1.2,
+   "max_w": 920
+  },
+  "watermark": {
+   "font": "Pangolin-Regular.ttf",
+   "size": 26,
+   "color": "#FFFFFF",
+   "opacity": 0.45,
+   "y": 0.66
+  },
+  "bubble": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#111111",
+   "bg": [
+    "#FFFFFF",
+    0.96,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  }
  }
 }

@@ -17,8 +17,9 @@ Nguồn: 10 video mẫu sếp gửi (576x1024, 30 fps, 25–128 s). Số liệu 
 | 8 | Xiao Ge Hotpot Q10 | 35 s | 1,23 s (đều) | "XIAO GE HOTPOT" condensed đậm (Oswald) + kicker "小哥火锅" + 2 dòng mô tả | Ấm, decor đèn lồng | Caption "Nhìn đẹp lắm luônnn", "Bò viên ngon nèee". End = mặt tiền + tên + địa chỉ + giờ |
 | 9 | Tiệm Nướng Trước Sân Tân Bình | 33 s | 1,00 s | Viết tay tròn (Mali) trắng, kicker Hàn màu cam, caption nghiêng nhẹ theo món | Ấm vừa | "rá siu hạt dẻ", "từ 30xu thui", "tin được khum". Tên món đặt xoay nghiêng cạnh món |
 | 10 | Tròn Kitchen (cơm Nhật) Q3 — @tuhoangdethuong | 25 s | 1,48 s | "Tròn Kitchen" viết tay vàng nảy chữ (jitter) + mô tả viết tay | Ấm, rực | Cận lòng đỏ trứng + đũa, khò lửa sushi, watermark "video by …" mờ |
+| 11 | Zeroism vegan (tiệm cafe chay) Thảo Điền — Đi Ăn Thôi | 27 s | 1,23 s (cực đều) | Tên quán viết tay nghiêng nhỏ + "TIỆM CAFE CHAY" Baloo HOA trắng + lá xanh + dòng phụ viết tay + hàng sparkle; nhãn món 2 tầng "• SOURDOUGH ROASTED BAGUETTE •" vàng nhỏ giãn chữ + 2 dòng mô tả viết tay; keyword xanh bạc hà | Tự nhiên sáng (Y 116, Sat thấp 19, ấm nhẹ) | **Chia đôi trên/dưới có dải đen giữa, caption nằm trên dải**; mở và kết bằng cùng cảnh người bước vào quán (bookend); cảnh thành phố về đêm làm mood; caption USP trên cảnh pha chế/nguyên liệu ("Không dùng sữa bò, trứng, mật ong…"); preset `cafe_chill`, template `cafe_chill.json` |
 
-Tổng hợp: nhịp 1,0–1,3 s/cảnh (~2 beat ở 90–120 BPM); 4/10 video cắt đều tăm tắp (template beat);
+Tổng hợp: nhịp 1,0–1,3 s/cảnh (~2 beat ở 90–120 BPM); 5/11 video cắt đều tăm tắp (template beat);
 chữ luôn CĂN GIỮA; KHÔNG ai dùng hiệu ứng chuyển cảnh cầu kỳ; KHÔNG ai dùng viền chữ đen dày.
 
 ## 2. Hệ thống chữ (đã mã hoá trong `assets/styles.json`)
@@ -143,6 +144,17 @@ Mẹo thực chiến:
 | 8 | **Header phần chạy nhiều cảnh + dòng phụ đổi** ("QUÁN ỐC NGON & ĐẦY ĐẶN" / "Các món sốt ở đây siêu đỉnh ~") | quán ốc | block kicker/title giữ `c8–c12e`, caption phụ đổi theo cảnh |
 | 9 | **Câu kể chuyện chia qua nhiều cảnh** (1 vế/cảnh, cùng chỗ) | diuanhlaca | các `caption` liền nhau, cùng `y`, mỗi cái 1 cảnh |
 | 10 | **Danh sách đánh số** "(1) mì cá cay (1) hủ tiếu cá cật khô (1) sủi cảo" trên tô súp | Hảo Phát | `caption` nhiều dòng `\n` (≤3 dòng ngắn, `override` max_w nhỏ) |
+
+### Bố cục học thêm từ video 11 (Zeroism vegan — Đi Ăn Thôi)
+| # | Bố cục | Cách làm trong plan |
+|---|---|---|
+| 11 | **Chia đôi trên/dưới có dải đen ở giữa, chữ nằm trên dải đen** (2 cảnh khách/không gian chạy cùng lúc) | clip `{"layout": "split_band", "srcs": [a, b]}` + caption cùng thời gian `"y": 0.5` |
+| 12 | **Caption chạy tiếp qua cảnh sau và đổi chỗ** (cảnh đêm ở y 0.30 -> xuống dải đen ở y 0.50, cùng một câu) | 2 text cùng nội dung, cảnh 1 bình thường, cảnh 2 `"y": 0.5, "anim": "none"` (lint tính chung thời gian đọc, không pop lần 2) |
+| 13 | **Bookend**: cảnh người bước vào quán xuất hiện ngay sau hook, rồi quay lại làm nền end card | dùng 2 đoạn khác nhau của cùng file (đầu & cuối), end card đặt trên đoạn cuối |
+| 14 | **Cảnh mood không phải món** (thành phố về đêm, đường phố) chèn 1 cảnh để kể "chân ái của team…" | 1 clip 2 beat + caption có câu trích `{"…"}` tô màu |
+| 15 | **Caption USP trên cảnh quy trình** (barista pha, lò nướng, tủ bánh): nói điều khác biệt của quán | caption 2 dòng kéo qua 2 cảnh quy trình liền nhau |
+| 16 | **Nhãn món 2 tầng**: tên món tiếng Anh/tiếng gốc nhỏ, HOA, giãn chữ, màu vàng, có chấm hai bên + 2 dòng mô tả to hơn | `dish` = `":dot: Tên món :dot:"` + `dish_desc` (preset `cafe_chill`) |
+| 17 | **Tiêu đề có sticker lá + hàng ornament nhỏ** dưới dòng phụ | `"Tiệm cafe chay :leaf:"` + subtitle `":spark: :heart: :spark:"` size nhỏ |
 
 Thêm: tên quán đặt **cạnh** biển hiệu, không đè chữ trên biển; ảnh me nu thì chữ ở trên/dưới, không che món;
 watermark mờ 40–60% đặt giữa khung dưới (y≈0.62–0.66) hoặc logo góc trên phải.

@@ -1,0 +1,298 @@
+{
+ "output": "cafe_chill.mp4",
+ "style": "cafe_chill",
+ "grade": "bright_cafe",
+ "grade_strength": 0.6,
+ "beat_sync": true,
+ "account": "business",
+ "_note": "Học từ video Đi Ăn Thôi (Zeroism vegan cafe). Cấu trúc: hook bàn đầy món -> người bước vào quán (cảnh này lặp lại ở end card = bookend) -> cảnh thành phố đêm tạo mood -> split_band (2 cảnh khách, caption trên dải đen giữa) -> quy trình pha chế/nguyên liệu kèm caption USP -> me nu -> từng món (nhãn 2 tầng) -> đồ uống -> không gian -> end card trên cảnh bước vào quán. Cắt đều 2 beat (~1,2 s). House rule: không trộn nhạc nền.",
+ "music": {
+  "src": "audio/music.mp3",
+  "start": 0,
+  "mix": false
+ },
+ "intro_sfx": "intro_trend",
+ "clip_audio_db": -8,
+ "auto_sfx": "cyhub",
+ "watermark": "@cyhub.food",
+ "clips": [
+  {
+   "src": "footage/hero_table_spread.mp4",
+   "in": 0.0,
+   "beats": 2,
+   "move": "push_in"
+  },
+  {
+   "src": "footage/walk_in_storefront.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/mood_city_night.mp4",
+   "in": 0.0,
+   "beats": 2,
+   "section": true
+  },
+  {
+   "layout": "split_band",
+   "srcs": [
+    "footage/space_people_1.mp4",
+    "footage/space_people_2.mp4"
+   ],
+   "beats": 2,
+   "move": "none"
+  },
+  {
+   "src": "footage/process_barista.mp4",
+   "in": 0.0,
+   "beats": 2,
+   "section": true
+  },
+  {
+   "src": "footage/process_cake_display.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/process_oven.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/process_barista_2.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/menu_flyer.mp4",
+   "in": 0.0,
+   "beats": 3,
+   "section": true
+  },
+  {
+   "src": "footage/dish1_closeup.mp4",
+   "in": 0.0,
+   "beats": 3,
+   "section": true,
+   "move": "punch"
+  },
+  {
+   "src": "footage/dish1_fork.mp4",
+   "in": 0.0,
+   "beats": 2,
+   "food_sfx": "bite_crunch_2",
+   "food_sfx_at": 0.3
+  },
+  {
+   "src": "footage/dish2_lift.mp4",
+   "in": 0.0,
+   "beats": 3,
+   "section": true,
+   "move": "punch"
+  },
+  {
+   "src": "footage/dish2_cut.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/side_dip.mp4",
+   "in": 0.0,
+   "beats": 3,
+   "food_sfx": "bite_crunch_1",
+   "food_sfx_at": 0.3
+  },
+  {
+   "src": "footage/dish3_dip.mp4",
+   "in": 0.0,
+   "beats": 3,
+   "section": true
+  },
+  {
+   "src": "footage/dish4_twirl.mp4",
+   "in": 0.0,
+   "beats": 4,
+   "section": true,
+   "food_sfx": "slurp_noodles",
+   "food_sfx_at": 0.2
+  },
+  {
+   "src": "footage/drinks_straw.mp4",
+   "in": 0.0,
+   "beats": 3,
+   "section": true,
+   "food_sfx": "drink_straw",
+   "food_sfx_at": 0.2
+  },
+  {
+   "src": "footage/space_interior_1.mp4",
+   "in": 0.0,
+   "beats": 4,
+   "section": true
+  },
+  {
+   "src": "footage/space_interior_2.mp4",
+   "in": 0.0,
+   "beats": 4
+  },
+  {
+   "src": "footage/walk_in_storefront_end.mp4",
+   "in": 0.0,
+   "beats": 5,
+   "fade_out": true
+  }
+ ],
+ "texts": [
+  {
+   "block": [
+    {
+     "role": "kicker",
+     "text": "tên quán viết tay"
+    },
+    {
+     "role": "title",
+     "text": "Tiệm cafe chay :leaf:"
+    },
+    {
+     "role": "subtitle",
+     "text": "nhẹ nhàng hợp hẹn hò lắm"
+    },
+    {
+     "role": "subtitle",
+     "text": ":spark: :heart: :spark:",
+     "override": {
+      "size": 34
+     }
+    }
+   ],
+   "start": 0,
+   "end": "c1e",
+   "y": 0.3
+  },
+  {
+   "role": "caption",
+   "text": "Chân ái của team\n{\"thích ăn chay thêm cafe\"}",
+   "start": "c2",
+   "end": "c2e"
+  },
+  {
+   "role": "caption",
+   "text": "Chân ái của team\n{\"thích ăn chay thêm cafe\"}",
+   "start": "c3",
+   "end": "c3e",
+   "y": 0.5,
+   "anim": "none"
+  },
+  {
+   "role": "caption",
+   "text": "Nguyên liệu chế biến\nhoàn toàn {thuần chay}",
+   "start": "c4",
+   "end": "c5e"
+  },
+  {
+   "role": "caption",
+   "text": "Không dùng sữa bò, trứng, mật ong,\n{cheese làm từ hạt}...",
+   "start": "c6",
+   "end": "c7e"
+  },
+  {
+   "role": "caption",
+   "text": "Trời ơi thuần chay mà\n{ngon lắm} luôn!!!",
+   "start": "c8",
+   "end": "c8e"
+  },
+  {
+   "role": "dish",
+   "text": ":dot: Sourdough roasted baguette :dot:",
+   "start": "c9",
+   "end": "c10e"
+  },
+  {
+   "role": "dish_desc",
+   "text": "bánh mì giòn thơm, đậm đà\nkết hợp {rau nấm} bắt vị",
+   "start": "c9",
+   "end": "c10e"
+  },
+  {
+   "role": "dish",
+   "text": ":dot: Sourdough burger mushroom :dot:",
+   "start": "c11",
+   "end": "c12e"
+  },
+  {
+   "role": "dish_desc",
+   "text": "burger đầy ụ topping\n{thuần chay} hoàn toàn",
+   "start": "c11",
+   "end": "c12e"
+  },
+  {
+   "role": "caption",
+   "text": "Khoai chấm sốt\n{ngon lắm} mn",
+   "start": "c13",
+   "end": "c13e"
+  },
+  {
+   "role": "dish",
+   "text": ":dot: Vegan gyoza :dot:",
+   "start": "c14",
+   "end": "c14e"
+  },
+  {
+   "role": "dish_desc",
+   "text": "nhân chay, chấm sốt {siu ngon}",
+   "start": "c14",
+   "end": "c14e"
+  },
+  {
+   "role": "dish",
+   "text": ":dot: Gochujang :dot:",
+   "start": "c15",
+   "end": "c15e"
+  },
+  {
+   "role": "dish_desc",
+   "text": "sợi mì ý dai ngon\nnấm mối thấm {xốt đậm đà}",
+   "start": "c15",
+   "end": "c15e"
+  },
+  {
+   "role": "dish",
+   "text": ":dot: Matcha latte :dot:",
+   "start": "c16",
+   "end": "c16e"
+  },
+  {
+   "role": "dish_desc",
+   "text": "matcha thơm, {ít ngọt} vừa miệng",
+   "start": "c16",
+   "end": "c16e"
+  },
+  {
+   "role": "minus",
+   "text": "Quán hơi nhỏ, trưa cuối tuần\n{khá kín chỗ}, nên ghé sớm",
+   "start": "c17",
+   "end": "c17e"
+  },
+  {
+   "role": "caption",
+   "text": "Khá ấm cúng, hợp\n{hẹn hò, làm việc} lắm!!!",
+   "start": "c18",
+   "end": "c18e"
+  },
+  {
+   "block": [
+    {
+     "role": "end_title",
+     "text": "Tên quán"
+    },
+    {
+     "role": "end_line",
+     "text": ":dot: Số nhà, Đường, Phường, Quận :dot:"
+    }
+   ],
+   "start": "c19",
+   "end": "end",
+   "y": 0.33
+  }
+ ]
+}

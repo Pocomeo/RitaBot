@@ -192,6 +192,12 @@ def lint(plan, styles, cards, clips_info=None):
         if c.get("lines", 1) > 2 and c["role"] in ("title", "end_title"):
             F(f"tiêu đề {c['lines']} dòng: '{c['text'][:30]}' -> rút gọn tên hoặc giảm size")
         d = c["end"] - c["start"]
+        # same text continued on the next shot (e.g. moved into a split_band) counts as one read
+        for o in vis:
+            if o is not c and o.get("text") == c.get("text") and abs(o["start"] - c["end"]) < 0.1:
+                d += o["end"] - o["start"]
+            if o is not c and o.get("text") == c.get("text") and abs(o["end"] - c["start"]) < 0.1:
+                d = 99
         if c["role"] in TEXT_ROLES_READ and c.get("text"):
             need = min(need_seconds(c["text"]), 4.0)
             if d < need * 0.6:

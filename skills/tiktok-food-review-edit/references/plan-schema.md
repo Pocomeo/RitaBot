@@ -49,7 +49,8 @@
     },
     // lưới 2x2 / chia đôi: nhiều clip chạy cùng lúc trên nền trắng, gutter 6 px
     {"layout": "grid4", "srcs": [{"src": "a.mp4", "in": 1.2}, "b.mp4", "c.jpg", "d.mp4"], "beats": 3, "move": "none"},
-    {"layout": "split_lr", "srcs": ["teamA.mp4", "teamB.mp4"], "beats": 4}   // hoặc "split_tb"
+    {"layout": "split_lr", "srcs": ["teamA.mp4", "teamB.mp4"], "beats": 4},  // hoặc "split_tb"
+    {"layout": "split_band", "srcs": ["khach1.mp4", "khach2.mp4"], "beats": 2}  // 2 cảnh trên/dưới, dải đen giữa: caption y 0.5
     // ảnh tĩnh (.jpg/.png) cũng được: tự push_in
   ],
 
@@ -93,7 +94,7 @@ Mỗi text có thể thêm: `"style": "cute_hand"` (đổi preset riêng dòng �
 `"anim"`: `pop | fade | slide | none`, `"override": {...}` (bất kỳ khoá style nào: `size`, `color`,
 `hl`, `font`, `weight`, `rotate`, `arc`, `jitter`, `sparkles`, `upper`, `bg`: ["#000000", 0.35, 18, 22] để có nền pill mờ).
 
-Markup trong text: `{từ khoá}` tô màu hl · `\n` xuống dòng · `:pin: :clock: :star: :heart: :spark:` icon vector.
+Markup trong text: `{từ khoá}` tô màu hl · `\n` xuống dòng · `:pin: :clock: :star: :heart: :spark: :leaf: :dot:` icon vector.
 
 ## Lệnh
 ```
