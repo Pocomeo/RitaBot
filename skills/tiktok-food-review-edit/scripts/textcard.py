@@ -362,6 +362,21 @@ def render(text, st, scale=1.0, seed=7):
             st["size"] = base
             font = load_font(st)
             lines, adv = layout(tokens, font, st)
+    # the writer broke the lines by hand (\n) but a line still wraps -> orphan word ("nồi").
+    # Shrink (max -28 %) so every hand-made line stays one line, instead of adding a stray line.
+    paras = text.count("\n") + 1
+    if "\n" in text and st.get("fit", True) is not False and len(lines) > paras:
+        base = st["size"]
+        for k in range(1, 15):
+            st["size"] = base * (1 - 0.02 * k)
+            font = load_font(st)
+            lines, adv = layout(tokens, font, st)
+            if len(lines) <= paras:
+                break
+        if len(lines) > paras:
+            st["size"] = base
+            font = load_font(st)
+            lines, adv = layout(tokens, font, st)
     asc, desc = font.getmetrics()
     lh = (asc + desc) * st.get("line_gap", 1.08)
     size = font.size

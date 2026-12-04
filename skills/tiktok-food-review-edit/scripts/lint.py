@@ -218,6 +218,9 @@ def lint(plan, styles, cards, clips_info=None):
         if y1 > 1450 or y0 < 200 or x0 < 60 or x1 > 1020 or (x1 > W * 0.88 and y1 > H * 0.48):
             if not c.get("allow_offsafe"):
                 F(f"chữ ra ngoài vùng an toàn (x {x0:.0f}-{x1:.0f}, y {y0:.0f}-{y1:.0f}): '{c['text'][:30]}' -> chỉnh y/x hoặc size")
+        n_par = c.get("text", "").count("\n") + 1
+        if c.get("lines", 1) > n_par and "\n" in c.get("text", "") and c["role"] in ("caption", "dish_desc", "minus", "subtitle", "end_line"):
+            Wn(f"dòng tự ngắt bị rớt chữ (mồ côi): '{c['text'][:40]}' -> rút gọn dòng đó")
         if c.get("lines", 1) > 2 and c["role"] in ("caption", "dish_desc", "minus", "dish"):
             F(f"caption {c['lines']} dòng (tối đa 2): '{c['text'][:40]}' -> rút gọn câu")
         if c.get("lines", 1) > 2 and c["role"] in ("title", "end_title"):

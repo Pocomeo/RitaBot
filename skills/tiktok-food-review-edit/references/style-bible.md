@@ -195,6 +195,16 @@ Ký tự kaomoji nào không có font nào vẽ được thì lint báo lỗi ph
 | 34 | **Dòng phụ viết tay nét nảy nhẹ**, kết bằng dấu chấm ("rẻ xịn giống phim Hàn •") | subtitle Mali + `jitter`; dấu "•" tự đổi sang chấm vector (font Mali vẽ "•" thành ô vuông) |
 Đặt khối ở tâm y≈0.37 trên cảnh mặt tiền/người bước vào quán. Chuyển động phải NHẸ (±7 px, ±3%): mạnh hơn sẽ thành rẻ tiền.
 
+### Khối chữ ở 1/3 DƯỚI đè lên vỉ nướng (Moggumung — @phomai ăn ramen) — preset `korean_yellow`
+| # | Bố cục | Cách làm |
+|---|---|---|
+| 35 | **Tên Hàn chữ khối rất to màu vàng** (목구멍) ngay trên tên Latin | kicker Black Han Sans 200 px, vàng #F5D71E |
+| 36 | **Tên Latin vàng chữ tròn đậm** (Moggumung) | title Baloo 800 |
+| 37 | **2 dòng mô tả trắng giãn chữ, bóng đậm** | subtitle Mali Bold `tracking` 2 |
+| 38 | Khối đặt **thấp (tâm y≈0.59)**, đè lên đồ ăn đang nướng ở nửa dưới; nửa trên để kẹp gắp thịt chạy tự do | block `"y": 0.59` |
+Bản gốc đè lên cột nút TikTok và vùng caption; bản của skill giữ trong vùng an toàn (đáy ≤ 1450 px, mép phải < 950 px khi thấp hơn y 920),
+nên chữ hơi nhỏ hơn bản gốc. Dòng tự xuống `\n` mà quá dài thì engine tự thu nhỏ (không để rớt 1 chữ mồ côi).
+
 Thêm: tên quán đặt **cạnh** biển hiệu, không đè chữ trên biển; ảnh me nu thì chữ ở trên/dưới, không che món;
 watermark mờ 40–60% đặt giữa khung dưới (y≈0.62–0.66) hoặc logo góc trên phải.
 
