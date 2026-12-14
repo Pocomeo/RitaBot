@@ -4,6 +4,7 @@
   python copy_check.py "Hương vị tuyệt vời hòa quyện tinh tế" "Sốt sệt bám từng sợi mì"
   python copy_check.py --voice quan plan.json        (chấm mọi chữ + post_caption trong plan)
   python copy_check.py --voice reviewer -f captions.txt   (mỗi dòng 1 câu: caption đăng bài, kịch bản VO...)
+  python copy_check.py --cuon -f kichban.txt              (chấm ĐỘ CUỐN lời voice: 12 kỹ thuật, voice-script-writing.md)
 
 voice: "reviewer" (người đi ăn kể lại: tui/mình), "quan" (quán tự review: quán mình/tụi mình/nhà mình)
        hoặc "thuyet_minh" (giọng kể chuyện/thuyết minh hậu trường, gọi người xem là "bạn").
@@ -70,6 +71,12 @@ def copy_issues(lines, voice="reviewer", roles=None):
                f"(miếng thịt dày cỡ nào, sốt sệt ra sao, ai ngồi cùng) thay vì tính từ đẹp (caption-copywriting.md §0b)")
         (fails if len(ai) >= 2 else warns).append(msg)
     stiff = sorted({p for p in STIFF if re.search(r"(?<!\w)" + re.escape(p) + r"(?!\w)", low_all)})
+    vo_all = " ".join(t for r, t in texts if r in ("karaoke", "vo"))
+    if len(vo_all) > 250:
+        sc, rows = cuon_report(vo_all)
+        if sc < 6:
+            miss = [n for n, ok, _ in rows if not ok][:4]
+            warns.append(f"lời voice chưa cuốn ({sc}/12 kỹ thuật): thiếu {', '.join(miss)} -> voice-script-writing.md §2–§3")
     if voice == "thuyet_minh":  # narrator voice: story connectors are part of the style, only the ad words stay banned
         stiff = [p for p in stiff if p in ("chúng tôi", "quý khách", "bạn sẽ được", "bạn sẽ có", "tọa lạc", "toạ lạc", "sở hữu")]
         vo = " ".join(t for r, t in texts if r in ("karaoke", "vo"))
@@ -96,7 +103,7 @@ def copy_issues(lines, voice="reviewer", roles=None):
             warns.append(f"câu chung chung: '{t[:40]}' -> thêm chi tiết giác quan/con số/so sánh đời thường")
         if len(t) > 70 and r in ("caption", "dish_desc", "minus", "pov", "bubble"):
             warns.append(f"câu dài như văn viết ({len(t)} ký tự): '{t[:40]}' -> cắt còn 1 ý")
-        if t.count(",") >= 3:
+        if t.count(",") >= 3 and r not in ("vo", "karaoke"):
             warns.append(f"liệt kê dồn dập: '{t[:40]}' -> chọn 1 điểm đắt nhất")
     if len(read) >= 4 and voice != "thuyet_minh":
         spoken = sum(1 for _, t in read if any((s in t) if not s[0].isalnum() else
@@ -113,6 +120,45 @@ def copy_issues(lines, voice="reviewer", roles=None):
     return fails, warns
 
 
+# ---------------------------------------------------------------- độ cuốn của lời voice (voice-script-writing.md)
+NUMW = r"(\d|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười|trăm|nghìn|ngàn|chục|cân|ký|gram|phút|tiếng|giờ)"
+TECHNIQUES = [
+    ("mở bằng nghịch lý có số", lambda t, f: bool(re.search(NUMW, f)) and bool(re.search(r"(?<!\w)(nhưng|vậy mà|thế mà|mà lại)(?!\w)", f)),
+     "câu mở: <số tiền/thời gian> chưa chắc đủ <việc bình thường>. Nhưng ở đây, với số ấy, bạn lại có…"),
+    ("hình ảnh kiểm được", lambda t, f: bool(re.search(r"(đến|tới) mức|to bằng|bằng cả|che khuất|không thấy", t)),
+     "…nhiều đến mức gần như <hình ảnh nhìn thấy được>"),
+    ("chuẩn thông thường + tương phản", lambda t, f: bool(re.search(r"nơi khác|thường thì|thường thấy|người ta hay|còn ở đây|còn quán này|ngược lại|trong khi", t)),
+     "Ở những nơi khác, người ta… Còn ở đây thì làm ngược lại:…"),
+    ("con số cụ thể (≥2)", lambda t, f: len(re.findall(r"(?<!\w)" + NUMW + r"(?!\w)|\d+", t)) >= 2,
+     "mỗi ngày <số>, mỗi phần có tới hơn <số>, hầm <số> tiếng (số THẬT)"),
+    ("bằng chứng xã hội", lambda t, f: bool(re.search(r"chẳng trách|khách quen|người dân|dân văn phòng|xếp hàng|hết (sớm|nồi|hàng)|nhắc tên|kín lịch|quay lại", t)),
+     "Chẳng trách <ai đó> <xếp hàng / hết sớm / nhắc tên>"),
+    ("bản lề mở vòng mới", lambda t, f: bool(re.search(r"không chỉ nằm ở|điểm đặc biệt|ít ai (thấy|biết|ngờ)|hoá ra|hóa ra|bí mật", t)),
+     "Nhưng điểm đặc biệt không chỉ nằm ở <điều vừa nói>"),
+    ("nhân quả dạy người xem", lambda t, f: bool(re.search(r"muốn [^.]{0,60}(trước hết|phải)", t)),
+     "Muốn <kết quả>, trước hết phải <công đoạn>"),
+    ("tưởng chừng… thực ra", lambda t, f: bool(re.search(r"tưởng (chừng|như)|thực ra|thật ra", t)),
+     "Thao tác tưởng chừng đơn giản này thực ra lại <quyết định gì>"),
+    ("so sánh đời thường", lambda t, f: bool(re.search(r"(?<!\w)(giống như|như (một|đang|cái|con|bó|đám|cánh|chính))(?!\w)", t)),
+     "<điều lạ>, giống như <thứ ai cũng thấy hằng ngày>"),
+    ("nối nhịp liên tục", lambda t, f: len(re.findall(r"đầu tiên|trước hết|sau khi|ngay sau đó|đến lượt|lập tức|chẳng mấy chốc|vẫn chưa hết|cuối cùng", t)) >= 2,
+     "Đầu tiên… Nhưng đến lượt… lập tức… Chẳng mấy chốc… vẫn chưa hết, ngay sau đó…"),
+    ("động từ mạnh / từ láy", lambda t, f: len(re.findall(r"(?<!\w)(chất|rắc|rưới|chan|nắm|giật|tách|xé|vò|đập dập|hầm|ninh|liu riu|đảo|lật|ép|quết|cuộn|nhồi|khò|ấn|day|miết|"
+                                                       r"sạch bong|trong veo|vàng ruộm|giòn rụm|mềm rục|béo ngậy|thơm lừng|hôi hổi|đỏ au|óng ánh|đi .{1,6} lại|qua .{1,6} lại)(?!\w)", t)) >= 3,
+     "dùng động từ chính xác (nắm, giật mạnh, vò, hầm, đảo) + 1 từ láy chốt kết quả (sạch bong, vàng ruộm)"),
+    ("câu ngắn chốt", lambda t, f: any(1 <= len(x.split()) <= 8 for x in re.split(r"[.!?…]+", t) if x.strip()),
+     "sau 2 câu dài, chốt bằng 1 câu ≤8 chữ: 'Mỗi tô có tới hơn một cân hải sản.'"),
+]
+
+
+def cuon_report(text):
+    """-> (score, [(name, ok, hint)]) for a voice script"""
+    t = re.sub(r"\s+", " ", (text or "").lower())
+    first = " ".join(re.split(r"(?<=[.!?…])\s+", t)[:2])
+    rows = [(n, bool(fn(t, first)), h) for n, fn, h in TECHNIQUES]
+    return sum(ok for _, ok, _ in rows), rows
+
+
 def _from_plan(p):
     out = []
     for t in p.get("texts", []):
@@ -126,7 +172,7 @@ def _from_plan(p):
 
 
 def main():
-    args = sys.argv[1:]
+    args = [a for a in sys.argv[1:] if a != "--cuon"]
     voice = "reviewer"
     if "--voice" in args:
         i = args.index("--voice"); voice = args[i + 1]; del args[i:i + 2]
@@ -140,6 +186,13 @@ def main():
             lines += _from_plan(p)
         else:
             lines.append(a)
+    if "--cuon" in sys.argv:
+        lines = [("vo", x) if isinstance(x, str) else x for x in lines]
+        txt = " ".join(t if isinstance(t, str) else t[1] for t in lines)
+        sc, rows = cuon_report(txt)
+        for n, ok, h in rows:
+            print(f"  {'[x]' if ok else '[ ]'} {n}" + ("" if ok else f"  -> {h}"))
+        print(f"  ĐỘ CUỐN: {sc}/12 (kịch bản ≥60 s nên ≥8, video 30 s nên ≥5) - voice-script-writing.md")
     if not lines:
         raise SystemExit(__doc__)
     f, w = copy_issues(lines, voice)

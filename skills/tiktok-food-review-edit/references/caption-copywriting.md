@@ -236,6 +236,7 @@ không câu nào cũng "văn". Nét nào nghe sến hay giống AI thì bỏ (ki
 Voice thu bằng skill `voice-work-vieneu-voicestudio`; đọc to bản nháp trước, câu nào vấp lưỡi là câu quá văn.
 
 ## 14. Giọng THUYẾT MINH kể chuyện (học từ @thienduong.amthuc.64 — mì hải sản Busan)
+**Phân tích cách viết đầy đủ (mổ từng câu, 10 nguyên tắc, khung câu, kịch bản mẫu): `voice-script-writing.md`.**
 `"voice": "thuyet_minh"`. Người kể đứng ngoài, gọi người xem là "bạn", kể như phim tài liệu ngắn: mở bằng một
 nghịch lý có con số, rồi dắt người xem vào hậu trường từng bước. Lôi cuốn nhờ **minh hoạ cụ thể + tương phản + nhịp nối**,
 không nhờ tính từ. Hợp: quán có quy trình đáng xem (sơ chế, nấu, nướng, làm bánh), quán có con số lạ, spa có quy trình.

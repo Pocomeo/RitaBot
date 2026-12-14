@@ -85,6 +85,12 @@ Spa: `spa_soft` · `spa_clean` · `spa_candle`. `grade_strength` 0.6–0.85 thư
 Màu ngon nhưng KHÔNG ngả vàng; da người tự nhiên.
 
 ## Luật cứng CY HUB (lint thực thi)
+- **Lời voice / kịch bản phải CUỐN theo `references/voice-script-writing.md`** (học từ kịch bản mì hải sản Busan), áp dụng cho
+  mọi video có voice, mọi giọng (reviewer, quán, thuyết minh): không khen mà cho thấy; mở bằng nghịch lý có số thật;
+  có chuẩn thông thường để tương phản; mỗi đoạn một vòng tò mò (mở -> "chẳng trách" -> "nhưng điểm đặc biệt không chỉ…");
+  dạy người xem 1 điều ("Muốn… trước hết phải…", "tưởng chừng… thực ra…"); động từ chính xác + 1 so sánh đời thường;
+  nhịp dài-dài-ngắn; nối cảnh không chỗ thoát. Chấm `copy_check.py --cuon -f kichban.txt` trước khi thu VieNeu
+  (≥8/12 cho 60 s, ≥5/12 cho 30 s). Số liệu phải thật, không bịa.
 - **Chữ phải như người thật nói** (reviewer hoặc chính quán kể), lôi cuốn bằng chi tiết thật chứ không bằng tính từ.
   Văn AI/văn mẫu ≥2 cụm -> FAIL; câu rỗng, câu cứng, cả video không có câu giọng nói chuyện -> WARN (sửa trước khi giao).
   Áp dụng cả caption đăng bài (`"post_caption"` trong plan) và kịch bản voice-over.
@@ -132,6 +138,6 @@ chuyển cảnh xoay/lật · màu cam lè, da đỏ, phô mai cháy sáng · ch
 
 ## Tài liệu
 `references/style-bible.md` (10 video mẫu + 10 bố cục chữ–món–người) · `references/caption-copywriting.md` ·
-`references/qc-checklist.md` · `references/multilang.md` · `references/cute-chars.md` · `references/sfx-catalog.md` · `references/meme-catalog.md` · `references/spa.md` · `references/plan-schema.md`.
+`references/voice-script-writing.md` · `references/qc-checklist.md` · `references/multilang.md` · `references/cute-chars.md` · `references/sfx-catalog.md` · `references/meme-catalog.md` · `references/spa.md` · `references/plan-schema.md`.
 
 - Emoji màu (😋✨📍…) tự được đổi sang kaomoji/biểu tượng vẽ để không lỗi ô vuông.
