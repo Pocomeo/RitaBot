@@ -103,8 +103,27 @@ def cute_chars():
     return _CUTE
 
 
+# colour emoji cannot be drawn by any font -> swap the common ones for a kaomoji/symbol with the same feeling
+EMOJI_MAP = {"😋": "(っ˘ڡ˘ς)", "🤤": "(๑´ڡ`๑)", "😍": "(｡♥‿♥｡)", "🥰": "(♡˙︶˙♡)", "😘": "(˘ ³˘)♡", "😚": "(˘ ³˘)♡",
+             "😭": "(╥﹏╥)", "🥲": "(｡•́︿•̀｡)", "😢": "(｡•́︿•̀｡)", "😱": "Σ(°△°|||)", "😳": "(⊙_⊙)", "😮": "(⊙_⊙)",
+             "😆": "(≧▽≦)", "😂": "(≧▽≦)", "🤣": "(≧▽≦)", "😁": "(˶˃ ᵕ ˂˶)", "😊": "(˶ᵔ ᵕ ᵔ˶)", "☺️": "(˶ᵔ ᵕ ᵔ˶)",
+             "🙂": "(◕‿◕)", "😉": "(◕‿-)", "🥺": "(｡•́︿•̀｡)", "😤": "(ง •̀_•́)ง", "💪": "ᕦ(ò_óˇ)ᕤ", "👋": "ヽ(•‿•)ノ",
+             "❤️": "♡", "❤": "♡", "💕": "♡♡", "💖": "♡", "💗": "♡", "🧡": "♡", "💛": "♡", "🤍": "♡",
+             "✨": "✧˖°", "⭐": "★", "🌟": "✦", "🔥": "✦", "💯": "✓", "👍": "✓", "✅": "✓", "❌": "✗",
+             "📍": ":pin:", "⏰": ":clock:", "🕒": ":clock:", "🌸": "✿", "🌷": "❀", "🍀": "ꕤ", "☁️": "☁", "🌙": "☾",
+             "🎵": "♪", "🎶": "♫", "👉": "➜", "➡️": "➜", "🍃": ":leaf:", "🌿": ":leaf:"}
+
+
+def expand_emoji(text):
+    for e, k in EMOJI_MAP.items():
+        if e in text:
+            text = text.replace(e, k)
+    return text
+
+
 def expand_cute(text):
-    """:k_meo: -> ฅ^•ﻌ•^ฅ  (unknown codes are left as-is so lint can report them)"""
+    """:k_meo: -> ฅ^•ﻌ•^ฅ  (unknown codes are left as-is so lint can report them); common emoji -> kaomoji"""
+    text = expand_emoji(text)
     if ":k_" not in text:
         return text
     lib = cute_chars()

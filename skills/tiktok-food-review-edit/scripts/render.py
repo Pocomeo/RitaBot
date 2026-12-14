@@ -635,6 +635,9 @@ def overlay_graph(cards, first_input):
         if "wiggle" in idle:  # tiny rocking +-1.7 deg (rotate before any per-frame scale)
             chain += (f",pad=iw+40:ih+40:20:20:color=black@0,rotate=a='0.03*sin(2*PI*(t+{c['start']:.3f}+{ph})/1.8)'"
                       f":c=none")
+        if "swing" in idle:  # pendulum +-5 deg, like a hanging sign ("Hẹn hò người iu" - @toiladansaigon)
+            chain += (f",pad=iw*1.25:ih*1.6:(ow-iw)/2:(oh-ih)/2:color=black@0,rotate=a='0.09*sin(2*PI*(t+{c['start']:.3f}+{ph})/1.4)'"
+                      f":c=none")
         factors = []
         if c["anim"] == "pop":
             p = "min(1,t/0.24)"

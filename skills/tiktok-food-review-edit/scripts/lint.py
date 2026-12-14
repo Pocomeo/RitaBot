@@ -177,6 +177,9 @@ def lint(plan, styles, cards, clips_info=None):
                 F(f"font mặc định hệ thống '{os.path.basename(path)}' cho '{txt[:30]}' - phải dùng font của preset")
             if st.get("no_shadow") and textcard._luma(st.get("color", "#FFFFFF")) > 0.6 and not (st.get("bg") or st.get("line_bg")):
                 F(f"chữ trắng/sáng tắt bóng (no_shadow): '{txt[:30]}' -> luật nhà: chữ trắng LUÔN có bóng đen phía sau")
+            swapped = [e for e in textcard.EMOJI_MAP if e in txt]
+            if swapped:
+                Wn(f"emoji {' '.join(swapped)} tự đổi sang kaomoji/ký hiệu (emoji màu không vẽ được): '{txt[:30]}'")
             for code in re.findall(r":k_([a-z0-9_]+):", txt):
                 if code not in textcard.cute_chars():
                     F(f"mã ký tự dễ thương ':k_{code}:' không có (xem references/cute-chars.md)")

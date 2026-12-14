@@ -214,6 +214,17 @@ nên chữ hơi nhỏ hơn bản gốc. Dòng tự xuống `\n` mà quá dài th
 | 42 | Logo kênh góc trên phải (nếu khách có logo PNG) | text `{"image": "logo.png", "x": 0.88, "y": 0.13, "scale": 0.5, "anim": "none"}` |
 Khối ở y≈0.28, nền là vỉ than/thịt đang nướng, màu `night_glow`. Hợp nhà hàng sang, chuỗi, khách muốn nhìn "brand".
 
+### Hẹn hò quán nướng (@toiladansaigon — BBQ Ông Mập) — preset `date_night`
+Video gốc tải thẳng từ TikTok: **dính logo TikTok 48/73 khung + outro logo từ 32,75 s → chỉ học bố cục, KHÔNG dùng làm footage.**
+Màu tối điện ảnh (Y≈79, bão hoà thấp) → grade `cine_dark` / `night_glow`. Vệt nhoè ở 25,7 s là máy quay lia, không phải hiệu ứng chuyển.
+| # | Bố cục | Cách làm |
+|---|---|---|
+| 43 | **Kicker viết tay nghiêng ~8°, đung đưa như con lắc** ("Hẹn hò người iu") nằm trên tiêu đề | text riêng role `kicker`, `"idle": ["swing"]` (±5°, chu kỳ 1,4 s) |
+| 44 | **THỊT NƯỚNG HÀN QUỐC** trắng siêu đậm + 2 dòng mô tả nhỏ trắng bóng đen | block `title` + `subtitle`, y≈0.26 |
+| 45 | Caption trắng đậm ở y≈0.24, cuối câu có emoji 😋 | engine tự đổi emoji → kaomoji (っ˘ڡ˘ς) để không ra ô vuông; lint báo cảnh báo khi đổi |
+| 46 | **End card tên quán + :pin: địa chỉ ở PHẦN TRÊN** khung (không để dưới, tránh caption TikTok) | block y≈0.26 |
+Ảnh chụp SEEAT thứ 2 (kênh "xoài ăn quoài") cùng kiểu `korean_pop`, chỉ đặt khối cao hơn (y≈0.22) → dùng `korean_pop` + chỉnh `"y"` của block.
+
 Thêm: tên quán đặt **cạnh** biển hiệu, không đè chữ trên biển; ảnh me nu thì chữ ở trên/dưới, không che món;
 watermark mờ 40–60% đặt giữa khung dưới (y≈0.62–0.66) hoặc logo góc trên phải.
 

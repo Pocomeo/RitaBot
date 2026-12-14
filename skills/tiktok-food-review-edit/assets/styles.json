@@ -6498,5 +6498,248 @@
    "rotate": -8,
    "y": 0.5
   }
+ },
+ "date_night": {
+  "_desc": "Quán nướng hẹn hò, màu tối ấm (@toiladansaigon - BBQ Ông Mập): dòng nhỏ viết tay 'Hẹn hò người iu' nghiêng -14° ĐUNG ĐƯA như bảng treo (idle 'swing', đặt thành text RIÊNG), TIÊU ĐỀ Be Vietnam Pro ExtraBold HOA trắng, 2 dòng mô tả trắng; caption đậm trắng ở trên (y≈0.24); end card tên quán + :pin: địa chỉ ở trên khung. Grade cine_dark.",
+  "kicker": {
+   "font": "Itim-Regular.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "rotate": -14,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.138,
+   "idle": [
+    "swing"
+   ]
+  },
+  "title": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 80,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.215,
+   "max_w": 940
+  },
+  "subtitle": {
+   "font": "BeVietnamPro-Medium.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.26,
+   "line_gap": 1.15,
+   "max_w": 900
+  },
+  "caption": {
+   "font": "BeVietnamPro-Bold.ttf",
+   "size": 44,
+   "color": "#FFFFFF",
+   "hl": "#FFE066",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.235,
+   "line_gap": 1.12,
+   "max_w": 860
+  },
+  "dish": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 60,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.22
+  },
+  "dish_desc": {
+   "font": "BeVietnamPro-Bold.ttf",
+   "size": 42,
+   "color": "#FFFFFF",
+   "hl": "#FFE066",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.265,
+   "line_gap": 1.12,
+   "max_w": 860
+  },
+  "minus": {
+   "font": "BeVietnamPro-Bold.ttf",
+   "size": 44,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.235,
+   "line_gap": 1.12,
+   "max_w": 860
+  },
+  "note": {
+   "font": "Itim-Regular.ttf",
+   "size": 44,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "rotate": -12,
+   "y": 0.5,
+   "idle": [
+    "swing"
+   ]
+  },
+  "end_title": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 84,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.24
+  },
+  "end_line": {
+   "font": "BeVietnamPro-Medium.ttf",
+   "size": 38,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.285,
+   "line_gap": 1.2,
+   "max_w": 920
+  },
+  "watermark": {
+   "font": "BeVietnamPro-Medium.ttf",
+   "size": 26,
+   "color": "#FFFFFF",
+   "opacity": 0.45,
+   "y": 0.66
+  },
+  "bubble": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#111111",
+   "bg": [
+    "#FFFFFF",
+    0.96,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  }
  }
 }

@@ -160,6 +160,7 @@ Ví dụ khối tiêu đề quán Hàn:
 - Grade `cine_dark` — tối điện ảnh, vùng sáng nén, ấm.
 - `"idle"` — chuyển động nhẹ LIÊN TỤC sau khi chữ xuất hiện (giữ mắt người xem): `"float"` (trôi lên xuống ±7 px, chu kỳ 2,4 s),
   `"breathe"` (phóng to/thu nhỏ ±2,8 %), `"wiggle"` (lắc ±1,7°), `"twinkle"` (nhấp nháy, cho sticker/sao). Một chuỗi hoặc danh sách; đặt trên text/block
+  `"swing"` (đung đưa như con lắc ±5°, chu kỳ 1,4 s — hợp kicker viết tay nghiêng),
   hoặc trong preset (role có `"idle"`). Không dùng `breathe` chung với `"anim": "type"`.
 - `"decor": "sparkles"` — 4 ngôi sao viền trắng quanh khối chữ, bật ra lần lượt rồi nhấp nháy, có tiếng sparkle.
 - Dấu "•" trong chữ luôn được vẽ thành chấm tròn vector (tránh font vẽ thành ô vuông).
@@ -167,3 +168,7 @@ Ví dụ khối tiêu đề quán Hàn:
   {"role": "kicker3", "text": "감동"}], "gap": 36}, {"role": "title", "text": "GamDong"}, ...]}` (role kicker2/kicker3 có trong `brand_bold`;
   preset khác dùng `override`).
 - Kaomoji dễ thương: gõ mã `:k_<tên>:` trong mọi text (vd `:k_meo:` -> ฅ^•ﻌ•^ฅ). Danh sách: `references/cute-chars.md`.
+
+
+## Emoji
+Emoji màu trong `text` được tự đổi (bảng `EMOJI_MAP` trong `textcard.py`): 😋→(っ˘ڡ˘ς), ✨→✧˖°, 📍→`:pin:`, ❤️→`:heart:`… Emoji không có trong bảng thì lint chặn (font không vẽ được).
