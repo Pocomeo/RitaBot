@@ -23,7 +23,7 @@ và **không bao giờ gửi video lỗi**: render.py tự chặn lỗi trước
 | `qc.py out.mp4` | QC lại 1 file bất kỳ |
 | `tiktok_mark.py file.mp4` | dò logo TikTok / outro TikTok trong footage hoặc thành phẩm (lint + QC tự gọi) |
 | `lang_lib.py suggest "quán nướng Hàn"` / `check "맛있다!"` | câu ngoại ngữ đã kiểm nghĩa theo mô hình quán (Hàn, Trung, Nhật, Nga, Thái, Ý, Pháp, Mexico, Âu, Ấn) + kiểm câu tự viết |
-| `copy_check.py "câu" ...` / `copy_check.py plan.json` | chấm chữ: giọng AI/văn mẫu, câu rỗng, câu cứng, thiếu giọng nói chuyện (lint tự gọi; dùng cả cho caption đăng bài + kịch bản VO) |
+| `copy_check.py "câu" ...` / `copy_check.py plan.json` | chấm chữ: giọng AI/văn mẫu, câu rỗng, câu cứng, thiếu giọng nói chuyện (lint tự gọi; dùng cả cho caption đăng bài + kịch bản VO; tu từ: caption-copywriting.md §13) |
 | `remix.py` (render tự gọi) | biến tấu preset theo từng video: font cùng mood, màu nhấn, kiểu tiêu đề (tô màu/viền/hộp nhãn/hoa-thường/giãn chữ), chuyển động, nghiêng, cỡ, vị trí |
 | `batch.py plans/*.json` | làm hàng loạt: kiểm trùng lặp giữa các video, render, bảng bàn giao đánh số |
 | `meme_lib.py list / search / add / import-folder / card / sheet` | thư viện meme (24 thẻ tự tạo + meme team sưu tầm) |

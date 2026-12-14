@@ -204,3 +204,33 @@ Cover: frame có title + món rõ nhất (0,3–0,8 s).
 ## 12. Voice-over
 VO kể chuyện tự nhiên; chữ trên màn hình KHÔNG chép lại VO, chỉ tên món + điểm nhấn + ý chê.
 VO làm bằng skill `voice-work-vieneu-voicestudio` (VieNeu / VoiceStudio).
+
+## 13. Biện pháp tu từ cho voice-over và chữ — lôi cuốn mà vẫn đời
+Kênh voice hay không dùng chữ đẹp, mà dùng **hình ảnh người xem thấy được trong đầu**. Mỗi video 3–5 nét tu từ, rải đều,
+không câu nào cũng "văn". Nét nào nghe sến hay giống AI thì bỏ (kiểm bằng `copy_check.py`).
+
+| Biện pháp | Cách dùng cho đồ ăn / quán / spa | Ví dụ |
+|---|---|---|
+| **So sánh đời thường** | so với thứ ai cũng biết, càng đời càng hay | "Miếng chả dày như cuốn tập học sinh" · "Nước lèo trong như nước suối mà ngọt như nước hầm xương" |
+| **Ẩn dụ** | gọi món/quán bằng một hình ảnh | "Tô bún này là cái máy sưởi mùa mưa" · "Cái hẻm này là mê cung, mà cuối mê cung có kho báu" |
+| **Nhân hoá** | cho món/đồ vật hành động như người | "Miếng phô mai nó không chịu rời đũa" · "Nồi lẩu sôi lên như đang vỗ tay chào khách" |
+| **Nói quá (phóng đại vui)** | phóng to cảm giác, ai nghe cũng biết là đùa | "Cay tới mức tui nghe được tiếng mình suy nghĩ" · "Tô to bằng cái nón bảo hiểm" |
+| **Nói giảm / nói tránh** | chê nhẹ mà không phá quán | "Lên món hơi thong thả" (= chậm) · "Quán ấm cúng theo nghĩa đen" (= hơi nóng, chật) |
+| **Điệp ngữ** | lặp 1 chữ để tạo nhịp, nhất là hook và kết | "Ăn miếng đầu: im. Miếng thứ hai: im. Miếng thứ ba: gọi thêm." · "Giòn. Giòn nữa. Giòn tới cuối." |
+| **Tượng thanh, tượng hình, từ láy** | âm thanh và chuyển động của món (khớp SFX) | "rộp rộp", "xèo xèo", "sùng sục", "lóng lánh", "mềm oặt", "béo ngậy ngầy", "nóng hôi hổi" |
+| **Liệt kê có nhịp (3 vế)** | 3 vế ngắn dần hoặc dài dần, vế cuối bất ngờ | "Thịt mềm, sốt đậm, và cái bụng thì hết chỗ" |
+| **Tương phản / đối** | đặt 2 cái ngược nhau cạnh nhau | "Mặt tiền 3 mét, hàng chờ 30 người" · "Nhìn thì hiền, ăn thì cay" |
+| **Câu hỏi tu từ** | hỏi mà không cần trả lời, kéo người xem vào | "Ai mà từ chối được miếng thịt đang nhỏ mỡ xèo xèo vậy?" |
+| **Chơi chữ / nói lái nhẹ** | dùng tên món, tên quán, chữ đồng âm | "Quán Mập — ăn xong mập thiệt" · "Bánh xèo mà ai ăn cũng phải xuýt xoa" |
+| **Kể chuyện có "nút thắt"** | đặt kỳ vọng -> lật lại | "Tui định ăn 1 cái cho biết. Ba cái sau, tui biết thiệt." |
+
+**Khung voice 30–45 s dùng tu từ**
+1. **Hook (0–3 s)**: tương phản hoặc câu hỏi tu từ. "Quán rộng có 3 mét, mà ngày nào cũng có người đứng chờ. Vì sao?"
+2. **Bối cảnh (3–8 s)**: 1 so sánh đời thường để người xem hình dung chỗ đó. "Bước vô như lạc vô nhà bà ngoại dưới quê."
+3. **Món chính (8–25 s)**: tượng thanh + nhân hoá + 1 câu nói quá, khớp đúng cảnh (tiếng cắn khớp "rộp", cảnh kéo phô mai khớp "không chịu rời đũa").
+4. **Chê nhẹ (25–32 s)**: nói giảm. "Món lên hơi thong thả, nên đói thì ghé sớm."
+5. **Kết (32–40 s)**: điệp ngữ hoặc chơi chữ, gom lại câu hỏi ở hook. "Vì sao người ta chờ? Ăn một miếng là biết."
+
+**Tránh**: chồng 3 hình ảnh trong 1 câu · so sánh với thứ người xem không thấy ("như tinh hoa đất trời") · thơ văn sến
+("bản tình ca của vị giác") · nói quá thành nói sai (không "ngon nhất Việt Nam", không claim sức khoẻ) · voice đọc lại y chữ trên màn hình.
+Voice thu bằng skill `voice-work-vieneu-voicestudio`; đọc to bản nháp trước, câu nào vấp lưỡi là câu quá văn.

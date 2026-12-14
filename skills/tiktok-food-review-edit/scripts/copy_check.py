@@ -88,7 +88,8 @@ def copy_issues(lines, voice="reviewer", roles=None):
         if t.count(",") >= 3:
             warns.append(f"liệt kê dồn dập: '{t[:40]}' -> chọn 1 điểm đắt nhất")
     if len(read) >= 4:
-        spoken = sum(1 for _, t in read if any(re.search(r"(?<![\w])" + re.escape(s) + r"(?![\w])", t.lower()) for s in SPOKEN))
+        spoken = sum(1 for _, t in read if any((s in t) if not s[0].isalnum() else
+                                               re.search(r"(?<![\w])" + re.escape(s) + r"(?![\w])", t.lower()) for s in SPOKEN))
         if spoken == 0:
             warns.append("cả video không có câu nào giọng nói chuyện (nha, nè, á, luôn, tui/mình, câu hỏi…) -> nghe cứng như thông báo")
         heads = [t.split()[0].lower() for _, t in read if t.split()]
