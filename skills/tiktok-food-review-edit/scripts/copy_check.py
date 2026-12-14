@@ -5,7 +5,8 @@
   python copy_check.py --voice quan plan.json        (chấm mọi chữ + post_caption trong plan)
   python copy_check.py --voice reviewer -f captions.txt   (mỗi dòng 1 câu: caption đăng bài, kịch bản VO...)
 
-voice: "reviewer" (người đi ăn kể lại: tui/mình) hoặc "quan" (quán tự review: quán mình/tụi mình/nhà mình).
+voice: "reviewer" (người đi ăn kể lại: tui/mình), "quan" (quán tự review: quán mình/tụi mình/nhà mình)
+       hoặc "thuyet_minh" (giọng kể chuyện/thuyết minh hậu trường, gọi người xem là "bạn").
 lint.py gọi copy_issues() cho mọi video; render chặn khi chữ nghe quá giả (FAIL), nhắc khi hơi cứng (WARN).
 Cách sửa: references/caption-copywriting.md §0–§3.
 """
@@ -69,13 +70,23 @@ def copy_issues(lines, voice="reviewer", roles=None):
                f"(miếng thịt dày cỡ nào, sốt sệt ra sao, ai ngồi cùng) thay vì tính từ đẹp (caption-copywriting.md §0b)")
         (fails if len(ai) >= 2 else warns).append(msg)
     stiff = sorted({p for p in STIFF if re.search(r"(?<!\w)" + re.escape(p) + r"(?!\w)", low_all)})
+    if voice == "thuyet_minh":  # narrator voice: story connectors are part of the style, only the ad words stay banned
+        stiff = [p for p in stiff if p in ("chúng tôi", "quý khách", "bạn sẽ được", "bạn sẽ có", "tọa lạc", "toạ lạc", "sở hữu")]
+        vo = " ".join(t for r, t in texts if r in ("karaoke", "vo"))
+        if len(vo) > 200:
+            if not re.search(r"\d|một|hai|ba|mười|trăm|nghìn|ngàn|chục|cân|ký", vo.lower()):
+                warns.append("thuyết minh thiếu con số cụ thể (giá, cân, giờ, số tô/ngày) -> thêm 1–2 con số làm điểm tựa")
+            if not re.search(r"(?<!\w)(như|giống như|giống|tưởng|tưởng chừng|ngược lại|trong khi|còn ở đây)(?!\w)", vo.lower()):
+                warns.append("thuyết minh thiếu minh hoạ/so sánh/tương phản (như, giống như, tưởng chừng… thực ra, trong khi… thì) "
+                             "-> xem caption-copywriting.md §13–§14")
     if stiff:
         warns.append(f"nối câu kiểu văn viết: {', '.join(stiff[:5])} -> bỏ từ nối, tách câu ngắn, nói như người thật")
     if voice == "quan" and re.search(r"(?<!\w)(tui|tớ)(?!\w)", low_all):
         warns.append("giọng quán tự review mà xưng 'tui' -> dùng 'quán mình', 'tụi mình', 'nhà mình'")
     if voice == "reviewer" and re.search(r"quán (chúng )?(tôi|mình) (xin|hân hạnh|rất vui)", low_all):
         warns.append("giọng người review mà nói như chủ quán -> kể trải nghiệm của mình")
-    read = [(r, t) for r, t in texts if r in ("caption", "dish_desc", "minus", "subtitle", "pov", "bubble", "post")]
+    read = [(r, t) for r, t in texts if r in ("caption", "dish_desc", "minus", "subtitle", "pov", "bubble", "post")
+            or (r in ("karaoke", "vo") and voice != "thuyet_minh")]
     for r, t in read:
         words = re.findall(r"[^\W\d_]+", t.lower())
         if 2 <= len(words) and all(w in VAGUE for w in words):
@@ -87,7 +98,7 @@ def copy_issues(lines, voice="reviewer", roles=None):
             warns.append(f"câu dài như văn viết ({len(t)} ký tự): '{t[:40]}' -> cắt còn 1 ý")
         if t.count(",") >= 3:
             warns.append(f"liệt kê dồn dập: '{t[:40]}' -> chọn 1 điểm đắt nhất")
-    if len(read) >= 4:
+    if len(read) >= 4 and voice != "thuyet_minh":
         spoken = sum(1 for _, t in read if any((s in t) if not s[0].isalnum() else
                                                re.search(r"(?<![\w])" + re.escape(s) + r"(?![\w])", t.lower()) for s in SPOKEN))
         if spoken == 0:

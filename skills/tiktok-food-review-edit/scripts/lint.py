@@ -200,6 +200,25 @@ def lint(plan, styles, cards, clips_info=None):
             if role not in ("watermark",):
                 all_text.append((role, txt))
 
+    # karaoke subtitles from the voice-over count as on-screen text too
+    if plan.get("karaoke"):
+        import karaoke
+        try:
+            klines = karaoke.plan_lines(plan["karaoke"], plan)
+        except Exception as e:  # noqa: BLE001
+            klines = []
+            F(f"karaoke: không đọc được phụ đề ({e})")
+        if not klines:
+            F("karaoke: không có lời (cần 'srt' từ VoiceStudio, 'script' + 'end', hoặc 'lines')")
+        ky = float(plan["karaoke"].get("y", 0.655))
+        if not 0.14 <= ky <= 0.74:
+            F(f"karaoke y={ky} ra ngoài vùng an toàn (0.14–0.74)")
+        ktext = " ".join(ln["text"] for ln in klines)
+        if ktext:
+            all_text.append(("karaoke", ktext))
+            miss = textcard.missing_glyphs(ktext, dict(karaoke.DEFAULT_STYLE, **(plan["karaoke"].get("style") or {})))
+            if miss:
+                F(f"karaoke: font không có ký tự {''.join(miss)!r} trong lời thuyết minh")
     joined = "\n".join(strip_markup(t) for _, t in all_text).lower()
     if client_rules:
         for pat, hint in BANNED:

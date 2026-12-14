@@ -24,6 +24,7 @@ và **không bao giờ gửi video lỗi**: render.py tự chặn lỗi trước
 | `tiktok_mark.py file.mp4` | dò logo TikTok / outro TikTok trong footage hoặc thành phẩm (lint + QC tự gọi) |
 | `lang_lib.py suggest "quán nướng Hàn"` / `check "맛있다!"` | câu ngoại ngữ đã kiểm nghĩa theo mô hình quán (Hàn, Trung, Nhật, Nga, Thái, Ý, Pháp, Mexico, Âu, Ấn) + kiểm câu tự viết |
 | `copy_check.py "câu" ...` / `copy_check.py plan.json` | chấm chữ: giọng AI/văn mẫu, câu rỗng, câu cứng, thiếu giọng nói chuyện (lint tự gọi; dùng cả cho caption đăng bài + kịch bản VO; tu từ: caption-copywriting.md §13) |
+| `karaoke.py vo.srt` | phụ đề karaoke theo voice: 2–3 tiếng/lần, chữ đang đọc tô vàng, ngắt đúng cụm nghĩa (không tách "hải sản") |
 | `remix.py` (render tự gọi) | biến tấu preset theo từng video: font cùng mood, màu nhấn, kiểu tiêu đề (tô màu/viền/hộp nhãn/hoa-thường/giãn chữ), chuyển động, nghiêng, cỡ, vị trí |
 | `batch.py plans/*.json` | làm hàng loạt: kiểm trùng lặp giữa các video, render, bảng bàn giao đánh số |
 | `meme_lib.py list / search / add / import-folder / card / sheet` | thư viện meme (24 thẻ tự tạo + meme team sưu tầm) |
@@ -37,7 +38,7 @@ và **không bao giờ gửi video lỗi**: render.py tự chặn lỗi trước
    gắp, cắn, khói), chỗ có chữ/biển/số điện thoại, mặt người.
 3. **Chọn preset + grade** (bảng §Preset). Làm nhiều video: mỗi video preset khác, footage không lặp, mở/kết khác nhau.
    Xác định mô hình quán -> `lang_lib.py suggest "<mô tả quán>"` chọn 1–2 câu ngoại ngữ (nếu quán nước ngoài).
-4. **Viết chữ** theo `references/caption-copywriting.md`: chọn giọng (`"voice": "reviewer"` người đi ăn kể / `"quan"` quán tự review),
+4. **Viết chữ** theo `references/caption-copywriting.md`: chọn giọng (`"voice": "reviewer"` người đi ăn kể / `"quan"` quán tự review / `"thuyet_minh"` kể chuyện hậu trường kiểu phim tài liệu §14),
    kể như nhắn cho bạn, mỗi câu 1 chi tiết thật (vị, con số, so sánh, người thật), 1 ý chê nhẹ có mẹo.
    Không văn AI (hành trình, khám phá, hòa quyện, tinh tế, đánh thức vị giác…), không câu rỗng, không từ nối văn viết.
    Chấm bằng `copy_check.py` trước khi dựng; đọc to từng câu, nghe như đọc bản tin là viết lại.
@@ -47,7 +48,7 @@ và **không bao giờ gửi video lỗi**: render.py tự chặn lỗi trước
    câu hỏi lựa chọn A hay B; cảnh hoá đơn; chữ chuyển động nhẹ liên tục `"idle": ["float","breathe"]` + sao nhấp nháy `"decor": "sparkles"`…).
 6. **Meme** theo `references/meme-catalog.md`: tối đa 1 meme/10 s, không ở hook/end card, chê nhẹ đi kèm
    `diem_tru_nho`/`khoan_da`/`freeze_zoom` rất hợp.
-7. **plan.json** từ `assets/templates/` (review_bold, vlog_diary_vo, cute_hand, cafe_chill, story_dark, spa_soft). Chữ bám cảnh bằng
+7. **plan.json** từ `assets/templates/` (review_bold, vlog_diary_vo, thuyet_minh, cute_hand, cafe_chill, story_dark, spa_soft). Chữ bám cảnh bằng
    `"c3"`/`"c5e"`, clip đo bằng `beats`. Schema: `references/plan-schema.md`.
 8. `render.py --preview` -> xem ảnh -> sửa. Rồi `render.py` (tự lint + QC). Sửa hết `[FAIL]`, xử lý `[WARN]`.
 9. **Tự nhìn trước khi gửi** (bắt buộc, xem `references/qc-checklist.md`): mở `*_text_check.jpg` và `*_qc_sheet.jpg`,

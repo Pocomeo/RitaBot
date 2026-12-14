@@ -225,6 +225,15 @@ Màu tối điện ảnh (Y≈79, bão hoà thấp) → grade `cine_dark` / `nig
 | 46 | **End card tên quán + :pin: địa chỉ ở PHẦN TRÊN** khung (không để dưới, tránh caption TikTok) | block y≈0.26 |
 Ảnh chụp SEEAT thứ 2 (kênh "xoài ăn quoài") cùng kiểu `korean_pop`, chỉ đặt khối cao hơn (y≈0.22) → dùng `korean_pop` + chỉnh `"y"` của block.
 
+### Thuyết minh kể chuyện (@thienduong.amthuc.64 — mì hải sản Busan, 102 s) — `"voice": "thuyet_minh"` + `letterbox_blur` + `karaoke`
+| # | Bố cục | Cách làm |
+|---|---|---|
+| 47 | Footage NGANG giữ nguyên, nằm giữa (y≈0.26–0.63) trên nền là chính nó phóng to làm mờ tối | `"fit": "letterbox_blur"`, `"frame_y": 0.40` |
+| 48 | Phụ đề karaoke 2–3 tiếng IN HOA, trắng viền đen dày, tiếng đang đọc màu vàng, sát mép dưới khung hình | `"karaoke": {"srt": ...}` y≈0.655; engine ngắt đúng cụm nghĩa |
+| 49 | Handle kênh nhỏ trên khung hình, không tiêu đề to; phụ đề gốc tiếng Hàn bị làm mờ | `watermark` / kicker nhỏ; `blur` vùng chữ gốc |
+| 50 | Cắt theo câu thuyết minh (1,5–3 s), cảnh hậu trường liên tục (sơ chế, máy rửa, nấu) | không beat_sync; QC dùng nhịp thuyết minh |
+Lời và 12 công thức tu từ: `caption-copywriting.md` §14. Video mẫu là video Hàn lồng tiếng lại: chỉ học lời + bố cục.
+
 Thêm: tên quán đặt **cạnh** biển hiệu, không đè chữ trên biển; ảnh me nu thì chữ ở trên/dưới, không che món;
 watermark mờ 40–60% đặt giữa khung dưới (y≈0.62–0.66) hoặc logo góc trên phải.
 

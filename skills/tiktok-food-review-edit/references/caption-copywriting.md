@@ -234,3 +234,55 @@ không câu nào cũng "văn". Nét nào nghe sến hay giống AI thì bỏ (ki
 **Tránh**: chồng 3 hình ảnh trong 1 câu · so sánh với thứ người xem không thấy ("như tinh hoa đất trời") · thơ văn sến
 ("bản tình ca của vị giác") · nói quá thành nói sai (không "ngon nhất Việt Nam", không claim sức khoẻ) · voice đọc lại y chữ trên màn hình.
 Voice thu bằng skill `voice-work-vieneu-voicestudio`; đọc to bản nháp trước, câu nào vấp lưỡi là câu quá văn.
+
+## 14. Giọng THUYẾT MINH kể chuyện (học từ @thienduong.amthuc.64 — mì hải sản Busan)
+`"voice": "thuyet_minh"`. Người kể đứng ngoài, gọi người xem là "bạn", kể như phim tài liệu ngắn: mở bằng một
+nghịch lý có con số, rồi dắt người xem vào hậu trường từng bước. Lôi cuốn nhờ **minh hoạ cụ thể + tương phản + nhịp nối**,
+không nhờ tính từ. Hợp: quán có quy trình đáng xem (sơ chế, nấu, nướng, làm bánh), quán có con số lạ, spa có quy trình.
+
+**Lời gốc (phần đọc được từ phụ đề, 0–102 s)**
+> Ở Seoul, mười một nghìn won thậm chí còn chưa chắc đủ mua hai cốc cà phê tử tế. Nhưng đến Busan, với số tiền ấy,
+> bạn lại có thể thưởng thức một tô mì đầy ắp hải sản, nhiều đến mức gần như che khuất cả sợi mì bên dưới.
+> Ở những nơi khác, người ta ăn mì rồi gọi thêm một chút hải sản ăn kèm. Còn quán này thì làm ngược lại: trước tiên chất
+> đầy hải sản vào tô, sau đó mới cho bạn biết bên dưới thực ra còn có cả mì. Quán mì nhỏ nằm trên phố này mỗi ngày phải
+> tiêu thụ hàng chục cân hải sản còn sống. Trong khi những quán khác chỉ rắc thêm chút hải sản vào, thì ở đây hải sản mới
+> là nhân vật chính của cả tô, mì chỉ giống như phần ăn kèm. Mỗi tô có tới hơn một cân hải sản tươi sống. Khẩu phần vừa
+> nhiều vừa hào phóng… chẳng trách món mì hải sản này được người dân địa phương ở Busan liên tục nhắc tên.
+> Nhưng điểm đặc biệt của tô mì không chỉ nằm ở lượng hải sản khổng lồ. Muốn nước dùng đủ thơm ngọt, trước hết phải sơ chế
+> hải sản thật sạch. Đầu tiên là những con vẹm có vỏ mỏng, cũng là loại khó xử lý nhất. Công đoạn này không thể giao cho
+> máy móc mà phải làm hoàn toàn bằng tay. Nhân viên đeo găng cao su nắm lấy phần gốc của con vẹm rồi giật mạnh để loại
+> bỏ những sợi tơ bám bên ngoài, giống như đám cỏ dại. Thao tác tưởng chừng đơn giản này thực ra lại ảnh hưởng rất lớn
+> đến hương vị khi ăn. Sau khi làm xong, toàn bộ vẹm được đổ vào một chiếc khay lớn sạch sẽ, thêm nước rồi dùng hai tay
+> vò đi vò lại để rửa từng chút bùn đất và tạp chất bám trên vỏ. Vẹm phải được rửa bằng tay, nhưng đến lượt nghêu trắng
+> và sò điệp có vỏ cứng, nhà bếp lập tức chuyển sang dùng máy. Một khay nghêu trắng được đổ vào máy rửa. Những con lăn
+> chổi ở đáy máy bắt đầu hoạt động, khiến chúng liên tục lăn qua lăn lại và cọ sát vào nhau, nhanh chóng đánh bật chất bẩn
+> trên bề mặt vỏ. Chẳng mấy chốc, cả khay nghêu trắng đã được rửa sạch bong. Nghêu rửa xong vẫn chưa hết, ngay sau đó là
+> một khay sò điệp được đưa vào máy…
+
+**Vì sao nghe cuốn — 12 công thức rút ra**
+| # | Công thức | Câu gốc | Dùng cho quán Việt |
+|---|---|---|---|
+| 1 | **Nghịch lý giá trị có con số + vật đối chiếu đời thường** | "11.000 won… chưa chắc đủ mua hai cốc cà phê tử tế" | "Ở Q1, tiền một ly cà phê muối đôi khi bằng cả tô bún ở hẻm này" (chỉ ghi số khi có rá thật) |
+| 2 | **"Nhưng đến X, với số tiền ấy, bạn lại có…"** — lật kỳ vọng | "Nhưng đến Busan, với số tiền ấy…" | "Nhưng vô hẻm này, với số tiền ấy, bạn lại có…" |
+| 3 | **Nói quá bằng hình ảnh kiểm được** | "nhiều đến mức gần như che khuất cả sợi mì" | "thịt nhiều đến mức không thấy cơm đâu" |
+| 4 | **Đảo vai (ẩn dụ "nhân vật chính")** | "hải sản mới là nhân vật chính, mì chỉ là phần ăn kèm" | "ở đây nước sốt mới là nhân vật chính" |
+| 5 | **Tương phản nơi khác ↔ quán này** | "Ở những nơi khác… Còn quán này thì làm ngược lại" | "Nơi khác chan nước mắm sẵn, còn ở đây…" |
+| 6 | **Trình tự gây tò mò** | "trước tiên chất đầy hải sản, sau đó mới cho bạn biết bên dưới thực ra còn có cả mì" | "gắp hết lớp thịt mới thấy bên dưới còn trứng" |
+| 7 | **Con số quy mô** | "mỗi ngày hàng chục cân", "mỗi tô hơn một cân" | "mỗi sáng 3 nồi xương", "một ngày bán 200 tô" (số thật) |
+| 8 | **Bằng chứng xã hội, kết đoạn bằng "chẳng trách…"** | "chẳng trách… người dân địa phương liên tục nhắc tên" | "chẳng trách 7h sáng đã hết chỗ ngồi" |
+| 9 | **Bản lề chuyển cảnh** | "Nhưng điểm đặc biệt… không chỉ nằm ở…" | chuyển từ món sang hậu trường |
+| 10 | **Nhân quả "Muốn… trước hết phải…"** | "Muốn nước dùng đủ thơm ngọt, trước hết phải sơ chế thật sạch" | "Muốn bánh xèo giòn, trước hết phải…" |
+| 11 | **"Tưởng chừng… thực ra lại…"** + so sánh | "Thao tác tưởng chừng đơn giản… thực ra lại ảnh hưởng rất lớn"; tơ vẹm "giống như đám cỏ dại" | "Đảo sốt tưởng chừng đơn giản, thực ra quyết định cả mâm" |
+| 12 | **Động từ mạnh, từ láy, nối nhịp liên tục** | "giật mạnh", "vò đi vò lại", "lăn qua lăn lại", "đánh bật", "sạch bong", "Chẳng mấy chốc", "…vẫn chưa hết, ngay sau đó…" | mỗi công đoạn 1 động từ mạnh + 1 từ láy; nối cảnh bằng "ngay sau đó", "đến lượt", "chẳng mấy chốc" |
+
+**Khung kịch bản thuyết minh (60–100 s, ~4 tiếng/giây)**
+1. *Nghịch lý có số* (0–6 s): công thức 1–2. 2. *Lời hứa hình ảnh* (6–12 s): công thức 3.
+3. *Khác biệt* (12–25 s): 5 + 6 + 4. 4. *Quy mô + uy tín* (25–40 s): 7 + 8.
+5. *Bản lề* (40–45 s): 9. 6. *Hậu trường từng công đoạn* (45–90 s): 10 + 11 + 12, mỗi công đoạn 1 so sánh, cắt hình theo câu.
+7. *Chê nhẹ / lưu ý* (nói giảm): "món lên hơi thong thả vì làm tay từng phần". 8. *Kết*: trả lời nghịch lý ở câu 1.
+
+**Hình (preset kèm theo)**: footage ngang để nguyên, đặt giữa trên nền chính nó làm mờ tối (`"fit": "letterbox_blur"`, `"frame_y": 0.40`);
+phụ đề karaoke 2–3 tiếng IN HOA, trắng viền đen, chữ đang đọc vàng, đặt mép dưới khung hình (`"karaoke"`, y≈0.655);
+không tiêu đề to, chỉ handle kênh nhỏ ở trên. Cắt theo câu thuyết minh (1,5–3 s/cảnh), không theo beat. Nhạc nền nhẹ do sếp gắn trong TikTok.
+Lưu ý: video mẫu là video Hàn lồng tiếng lại (phụ đề Hàn bị làm mờ) — chỉ học lời và bố cục; video giao dùng footage của khách.
+Template: `assets/templates/thuyet_minh.json`. Lời đọc thu bằng VieNeu, phụ đề SRT lấy từ VoiceStudio rồi đưa vào `"karaoke": {"srt": ...}`.

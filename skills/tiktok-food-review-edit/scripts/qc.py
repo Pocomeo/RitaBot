@@ -179,7 +179,12 @@ def run_qc(v, quiet=False):
             prev = p
         if gaps:
             med = sorted(gaps)[len(gaps) // 2]
-            lo, hi, ref = (1.3, 2.9, "spa: 1.6–2.5s") if str(man.get("style", "")).startswith("spa") else (0.8, 1.8, "mẫu viral: 1.0–1.4s")
+            if str(man.get("style", "")).startswith("spa"):
+                lo, hi, ref = 1.3, 2.9, "spa: 1.6–2.5s"
+            elif man.get("voice") == "thuyet_minh":
+                lo, hi, ref = 1.0, 3.6, "thuyết minh: 1.5–3s, cắt theo câu"
+            else:
+                lo, hi, ref = 0.8, 1.8, "mẫu viral: 1.0–1.4s"
             (ok if lo <= med <= hi else warn)(f"cảnh trung bình {med:.2f}s ({ref})")
             (ok if max(gaps) <= 3.3 else warn)(f"cảnh dài nhất {max(gaps):.2f}s")
 

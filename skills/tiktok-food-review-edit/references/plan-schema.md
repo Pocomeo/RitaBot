@@ -183,3 +183,9 @@ Emoji màu trong `text` được tự đổi (bảng `EMOJI_MAP` trong `textcard
 ## Giọng viết
 - `"voice"`: `"reviewer"` (mặc định, người đi ăn kể: tui/mình) · `"quan"` (quán tự review: quán mình/tụi mình/nhà mình).
 - `"post_caption"`: caption đăng bài kèm video. Lint chấm chung với chữ trên video (giọng AI, câu rỗng, từ cấm).
+
+## Thuyết minh: khung ngang + phụ đề karaoke
+- `"fit": "letterbox_blur"` (plan hoặc từng clip): footage ngang giữ nguyên, đặt giữa trên nền chính nó làm mờ tối; `"frame_y": 0.40` = tâm khung.
+- `"voice": "thuyet_minh"`: giọng kể chuyện (cho phép từ nối kể chuyện; lint nhắc thiếu con số / thiếu so sánh).
+- `"karaoke": {"srt": "audio/vo.srt"}` (VoiceStudio) hoặc `{"script": "...", "start": 0.3, "end": 95}` hoặc `{"lines": [...]}`;
+  `"words": 3`, `"y": 0.655`, `"max_w": 760`, `"style": {...}` (mặc định Be Vietnam Pro Black 62, trắng viền đen, chữ đang đọc #FFE600).

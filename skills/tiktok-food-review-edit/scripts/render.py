@@ -299,9 +299,17 @@ def make_segment(c, i, plan, tmpdir, crf=16):
     if info.get("hdr"):
         vf.append(HDR_TONEMAP)
     vf.append(f"setpts=(PTS-STARTPTS)/{speed}" if not info["is_image"] else "setpts=PTS-STARTPTS")
-    # cover-crop to 9:16 around the focus point
-    vf.append(f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos")
-    vf.append(f"crop={W}:{H}:(iw-{W})*{focus[0]}:(ih-{H})*{focus[1]}")
+    fit = c.get("fit", plan.get("fit", "cover"))
+    if fit == "letterbox_blur" and not info["is_image"] and info.get("w", 0) > info.get("h", 1):
+        # horizontal footage kept whole, centred on a dark blurred copy of itself (thuyết minh / re-voice style)
+        ly = float(c.get("frame_y", plan.get("frame_y", 0.42)))
+        vf.append(f"split[lbA][lbB];[lbB]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+                  f"boxblur=28:3,eq=brightness=-0.22:saturation=0.7[lbG];[lbA]scale={W}:-2:flags=lanczos[lbF];"
+                  f"[lbG][lbF]overlay=0:'{ly}*{H}-h/2'")
+    else:
+        # cover-crop to 9:16 around the focus point
+        vf.append(f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos")
+        vf.append(f"crop={W}:{H}:(iw-{W})*{focus[0]}:(ih-{H})*{focus[1]}")
     vf.append(f"fps={FPS}")
     mfx = meme_fx_filters(c.get("meme_fx"), dur, focus)
     mv = c.get("move", plan.get("default_move", "push_in"))
@@ -867,8 +875,15 @@ def main():
 
         # ------------- final pass: overlays + audio mix
         cmd = ["ffmpeg", "-nostdin", "-y", "-v", "error", "-i", base]
+        import karaoke
+        kcard, _ = karaoke.build_track(plan, tmpdir, total, run)
+        if kcard:
+            cards.append(kcard)
         for c in cards:
-            cmd += ["-loop", "1", "-framerate", str(FPS), "-t", f"{c['end']-c['start']+0.05:.3f}", "-i", c["png"]]
+            if c.get("video"):
+                cmd += ["-i", c["png"]]
+            else:
+                cmd += ["-loop", "1", "-framerate", str(FPS), "-t", f"{c['end']-c['start']+0.05:.3f}", "-i", c["png"]]
         nin = 1 + len(cards)
         fc = ["[0:v]null[base0]"]
         last = "[base0]"
@@ -993,7 +1008,7 @@ def write_manifest(plan, cards, total, out):
            "clips": [{k: c.get(k) for k in ("src", "in", "speed", "focus", "_start", "_dur", "layout", "meme", "meme_fx")}
                      for c in plan["clips"]],
            "grade_ok_none": plan.get("grade_ok_none", False),
-           "variant": plan.get("_variant"),
+           "variant": plan.get("_variant"), "voice": plan.get("voice", "reviewer"),
            "texts": [{**{k: c.get(k) for k in ("start", "end", "cx", "cy", "w", "h", "role", "text", "anim", "box", "autofix")}}
                      for c in cards]}
     with open(out + ".manifest.json", "w", encoding="utf-8") as f:
