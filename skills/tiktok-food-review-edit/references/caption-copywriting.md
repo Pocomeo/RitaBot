@@ -1,3 +1,5 @@
+> **Đọc `text-corpus.md` TRƯỚC file này.** Chữ trên video phải viết theo khuôn câu thật của 14 video mẫu sếp gửi; file này là luật bổ sung (cấm văn AI, giọng, kỹ thuật).
+
 # Viết chữ trên video — tự nhiên, lôi cuốn, như người thật (không quảng cáo, không giọng AI)
 
 Người xem lướt TikTok để nghe **bạn bè kể**, không phải để đọc tờ rơi. Chữ trên video phải nghe như

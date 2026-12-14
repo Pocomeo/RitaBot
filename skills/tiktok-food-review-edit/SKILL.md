@@ -24,6 +24,7 @@ và **không bao giờ gửi video lỗi**: render.py tự chặn lỗi trước
 | `tiktok_mark.py file.mp4` | dò logo TikTok / outro TikTok trong footage hoặc thành phẩm (lint + QC tự gọi) |
 | `lang_lib.py suggest "quán nướng Hàn"` / `check "맛있다!"` | câu ngoại ngữ đã kiểm nghĩa theo mô hình quán (Hàn, Trung, Nhật, Nga, Thái, Ý, Pháp, Mexico, Âu, Ấn) + kiểm câu tự viết |
 | `copy_check.py "câu" ...` / `copy_check.py plan.json` | chấm chữ: giọng AI/văn mẫu, câu rỗng, câu cứng, thiếu giọng nói chuyện (lint tự gọi; dùng cả cho caption đăng bài + kịch bản VO; tu từ: caption-copywriting.md §13) |
+| `text_corpus.py style vNN` / `show <vai trò> [từ]` / `near "câu"` / `check plan.json` | **kho 258 câu chữ THẬT chép từ 14 video mẫu sếp gửi**: tra khuôn câu theo vai trò (hook, caption, dish_desc, minus, tip…), so câu mình viết với câu mẫu gần nhất, chấm "giống mẫu" (độ dài, ngắt 2 dòng, nhồi trợ từ, văn sến, thiếu con số). copy_check + lint tự gọi |
 | `karaoke.py vo.srt` | phụ đề karaoke theo voice: 2–3 tiếng/lần, chữ đang đọc tô vàng, ngắt đúng cụm nghĩa (không tách "hải sản") |
 | `remix.py` (render tự gọi) | biến tấu preset theo từng video: font cùng mood, màu nhấn, kiểu tiêu đề (tô màu/viền/hộp nhãn/hoa-thường/giãn chữ), chuyển động, nghiêng, cỡ, vị trí |
 | `batch.py plans/*.json` | làm hàng loạt: kiểm trùng lặp giữa các video, render, bảng bàn giao đánh số |
@@ -38,7 +39,11 @@ và **không bao giờ gửi video lỗi**: render.py tự chặn lỗi trước
    gắp, cắn, khói), chỗ có chữ/biển/số điện thoại, mặt người.
 3. **Chọn preset + grade** (bảng §Preset). Làm nhiều video: mỗi video preset khác, footage không lặp, mở/kết khác nhau.
    Xác định mô hình quán -> `lang_lib.py suggest "<mô tả quán>"` chọn 1–2 câu ngoại ngữ (nếu quán nước ngoài).
-4. **Viết chữ** theo `references/caption-copywriting.md`: chọn giọng (`"voice": "reviewer"` người đi ăn kể / `"quan"` quán tự review / `"thuyet_minh"` kể chuyện hậu trường kiểu phim tài liệu §14),
+4. **Viết chữ GIỐNG MẪU THẬT** — đọc `references/text-corpus.md` trước tiên: chọn 1–2 video mẫu gần quán nhất
+   (`text_corpus.py style vNN`), viết từng câu theo khuôn câu thật cùng vai trò (`text_corpus.py show dish_desc`…),
+   giữ độ dài (~8 chữ, 2 dòng: ý chính / cảm nhận), trợ từ chỉ ở 30–65% câu, 1–2 câu "đắt" cả video, 2–4 con số,
+   không dấu chấm cuối câu, emoji 0–3. Câu phẳng có chi tiết ("Không gian sân vườn\nthoáng mát") là ĐÚNG, đừng cố duyên mọi câu.
+   Rồi theo `references/caption-copywriting.md`: chọn giọng (`"voice": "reviewer"` người đi ăn kể / `"quan"` quán tự review / `"thuyet_minh"` kể chuyện hậu trường kiểu phim tài liệu §14),
    kể như nhắn cho bạn, mỗi câu 1 chi tiết thật (vị, con số, so sánh, người thật), 1 ý chê nhẹ có mẹo.
    Không văn AI (hành trình, khám phá, hòa quyện, tinh tế, đánh thức vị giác…), không câu rỗng, không từ nối văn viết.
    Chấm bằng `copy_check.py` trước khi dựng; đọc to từng câu, nghe như đọc bản tin là viết lại.
@@ -85,6 +90,10 @@ Spa: `spa_soft` · `spa_clean` · `spa_candle`. `grade_strength` 0.6–0.85 thư
 Màu ngon nhưng KHÔNG ngả vàng; da người tự nhiên.
 
 ## Luật cứng CY HUB (lint thực thi)
+- **Chữ trên video phải GIỐNG CHỮ TRONG VIDEO MẪU SẾP GỬI** (`references/text-corpus.md`, kho `assets/text_corpus.json`):
+  viết theo khuôn câu thật cùng vai trò, không viết theo cảm hứng. Văn cảm xúc sến (chữa lành, thanh xuân, tâm hồn,
+  tan chảy, ấm lòng…) ≥2 cụm -> FAIL; câu quá 16 chữ, 1 dòng quá 11 chữ, >75% câu có trợ từ, cả video không con số,
+  chép gần nguyên câu mẫu -> WARN. Áp dụng cả lời quán tự review (đổi ngôi) và spa (giọng v11/v12).
 - **Lời voice / kịch bản phải CUỐN theo `references/voice-script-writing.md`** (học từ kịch bản mì hải sản Busan), áp dụng cho
   mọi video có voice, mọi giọng (reviewer, quán, thuyết minh): không khen mà cho thấy; mở bằng nghịch lý có số thật;
   có chuẩn thông thường để tương phản; mỗi đoạn một vòng tò mò (mở -> "chẳng trách" -> "nhưng điểm đặc biệt không chỉ…");
@@ -137,7 +146,7 @@ câu sáo rỗng kiểu quảng cáo · khen tuyệt đối không có ý chê n
 chuyển cảnh xoay/lật · màu cam lè, da đỏ, phô mai cháy sáng · chữ dưới y 1450 hoặc sát cột nút phải · tự convert HDR trước.
 
 ## Tài liệu
-`references/style-bible.md` (10 video mẫu + 10 bố cục chữ–món–người) · `references/caption-copywriting.md` ·
+`references/text-corpus.md` (CHỮ THẬT 14 video mẫu + khuôn câu — đọc trước khi viết) · `references/style-bible.md` (10 video mẫu + 10 bố cục chữ–món–người) · `references/caption-copywriting.md` ·
 `references/voice-script-writing.md` · `references/qc-checklist.md` · `references/multilang.md` · `references/cute-chars.md` · `references/sfx-catalog.md` · `references/meme-catalog.md` · `references/spa.md` · `references/plan-schema.md`.
 
 - Emoji màu (😋✨📍…) tự được đổi sang kaomoji/biểu tượng vẽ để không lỗi ô vuông.

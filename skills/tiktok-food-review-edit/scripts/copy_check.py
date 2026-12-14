@@ -15,12 +15,12 @@ import json, re, sys
 
 # văn AI / văn mẫu: nghe "đẹp" nhưng không ai nói vậy ngoài đời -> FAIL từ 2 cụm
 AI_SPEAK = [
-    "hành trình", "khám phá", "đánh thức vị giác", "bùng nổ vị giác", "vị giác", "hòa quyện", "hoà quyện", "tinh tế",
+    "hành trình", "khám phá", "đánh thức vị giác", "bùng nổ vị giác", "hòa quyện", "hoà quyện", "tinh tế",
     "tuyệt tác", "nâng tầm", "trải nghiệm ẩm thực", "điểm đến lý tưởng", "điểm đến", "thiên đường ẩm thực",
     "lựa chọn hoàn hảo", "lựa chọn lý tưởng", "sự kết hợp hoàn hảo", "kết hợp hài hòa", "kết hợp hài hoà", "hài hòa", "hài hoà",
-    "xứng đáng", "chắc chắn sẽ", "hãy cùng", "cùng mình khám phá", "mang đậm", "đậm đà bản sắc", "níu chân",
+    "xứng đáng", "chắc chắn sẽ", "hãy cùng", "cùng mình khám phá", "đậm đà bản sắc", "níu chân",
     "say lòng", "làm say", "không thể cưỡng", "khó cưỡng", "một lần thử là nhớ", "nhớ mãi không quên", "tràn đầy",
-    "mãn nhãn", "thực khách", "quý vị", "không gian ấm cúng", "ấm cúng và", "thưởng thức trọn vẹn", "trọn vẹn",
+    "mãn nhãn", "thực khách", "quý vị", "ấm cúng và", "thưởng thức trọn vẹn", "trọn vẹn",
     "đậm chất", "tinh hoa", "nghệ thuật ẩm thực", "bản giao hưởng", "vũ điệu", "thăng hoa", "chinh phục",
     "ghi điểm", "gây ấn tượng mạnh", "để lại ấn tượng", "ấn tượng khó phai", "đỉnh của chóp", "không làm bạn thất vọng",
     "sẽ không làm", "đáng để thử", "đáng thử một lần", "một trải nghiệm", "trải nghiệm đáng nhớ", "góc nhỏ bình yên",
@@ -45,7 +45,9 @@ PRAISE = re.compile(r"(?<!\w)(ngon|đẹp|xịn|chất lượng|tuyệt|hấp d�
 # dấu hiệu "người thật nói": trợ từ, khẩu ngữ, ngôi kể
 SPOKEN = ["nha", "nè", "á", "hen", "luôn", "thiệt", "xỉu", "khum", "thui", "nhen", "ha", "đó", "nhé", "nghen", "ta",
           "trời", "chời", "ê", "ủa", "à", "nhỉ", "hông", "hổng", "nữa", "xíu", "tui", "mình", "tụi mình", "quán mình",
-          "nhà mình", "2 đứa", "đứa bạn", "mấy bà", "mọi người", ":))", "..", "~", "?"]
+          "nhà mình", "2 đứa", "đứa bạn", "mấy bà", "mọi người", ":))", "..", "~", "?",
+          "lắm", "lun", "siu", "thoi", "okela", "chời", "kkk", "dzô", ">.<", "!!!", "@@"]
+ELONG = re.compile(r"([^\W\d_])\1+(?!\w)")   # nèee, luônnn, xỉuuu = giọng nói thật
 # dấu hiệu cụ thể: giác quan, con số, so sánh, thời gian, người thật
 CONCRETE = re.compile(r"\d|giòn|béo|ngậy|thấm|sệt|dai|mềm|mọng|cay|chua|ngọt|mặn|đậm|nhạt|thơm|nóng|lạnh|tan|"
                       r"sần sật|rộp|húp|cắn|nhai|chấm|cuốn|gắp|bóc|nướng|xèo|kéo|chảy|tô|chén|đĩa|miếng|sợi|lát|"
@@ -64,6 +66,7 @@ def copy_issues(lines, voice="reviewer", roles=None):
     fails, warns = [], []
     items = [x if isinstance(x, tuple) else ("caption", x) for x in lines]
     texts = [(r or "caption", _norm(t)) for r, t in items if _norm(t)]
+    texts_raw = [(r or "caption", re.sub(r":[a-z_0-9]+:", " ", t or "").replace("{", "").replace("}", "")) for r, t in items]
     low_all = "\n".join(t.lower() for _, t in texts)
     ai = sorted({p for p in AI_SPEAK if re.search(r"(?<!\w)" + re.escape(p) + r"(?!\w)", low_all)})
     if ai:
@@ -98,15 +101,15 @@ def copy_issues(lines, voice="reviewer", roles=None):
         words = re.findall(r"[^\W\d_]+", t.lower())
         if 2 <= len(words) and all(w in VAGUE for w in words):
             warns.append(f"câu rỗng, không có thông tin: '{t[:40]}' -> thêm 1 chi tiết thật (vị, con số, so sánh, ai ăn cùng)")
-        elif len(words) >= 4 and PRAISE.search(t) and not CONCRETE.search(t) and \
+        elif len(words) >= 4 and PRAISE.search(t) and not CONCRETE.search(t) and not ELONG.search(t) and \
                 not any(re.search(r"(?<![\w])" + re.escape(x) + r"(?![\w])", t.lower()) for x in SPOKEN):
             warns.append(f"câu chung chung: '{t[:40]}' -> thêm chi tiết giác quan/con số/so sánh đời thường")
-        if len(t) > 70 and r in ("caption", "dish_desc", "minus", "pov", "bubble"):
+        if len(t) > 95 and r in ("caption", "dish_desc", "minus", "pov", "bubble"):
             warns.append(f"câu dài như văn viết ({len(t)} ký tự): '{t[:40]}' -> cắt còn 1 ý")
         if t.count(",") >= 3 and r not in ("vo", "karaoke"):
             warns.append(f"liệt kê dồn dập: '{t[:40]}' -> chọn 1 điểm đắt nhất")
     if len(read) >= 4 and voice != "thuyet_minh":
-        spoken = sum(1 for _, t in read if any((s in t) if not s[0].isalnum() else
+        spoken = sum(1 for _, t in read if ELONG.search(t) or any((s in t) if not s[0].isalnum() else
                                                re.search(r"(?<![\w])" + re.escape(s) + r"(?![\w])", t.lower()) for s in SPOKEN))
         if spoken == 0:
             warns.append("cả video không có câu nào giọng nói chuyện (nha, nè, á, luôn, tui/mình, câu hỏi…) -> nghe cứng như thông báo")
@@ -117,6 +120,14 @@ def copy_issues(lines, voice="reviewer", roles=None):
         adj = re.findall(r"(?<!\w)(ngon|đẹp|xịn|chất lượng|tuyệt)(?!\w)", low_all)
         if len(adj) >= 5:
             warns.append(f"khen chung {len(adj)} lần (ngon/đẹp/xịn...) -> đổi bớt thành chi tiết cụ thể")
+    # so với CHỮ THẬT của 14 video mẫu (text_corpus.py): độ dài, ngắt dòng, nhồi trợ từ, văn sến, thiếu con số
+    if voice != "thuyet_minh":
+        try:
+            import text_corpus
+            mf, mw = text_corpus.mau_issues(texts_raw)
+            fails += mf; warns += mw
+        except FileNotFoundError:
+            pass
     return fails, warns
 
 
