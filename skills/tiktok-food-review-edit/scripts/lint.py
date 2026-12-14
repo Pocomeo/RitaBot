@@ -7,7 +7,8 @@ when the user explicitly accepts the problem).  Stand-alone:
   python lint.py plan.json
 
 FAIL (blocking)                                   WARN (fix unless there is a reason)
-- missing glyph / emoji -> tofu boxes             - ad-speak / slogan phrases
+- missing glyph / emoji -> tofu boxes             - ad-speak / slogan phrases, AI-sounding or stiff copy
+  (>=2 AI phrases is a FAIL)
 - font file not installed / fallback used         - too many superlatives or "!!!"
 - system default font (Arial, DejaVu...)          - more than one {keyword} per caption
 - banned client words, phone numbers              - captions at different heights
@@ -204,6 +205,14 @@ def lint(plan, styles, cards, clips_info=None):
         for pat, hint in BANNED:
             for m in re.finditer(pat, joined, flags=re.I):
                 F(f"từ cấm/nhạy cảm '{m.group(0)}' -> {hint}")
+    # văn AI / văn mẫu / câu rỗng / câu cứng (copy_check.py) - chữ trên video + caption đăng bài
+    import copy_check
+    lines = [(r, t) for r, t in all_text] + ([("post", plan["post_caption"])] if plan.get("post_caption") else [])
+    cf, cw = copy_check.copy_issues(lines, plan.get("voice", "reviewer"))
+    for m in cf:
+        F(m)
+    for m in cw:
+        Wn(m)
     ads = [p for p in AD_SPEAK if p in joined]
     if ads:
         (F if len(ads) >= 3 else Wn)(f"giọng quảng cáo/sáo rỗng: {', '.join(ads)} -> viết lại như kể với bạn (caption-copywriting.md §2)")

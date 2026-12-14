@@ -191,7 +191,7 @@
   },
   {
    "role": "caption",
-   "text": "Không dùng sữa bò, trứng, mật ong,\n{cheese làm từ hạt}...",
+   "text": "Không sữa bò, không trứng,\nphô mai cũng {làm từ hạt}..",
    "start": "c6",
    "end": "c7e"
   },
@@ -275,7 +275,7 @@
   },
   {
    "role": "caption",
-   "text": "Khá ấm cúng, hợp\n{hẹn hò, làm việc} lắm!!!",
+   "text": "Đèn vàng, nhạc nhỏ, ngồi làm việc\n{cả buổi} không ai đuổi",
    "start": "c18",
    "end": "c18e"
   },

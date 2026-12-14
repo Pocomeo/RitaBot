@@ -179,3 +179,7 @@ Emoji màu trong `text` được tự đổi (bảng `EMOJI_MAP` trong `textcard
 - Role `"accent"` (mọi preset): câu ngoại ngữ điểm nhấn, cỡ nhỏ màu nhấn. Chữ Hàn/Trung/Nhật/Nga/Thái tự dùng font hiển thị hợp mood;
   ép font bằng `"override": {"script_fonts": {"hangul": "Jua-Regular.ttf"}}` (khóa: hangul, han, kana, cyrillic, thai).
 - Role preset có thể có `"anim"` mặc định (biến thể tự đặt); `"anim"` trong text vẫn thắng.
+
+## Giọng viết
+- `"voice"`: `"reviewer"` (mặc định, người đi ăn kể: tui/mình) · `"quan"` (quán tự review: quán mình/tụi mình/nhà mình).
+- `"post_caption"`: caption đăng bài kèm video. Lint chấm chung với chữ trên video (giọng AI, câu rỗng, từ cấm).

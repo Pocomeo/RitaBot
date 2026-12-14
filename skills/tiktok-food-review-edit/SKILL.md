@@ -23,6 +23,7 @@ và **không bao giờ gửi video lỗi**: render.py tự chặn lỗi trước
 | `qc.py out.mp4` | QC lại 1 file bất kỳ |
 | `tiktok_mark.py file.mp4` | dò logo TikTok / outro TikTok trong footage hoặc thành phẩm (lint + QC tự gọi) |
 | `lang_lib.py suggest "quán nướng Hàn"` / `check "맛있다!"` | câu ngoại ngữ đã kiểm nghĩa theo mô hình quán (Hàn, Trung, Nhật, Nga, Thái, Ý, Pháp, Mexico, Âu, Ấn) + kiểm câu tự viết |
+| `copy_check.py "câu" ...` / `copy_check.py plan.json` | chấm chữ: giọng AI/văn mẫu, câu rỗng, câu cứng, thiếu giọng nói chuyện (lint tự gọi; dùng cả cho caption đăng bài + kịch bản VO) |
 | `remix.py` (render tự gọi) | biến tấu preset theo từng video: font cùng mood, màu nhấn, kiểu tiêu đề (tô màu/viền/hộp nhãn/hoa-thường/giãn chữ), chuyển động, nghiêng, cỡ, vị trí |
 | `batch.py plans/*.json` | làm hàng loạt: kiểm trùng lặp giữa các video, render, bảng bàn giao đánh số |
 | `meme_lib.py list / search / add / import-folder / card / sheet` | thư viện meme (24 thẻ tự tạo + meme team sưu tầm) |
@@ -36,7 +37,10 @@ và **không bao giờ gửi video lỗi**: render.py tự chặn lỗi trước
    gắp, cắn, khói), chỗ có chữ/biển/số điện thoại, mặt người.
 3. **Chọn preset + grade** (bảng §Preset). Làm nhiều video: mỗi video preset khác, footage không lặp, mở/kết khác nhau.
    Xác định mô hình quán -> `lang_lib.py suggest "<mô tả quán>"` chọn 1–2 câu ngoại ngữ (nếu quán nước ngoài).
-4. **Viết chữ** theo `references/caption-copywriting.md`: kể như nhắn cho bạn, cụ thể, 1 ý chê nhẹ có mẹo, không sáo rỗng.
+4. **Viết chữ** theo `references/caption-copywriting.md`: chọn giọng (`"voice": "reviewer"` người đi ăn kể / `"quan"` quán tự review),
+   kể như nhắn cho bạn, mỗi câu 1 chi tiết thật (vị, con số, so sánh, người thật), 1 ý chê nhẹ có mẹo.
+   Không văn AI (hành trình, khám phá, hòa quyện, tinh tế, đánh thức vị giác…), không câu rỗng, không từ nối văn viết.
+   Chấm bằng `copy_check.py` trước khi dựng; đọc to từng câu, nghe như đọc bản tin là viết lại.
 5. **Bố cục chữ** theo 10 bố cục ở `references/style-bible.md` §7 (nhãn món cố định + bình luận đổi; chữ dưới mặt;
    nhãn uốn theo vành bát; nhãn nghiêng theo khay; câu kể chia nhiều cảnh; chia đôi màn hình có dải đen chứa chữ
    `split_band`; bookend mở/kết cùng cảnh bước vào quán; nhãn món 2 tầng `:dot: TÊN :dot:`; chữ gõ từng ký tự `"anim": "type"`;
@@ -80,6 +84,9 @@ Spa: `spa_soft` · `spa_clean` · `spa_candle`. `grade_strength` 0.6–0.85 thư
 Màu ngon nhưng KHÔNG ngả vàng; da người tự nhiên.
 
 ## Luật cứng CY HUB (lint thực thi)
+- **Chữ phải như người thật nói** (reviewer hoặc chính quán kể), lôi cuốn bằng chi tiết thật chứ không bằng tính từ.
+  Văn AI/văn mẫu ≥2 cụm -> FAIL; câu rỗng, câu cứng, cả video không có câu giọng nói chuyện -> WARN (sửa trước khi giao).
+  Áp dụng cả caption đăng bài (`"post_caption"` trong plan) và kịch bản voice-over.
 - **Mỗi video phải KHÁC mẫu, không video nào giống hệt video nào.** Preset/template chỉ là điểm xuất phát:
   - engine tự biến tấu (`"variant": "auto"` mặc định): mỗi video ≥3 thay đổi nhìn thấy được (font, màu nhấn, kiểu tiêu đề,
     chuyển động, nghiêng) + cỡ/vị trí; biến thể nào làm chữ đè/ra ngoài thì tự thử biến thể khác. Chỉ tắt (`"variant": false`)

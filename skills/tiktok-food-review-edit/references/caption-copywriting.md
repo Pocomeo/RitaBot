@@ -1,4 +1,4 @@
-# Viết chữ trên video — tự nhiên, thân thiện, khách quan (không như quảng cáo)
+# Viết chữ trên video — tự nhiên, lôi cuốn, như người thật (không quảng cáo, không giọng AI)
 
 Người xem lướt TikTok để nghe **bạn bè kể**, không phải để đọc tờ rơi. Chữ trên video phải nghe như
 một đứa bạn vừa ăn xong nhắn: "ê quán này được nè, mà nói trước là…". Lint tự chặn giọng quảng cáo
@@ -16,8 +16,73 @@ một đứa bạn vừa ăn xong nhắn: "ê quán này được nè, mà nói 
 | spa: "trị dứt", "chữa khỏi", "vĩnh viễn", "100% hiệu quả", "cam kết" | (không ghi — claim y tế) |
 Khuyến mãi dùng "chỉ còn". Không ghi con số rá nếu sếp chưa đưa rá hiện tại.
 
+## 0b. Không viết như AI / văn mẫu (lint + `copy_check.py` chặn)
+Câu "AI" là câu nghe trơn tru, nhiều tính từ đẹp, nhưng **không chứa một thông tin nào người xem tự kiểm được**.
+Người thật không nói "hương vị hòa quyện tinh tế đánh thức vị giác", người thật nói "nước lèo ngọt xương, húp tới giọt cuối".
+
+**Cụm bị chặn** (FAIL khi có ≥2, WARN khi có 1): hành trình · khám phá · đánh thức/bùng nổ vị giác · hòa quyện · tinh tế ·
+tuyệt tác · nâng tầm · trải nghiệm ẩm thực · điểm đến lý tưởng · thiên đường ẩm thực · lựa chọn hoàn hảo · sự kết hợp hoàn hảo ·
+hài hòa · xứng đáng · chắc chắn sẽ · hãy cùng · mang đậm · níu chân · làm say lòng · không thể cưỡng lại · nhớ mãi không quên ·
+mãn nhãn · thực khách · không gian ấm cúng · thưởng thức trọn vẹn · đậm chất · tinh hoa · bản giao hưởng · thăng hoa · chinh phục ·
+để lại ấn tượng · đáng để thử · một trải nghiệm đáng nhớ · góc nhỏ bình yên · giữa lòng Sài Gòn · nhịp sống hối hả · xua tan ·
+tận hưởng · thỏa mãn mọi giác quan · được chế biến từ · nguyên liệu tươi ngon · hương vị đặc trưng/độc đáo · view cực chill · decor xinh xắn…
+(đủ danh sách: `scripts/copy_check.py`).
+
+**Câu cứng kiểu văn viết** (WARN): bên cạnh đó · ngoài ra · không chỉ… mà còn · đặc biệt là · là một trong những · mang lại ·
+mang đến · vô cùng · tuy nhiên · nhìn chung · có thể nói · phải nói rằng · chúng tôi · quý khách · bạn sẽ được · tọa lạc · sở hữu.
+-> Bỏ từ nối, tách thành 2 câu ngắn. Người ta nói chuyện bằng câu ngắn.
+
+**Câu rỗng / vô nghĩa** (WARN): câu chỉ có chữ khen chung ("Món ăn rất ngon và đẹp", "Không gian đẹp, phục vụ tốt"),
+hoặc câu dài mà không có chi tiết giác quan, con số, so sánh, người thật. Mỗi câu phải trả lời được: **ngon CỤ THỂ là sao?**
+
+| Văn AI / cứng / rỗng | Người thật nói |
+|---|---|
+| Hành trình khám phá ẩm thực Hàn Quốc giữa lòng Sài Gòn | Ăn BBQ Hàn mà khỏi bay qua Hàn, ngay Q1 luôn |
+| Hương vị hòa quyện tinh tế, đánh thức mọi giác quan | Sốt ngọt trước, cay sau, gắp miếng thứ 2 lúc nào không hay |
+| Nước dùng đậm đà hương vị đặc trưng | Nước lèo ngọt xương, húp tới giọt cuối mà không khát |
+| Thịt bò được chế biến từ nguyên liệu tươi ngon | Thịt bò thái dày cỡ đốt ngón tay, nướng xong còn hồng |
+| Không gian ấm cúng, lý tưởng cho những buổi hẹn hò | Đèn vàng, bàn cách xa, nói nhỏ vẫn nghe |
+| Đây chắc chắn là lựa chọn hoàn hảo cho cả gia đình | Đi 4 người gọi 1 lẩu + 2 dĩa thịt là no |
+| Một trải nghiệm đáng nhớ mà bạn không nên bỏ lỡ | Tui sẽ quay lại, lần sau rủ thêm đứa em |
+| Không chỉ ngon mà còn đẹp mắt | Bưng ra là ai cũng giơ điện thoại lên trước |
+| Món ăn rất ngon và hấp dẫn | Cắn cái nghe "rộp", bên trong còn nóng hổi |
+| Nhân viên phục vụ nhiệt tình chu đáo | Bạn nhân viên nướng giùm tới miếng cuối, tui chỉ việc ăn |
+| Mang đến cảm giác thư giãn tuyệt đối (spa) | Nằm 10 phút là tui ngủ quên luôn |
+| Tận hưởng không gian yên bình giữa nhịp sống hối hả | Bước vô là nghe mùi sả, tiếng xe ngoài đường mất tiêu |
+
+**Kiểm tra 3 giây trước khi dùng một câu**
+1. **Đọc to lên**: có giống đang nhắn tin/nói với đứa bạn không? Nghe như đọc bản tin -> viết lại.
+2. **Gạch hết tính từ khen** (ngon, đẹp, tuyệt, chất lượng): câu còn lại có thông tin gì không? Không còn gì -> thay bằng 1 chi tiết thật.
+3. **Có thể chụp/quay được không?** "Sốt sệt bám từng sợi mì" quay được. "Hương vị tinh tế" không quay được.
+4. **Có ai khác nói được câu này cho MỌI quán không?** Nếu đúng -> câu vô dụng, phải là chi tiết riêng của quán này.
+
+## 0c. Hai giọng viết — chọn đúng trước khi viết (`"voice"` trong plan)
+| | `"voice": "reviewer"` (mặc định) — người đi ăn kể lại | `"voice": "quan"` — quán tự review / kênh của quán |
+|---|---|---|
+| Xưng | tui, mình, tụi mình, 2 đứa, đứa bạn tui | quán mình, tụi mình, nhà mình, bếp tụi mình, anh chủ, chị bếp |
+| Gọi người xem | mọi người, mấy bà, ai thích cay | mọi người, khách quen, mấy bạn hay ghé |
+| Điểm mạnh | cảm giác thật khi ăn, so sánh, phản ứng | chuyện hậu trường: nấu từ mấy giờ, vì sao làm vậy, khách hay hỏi gì |
+| Chê nhẹ | điểm trừ + mẹo cho người xem | thẳng thắn về giới hạn của quán + cách quán xử lý |
+| Mẫu hook | "Tưởng quán hẻm chắc bình thường… ai dè" | "Nồi nước lèo này tụi mình hầm từ 4h sáng" |
+| Mẫu caption | "Đứa bạn tui không ăn cay mà gắp hoài" | "Khách quen hay xin thêm chén {nước sốt} này lắm" |
+| Mẫu chê | "Giờ trưa lên món {hơi lâu} xíu, đi trước 11h30 nha" | "Quán nhỏ, giờ trưa {hơi chật}, mọi người ghé sau 1h là có chỗ" |
+| CTA | "Cuối tuần rủ đứa bạn ghé thử nha" | "Ghé quán chơi nha, nhớ nói tụi mình bớt cay nếu ăn yếu" |
+Giọng quán: **không** khoe kiểu "chúng tôi tự hào mang đến…", **không** "quý khách". Kể như chủ quán đứng bếp nói chuyện với khách quen.
+Giọng quán vẫn thật: không tự khen "ngon nhất", để chi tiết và phản ứng khách nói thay.
+
+## 0d. Lôi cuốn mà vẫn thật — 6 kỹ thuật
+1. **Mở vòng tò mò, đóng ở cuối**: hook hứa 1 điều ("tui đi thử coi có đúng lời đồn"), end card trả lời ("đúng thiệt, trừ vụ chờ món").
+2. **Chi tiết lạ, nhỏ, thật**: "quán chỉ bán 40 tô/ngày", "anh chủ tự nướng từng xiên", "ly nước mía to bằng bình hoa".
+3. **Phản ứng thay lời khen**: "im lặng 3 giây", "đứa bạn gắp miếng thứ 3", "bàn bên gọi thêm phần".
+4. **Nhịp câu so le**: câu dài 1 dòng -> câu cực ngắn ("Ai dè." / "Xỉu.") -> câu kể. Không để 4 câu cùng độ dài, cùng mở đầu.
+5. **Nói giới hạn trước khi khen**: "Không gian bình thường thôi, nhưng tô bún này…" — người xem tin phần khen hơn.
+6. **Kết bằng lời rủ cụ thể**: ai nên đi, đi lúc nào, gọi món gì ("đi 2 người gọi combo A là vừa").
+
+Chấm nhanh bất kỳ câu nào (caption đăng bài, kịch bản VO, chữ trên video):
+`python scripts/copy_check.py --voice reviewer "câu 1" "câu 2"` hoặc `copy_check.py plan.json` (đọc cả `post_caption`).
+
 ## 1. Giọng: 7 nguyên tắc
-1. **Ngôi thứ nhất, đời thường**: "tui", "mình", "tụi mình", "2 đứa". Không "quý khách", "bạn sẽ được".
+1. **Ngôi thứ nhất, đời thường**: "tui", "mình", "tụi mình", "2 đứa" (giọng quán: "quán mình", "nhà mình"). Không "quý khách", "bạn sẽ được", "chúng tôi".
 2. **Cụ thể thay vì khen chung**: số, chi tiết, giác quan. "Thịt dày cỡ 1 đốt ngón tay" > "thịt chất lượng".
 3. **So sánh đời thường**: "ngọt kiểu ngọt xương, không phải ngọt bột ngọt", "giòn nghe rộp luôn".
 4. **Một ý một câu**, câu ngắn, ngắt dòng đúng chỗ ngắt hơi. Tối đa 2 dòng.
