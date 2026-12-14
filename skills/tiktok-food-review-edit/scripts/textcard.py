@@ -77,6 +77,68 @@ def _cmap(path):
     return _cmap_cache[path]
 
 
+# --- foreign-language accent lines (Hàn / Trung / Nhật / Nga / Thái): each script gets a DISPLAY font that
+# matches the mood of the role font, instead of plain Noto. Vietnamese/Latin letters keep the role font.
+SCRIPT_FONTS = {
+    "hangul":   {"bold": "BlackHanSans-Regular.ttf", "round": "Jua-Regular.ttf", "hand": "Gaegu-Bold.ttf",
+                 "script": "Gaegu-Bold.ttf", "serif": "DoHyeon-Regular.ttf", "condensed": "DoHyeon-Regular.ttf"},
+    "han":      {"bold": "ZCOOLKuaiLe-Regular.ttf", "round": "ZCOOLKuaiLe-Regular.ttf", "hand": "MaShanZheng-Regular.ttf",
+                 "script": "MaShanZheng-Regular.ttf", "serif": "MaShanZheng-Regular.ttf", "condensed": "ZCOOLKuaiLe-Regular.ttf"},
+    "kana":     {"bold": "DelaGothicOne-Regular.ttf", "round": "YuseiMagic-Regular.ttf", "hand": "YuseiMagic-Regular.ttf",
+                 "script": "YuseiMagic-Regular.ttf", "serif": "YuseiMagic-Regular.ttf", "condensed": "DelaGothicOne-Regular.ttf"},
+    "cyrillic": {"bold": "RussoOne-Regular.ttf", "round": "Comfortaa-VF.ttf", "hand": "Neucha.ttf",
+                 "script": "Lobster-Regular.ttf", "serif": "PlayfairDisplay-VF.ttf", "condensed": "Oswald-VF.ttf"},
+    "thai":     {"bold": "Itim-Regular.ttf", "round": "Mali-Bold.ttf", "hand": "Sriracha-Regular.ttf",
+                 "script": "Charm-Regular.ttf", "serif": "Charm-Regular.ttf", "condensed": "Itim-Regular.ttf"},
+}
+FONT_MOOD = {}
+for _m, _names in {
+    "hand": "Mali Itim Pangolin PatrickHand Gaegu Sriracha Neucha YuseiMagic MaShanZheng",
+    "script": "Pacifico Lobster DancingScript GreatVibes Allura AlexBrush Charm Ephesis PinyonScript ImperialScript",
+    "serif": "Playfair Lora Cormorant Prata",
+    "round": "Baloo Nunito Quicksand Comfortaa Coiny Grandstander PaytoneOne Sigmar Jua ZCOOLKuaiLe MavenPro",
+    "condensed": "Anton Oswald BarlowCondensed DoHyeon",
+}.items():
+    for _n in _names.split():
+        FONT_MOOD[_n] = _m
+
+
+def font_mood(name):
+    for k, m in FONT_MOOD.items():
+        if (name or "").startswith(k):
+            return m
+    return "bold"
+
+
+def script_of(ch):
+    o = ord(ch[0])
+    if 0xAC00 <= o <= 0xD7A3 or 0x1100 <= o <= 0x11FF or 0x3130 <= o <= 0x318F:
+        return "hangul"
+    if 0x3040 <= o <= 0x30FF:
+        return "kana"
+    if 0x4E00 <= o <= 0x9FFF or 0x3400 <= o <= 0x4DBF:
+        return "han"
+    if 0x0400 <= o <= 0x04FF:
+        return "cyrillic"
+    if 0x0E00 <= o <= 0x0E7F:
+        return "thai"
+    return None
+
+
+def script_font_path(ch, st, text=""):
+    """display font for a foreign-script char, or None. Japanese text: kanji use the Japanese font too."""
+    sc = script_of(ch)
+    if not sc:
+        return None
+    if sc == "han" and any(script_of(c) == "kana" for c in text):
+        sc = "kana"
+    want = (st.get("script_fonts") or {}).get(sc) or SCRIPT_FONTS[sc][font_mood(st.get("font"))]
+    p = find_font(want)
+    if p and _cmap(p) and all(ord(x) in _cmap(p) for x in ch):
+        return p
+    return None
+
+
 def fallback_path(ch):
     """first fallback font that has EVERY code point of ch (a char or a char + combining marks)"""
     for name in FALLBACK_CHAIN:
@@ -145,14 +207,9 @@ def missing_glyphs(text, st):
         t = t.replace(k, "")
     if st.get("upper"):
         t = t.upper()
-    bad = sorted({c for c in t if c not in "{}\n\r\t " and ord(c) not in cmap and not fallback_path(c)})
-    if st.get("first_letter_font") and t.strip():
-        p2 = find_font(st["first_letter_font"])
-        if p2:
-            if p2 not in _cmap_cache:
-                _cmap_cache[p2] = set(TTFont(p2, lazy=True).getBestCmap().keys())
-            if ord(t.strip()[0]) not in _cmap_cache[p2]:
-                bad.append(t.strip()[0])
+    bad = sorted({c for c in t if c not in "{}\n\r\t " and ord(c) not in cmap
+                  and not script_font_path(c, st, t) and not fallback_path(c)})
+    # first_letter_font lacking the letter is fine: render() then draws it with the normal font
     return bad
 
 
@@ -400,13 +457,27 @@ def render(text, st, scale=1.0, seed=7):
     # characters the main font lacks -> draw them one by one with a fallback font
     main_path, _ = resolve_font(st)
     main_cmap = _cmap(main_path)
-    need_fb = bool(main_cmap) and any(tk[0] == "ch" and tk[1] not in " \n" and any(ord(x) not in main_cmap for x in tk[1])
-                                      for tk in tokens)
+    # a foreign word must be drawn in ONE font: if the role font lacks any char of that script in this text
+    # (or the script is CJK/Thai and the role font is not made for it), the whole script goes to the display font
+    forced = set()
+    for sc in {script_of(tk[1]) for tk in tokens if tk[0] == "ch"} - {None}:
+        chars = [tk[1] for tk in tokens if tk[0] == "ch" and script_of(tk[1]) == sc]
+        mb = os.path.basename(main_path or "")
+        native = mb in set(SCRIPT_FONTS[sc].values()) or \
+            mb.startswith({"hangul": "NotoSansKR", "han": "NotoSansSC", "kana": "NotoSansJP"}.get(sc, "-"))
+        if not main_cmap or any(ord(x) not in main_cmap for c in chars for x in c) or (sc != "cyrillic" and not native):
+            forced.add(sc)
+    need_fb = bool(main_cmap) and (bool(forced) or any(tk[0] == "ch" and tk[1] not in " \n" and any(ord(x) not in main_cmap for x in tk[1])
+                                                       for tk in tokens))
     if need_fb:
         def _font_for(ch, _st=st):
+            if ch not in " \n" and script_of(ch) in forced:
+                p = script_font_path(ch, _st, text) or fallback_path(ch)
+                if p:
+                    return load_font({"font": os.path.basename(p), "weight": 700}, _st["size"])
             if ch in " \n" or all(ord(x) in main_cmap for x in ch):
                 return load_font(_st)
-            p = fallback_path(ch)
+            p = script_font_path(ch, _st, text) or fallback_path(ch)
             return load_font({"font": os.path.basename(p), "weight": 700}, _st["size"]) if p else load_font(_st)
         st["_font_for"] = _font_for
     lines, adv = layout(tokens, font, st)
@@ -463,6 +534,10 @@ def render(text, st, scale=1.0, seed=7):
     fl_font = None
     if st.get("first_letter_font"):
         fl_font = load_font({"font": st["first_letter_font"], "weight": 700}, size * st.get("first_letter_scale", 1.6))
+        _flc = _cmap(find_font(st["first_letter_font"]) or "")
+        if not (lines and lines[0] and lines[0][0][0] == "ch" and _flc and all(ord(x) in _flc for x in lines[0][0][1])):
+            fl_font = None  # fancy first letter only when that font has the letter (Cyrillic/CJK first char -> normal)
+    if fl_font:
         if lines and lines[0] and lines[0][0][0] == "ch":
             line_ws[0] += fl_font.getlength(lines[0][0][1]) - adv(lines[0][0])
     W = int(max(line_ws + [1]) + pad * 2)
@@ -501,7 +576,8 @@ def render(text, st, scale=1.0, seed=7):
             if t[0] == "icon":
                 draw_icon(gd, t[1], size * 0.5, size * 0.5, size, c)
             else:
-                gd.text((size * 0.5, size * 0.5), t[1], font=font, fill=c, stroke_width=stroke_w, stroke_fill=stroke_c)
+                gd.text((size * 0.5, size * 0.5), t[1], font=st["_font_for"](t[1]) if need_fb else font, fill=c,
+                        stroke_width=stroke_w, stroke_fill=stroke_c)
             g = g.rotate(-math.degrees(mid), resample=Image.BICUBIC, center=(size * 0.5 + w / 2, size * 0.5 + asc * 0.6))
             px = cx + R * math.sin(mid) - (size * 0.5 + w / 2)
             py = cy - R * math.cos(mid) - (size * 0.5 + asc * 0.6) + asc * 0.6

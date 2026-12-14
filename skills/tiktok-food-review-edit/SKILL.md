@@ -22,6 +22,8 @@ và **không bao giờ gửi video lỗi**: render.py tự chặn lỗi trước
 | `render.py plan.json` | LINT -> tự sửa độ đọc -> dựng -> QC. Ra `out.mp4` (CRF 21 giao) + `out_master.mp4` (CRF 15). QC FAIL -> `*_QC_FAILED.mp4` |
 | `qc.py out.mp4` | QC lại 1 file bất kỳ |
 | `tiktok_mark.py file.mp4` | dò logo TikTok / outro TikTok trong footage hoặc thành phẩm (lint + QC tự gọi) |
+| `lang_lib.py suggest "quán nướng Hàn"` / `check "맛있다!"` | câu ngoại ngữ đã kiểm nghĩa theo mô hình quán (Hàn, Trung, Nhật, Nga, Thái, Ý, Pháp, Mexico, Âu, Ấn) + kiểm câu tự viết |
+| `remix.py` (render tự gọi) | biến tấu preset theo từng video: font cùng mood, màu nhấn, kiểu tiêu đề (tô màu/viền/hộp nhãn/hoa-thường/giãn chữ), chuyển động, nghiêng, cỡ, vị trí |
 | `batch.py plans/*.json` | làm hàng loạt: kiểm trùng lặp giữa các video, render, bảng bàn giao đánh số |
 | `meme_lib.py list / search / add / import-folder / card / sheet` | thư viện meme (24 thẻ tự tạo + meme team sưu tầm) |
 | `sfx_lib.py list / search / split / add / preview` | SFX: 11 âm thật đang trend cho đồ ăn (âm mở đầu trend, cắn giòn, nhai, húp mì, hút ống hút, chiên, xé gói snack) + thư viện team + tách SFX từ video sếp gửi |
@@ -33,6 +35,7 @@ và **không bao giờ gửi video lỗi**: render.py tự chặn lỗi trước
 2. **Xem footage**: `analyze_clips.py`, mở từng `*_sheet.jpg`. Ghi: nội dung, khoảnh khắc đắt (rưới, kéo phô mai,
    gắp, cắn, khói), chỗ có chữ/biển/số điện thoại, mặt người.
 3. **Chọn preset + grade** (bảng §Preset). Làm nhiều video: mỗi video preset khác, footage không lặp, mở/kết khác nhau.
+   Xác định mô hình quán -> `lang_lib.py suggest "<mô tả quán>"` chọn 1–2 câu ngoại ngữ (nếu quán nước ngoài).
 4. **Viết chữ** theo `references/caption-copywriting.md`: kể như nhắn cho bạn, cụ thể, 1 ý chê nhẹ có mẹo, không sáo rỗng.
 5. **Bố cục chữ** theo 10 bố cục ở `references/style-bible.md` §7 (nhãn món cố định + bình luận đổi; chữ dưới mặt;
    nhãn uốn theo vành bát; nhãn nghiêng theo khay; câu kể chia nhiều cảnh; chia đôi màn hình có dải đen chứa chữ
@@ -77,6 +80,18 @@ Spa: `spa_soft` · `spa_clean` · `spa_candle`. `grade_strength` 0.6–0.85 thư
 Màu ngon nhưng KHÔNG ngả vàng; da người tự nhiên.
 
 ## Luật cứng CY HUB (lint thực thi)
+- **Mỗi video phải KHÁC mẫu, không video nào giống hệt video nào.** Preset/template chỉ là điểm xuất phát:
+  - engine tự biến tấu (`"variant": "auto"` mặc định): mỗi video ≥3 thay đổi nhìn thấy được (font, màu nhấn, kiểu tiêu đề,
+    chuyển động, nghiêng) + cỡ/vị trí; biến thể nào làm chữ đè/ra ngoài thì tự thử biến thể khác. Chỉ tắt (`"variant": false`)
+    khi khách bắt theo brand guide 1:1.
+  - tự mình cũng đổi: kiểu hook (câu hỏi / POV / con số / phản ứng), thứ tự phần, bố cục chữ (style-bible §7), meme, SFX.
+  - lint chặn chép nguyên câu của template; batch chặn 2 video cùng preset + cùng biến thể, cùng cảnh mở/kết, cùng đoạn footage.
+- **Ngoại ngữ theo mô hình quán** (`references/multilang.md`): quán Hàn chen tiếng Hàn, lẩu Tứ Xuyên/dimsum tiếng Trung,
+  sushi/ramen tiếng Nhật, nhà hàng Nga tiếng Nga, lẩu Thái tiếng Thái, pizza/pasta tiếng Ý, tiệm bánh tiếng Pháp… Quán Việt thì không cần.
+  1–2 câu điểm nhấn/video (role `accent`, kicker, nhãn món, end card), luôn có nghĩa tiếng Việt cùng lúc, lấy từ
+  `lang_lib.py suggest` (câu đã kiểm nghĩa). Đặt `"cuisine": "korean"` trong plan để lint bắt sai ngôn ngữ.
+  Chữ nước ngoài tự dùng font hiển thị hợp mood (Hàn: Black Han Sans/Jua/Gaegu; Trung: ZCOOL KuaiLe/Ma Shan Zheng;
+  Nhật: Dela Gothic/Yusei Magic; Nga: Russo One/Neucha/Lobster; Thái: Itim/Sriracha). Không rượu/bia ở mọi ngôn ngữ.
 - **Chữ trắng / chữ sáng LUÔN có bóng đen phía sau** để nổi trên video: engine tự thêm quầng tối mềm + bóng đậm sát chữ
   (+ viền tối mảnh cho font mảnh), bất kể preset ghi gì. Chỉ bỏ khi chữ nằm trên hộp/pill nền tối riêng. Không được tắt (`no_shadow` -> lint chặn).
 - **KHÔNG BAO GIỜ để dính logo TikTok** (logo nảy ở góc + @username, outro màn đen logo cuối video) trong video giao.
@@ -109,6 +124,6 @@ chuyển cảnh xoay/lật · màu cam lè, da đỏ, phô mai cháy sáng · ch
 
 ## Tài liệu
 `references/style-bible.md` (10 video mẫu + 10 bố cục chữ–món–người) · `references/caption-copywriting.md` ·
-`references/qc-checklist.md` · `references/cute-chars.md` · `references/sfx-catalog.md` · `references/meme-catalog.md` · `references/spa.md` · `references/plan-schema.md`.
+`references/qc-checklist.md` · `references/multilang.md` · `references/cute-chars.md` · `references/sfx-catalog.md` · `references/meme-catalog.md` · `references/spa.md` · `references/plan-schema.md`.
 
 - Emoji màu (😋✨📍…) tự được đổi sang kaomoji/biểu tượng vẽ để không lỗi ô vuông.

@@ -243,6 +243,22 @@
    "y": 0.165,
    "line_gap": 1.08,
    "max_w": 860
+  },
+  "accent": {
+   "font": "Nunito-VF.ttf",
+   "size": 46,
+   "color": "#FFE066",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.24,
+   "fallback": "Nunito-VF.ttf",
+   "weight": 700,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
   }
  },
  "B_script": {
@@ -475,6 +491,20 @@
    "y": 0.172,
    "line_gap": 1.1,
    "max_w": 860
+  },
+  "accent": {
+   "font": "Itim-Regular.ttf",
+   "size": 46,
+   "color": "#FFE066",
+   "y": 0.22,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
   }
  },
  "C_cute_arc": {
@@ -686,6 +716,24 @@
    "y": 0.2,
    "line_gap": 1.12,
    "max_w": 860
+  },
+  "accent": {
+   "font": "Mali-Bold.ttf",
+   "size": 46,
+   "color": "#FFD650",
+   "stroke": [
+    3,
+    "#2A1A12"
+   ],
+   "y": 0.22,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
   }
  },
  "D_vibe_hand": {
@@ -891,6 +939,25 @@
    "y": 0.2,
    "line_gap": 1.12,
    "max_w": 860
+  },
+  "accent": {
+   "font": "Mali-Bold.ttf",
+   "size": 46,
+   "color": "#FFA62B",
+   "stroke": [
+    3,
+    "#2A1A12"
+   ],
+   "y": 0.2,
+   "fallback": "Mali-Bold.ttf",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
   }
  },
  "E_bold_geo": {
@@ -1138,6 +1205,22 @@
    "y": 0.172,
    "line_gap": 1.08,
    "max_w": 860
+  },
+  "accent": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 46,
+   "color": "#FFE066",
+   "tracking": 6,
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.235,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
   }
  },
  "F_serif": {
@@ -1384,6 +1467,22 @@
    "y": 0.2,
    "line_gap": 1.08,
    "max_w": 860
+  },
+  "accent": {
+   "font": "Nunito-VF.ttf",
+   "size": 46,
+   "color": "#FFE066",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.235,
+   "fallback": "Nunito-VF.ttf",
+   "weight": 700,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
   }
  },
  "G_trend_city": {
@@ -1597,6 +1696,25 @@
    "y": 0.156,
    "line_gap": 1.0,
    "max_w": 880
+  },
+  "accent": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 700,
+   "size": 46,
+   "color": "#FFE135",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.36,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
   }
  },
  "H_kol_fast": {
@@ -1841,6 +1959,21 @@
    "y": 0.6,
    "line_gap": 1.08,
    "max_w": 860
+  },
+  "accent": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 46,
+   "color": "#FFD43B",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.4,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
   }
  },
  "I_doodle": {
@@ -2078,6 +2211,21 @@
    "y": 0.2,
    "line_gap": 1.02,
    "max_w": 860
+  },
+  "accent": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 700,
+   "size": 46,
+   "color": "#FFF3A3",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.22,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
   }
  },
  "review_bold": {
@@ -2326,6 +2474,22 @@
    "y": 0.3,
    "line_gap": 1.05,
    "max_w": 820
+  },
+  "accent": {
+   "font": "Quicksand-VF.ttf",
+   "fallback": "BeVietnamPro-Medium.ttf",
+   "size": 46,
+   "color": "#FFE066",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.55,
+    "#000000"
+   ],
+   "y": 0.255,
+   "weight": 700,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
   }
  },
  "brand_script": {
@@ -2569,6 +2733,22 @@
    "y": 0.31,
    "line_gap": 1.12,
    "max_w": 820
+  },
+  "accent": {
+   "font": "BeVietnamPro-Medium.ttf",
+   "fallback": "BeVietnamPro-Medium.ttf",
+   "size": 46,
+   "color": "#FFE066",
+   "rotate": -6,
+   "shadow": [
+    0,
+    3,
+    8,
+    0.5,
+    "#000000"
+   ],
+   "y": 0.245,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
   }
  },
  "cute_hand": {
@@ -2816,6 +2996,21 @@
    "line_gap": 1.15,
    "max_w": 820,
    "jitter": 2.5
+  },
+  "accent": {
+   "font": "Mali-Bold.ttf",
+   "fallback": "Mali-SemiBold.ttf",
+   "size": 46,
+   "color": "#FFE066",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.55,
+    "#000000"
+   ],
+   "y": 0.24,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
   }
  },
  "vlog_diary": {
@@ -3047,6 +3242,20 @@
    "y": 0.62,
    "line_gap": 1.15,
    "max_w": 820
+  },
+  "accent": {
+   "font": "Pangolin-Regular.ttf",
+   "size": 46,
+   "color": "#FFE066",
+   "shadow": [
+    0,
+    2,
+    6,
+    0.5,
+    "#000000"
+   ],
+   "y": 0.165,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
   }
  },
  "pastel_pop": {
@@ -3290,6 +3499,21 @@
    "y": 0.6,
    "line_gap": 1.12,
    "max_w": 820
+  },
+  "accent": {
+   "font": "Nunito-Italic-VF.ttf",
+   "weight": 900,
+   "size": 46,
+   "color": "#FFE45C",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.45,
+    "#000000"
+   ],
+   "y": 0.2,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
   }
  },
  "street_night": {
@@ -3524,6 +3748,20 @@
    "y": 0.62,
    "line_gap": 1.1,
    "max_w": 820
+  },
+  "accent": {
+   "font": "BeVietnamPro-Bold.ttf",
+   "size": 46,
+   "color": "#FFC233",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.6,
+    "#000000"
+   ],
+   "y": 0.235,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
   }
  },
  "spa_luxe": {
@@ -3772,6 +4010,20 @@
    "y": 0.2,
    "line_gap": 1.15,
    "max_w": 840
+  },
+  "accent": {
+   "font": "PinyonScript-Regular.ttf",
+   "size": 66,
+   "color": "#F1D7A4",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.45,
+    "#2A1C14"
+   ],
+   "y": 0.235,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
   }
  },
  "spa_soft": {
@@ -4015,6 +4267,22 @@
    "y": 0.2,
    "line_gap": 1.12,
    "max_w": 840
+  },
+  "accent": {
+   "font": "JosefinSans-VF.ttf",
+   "weight": 400,
+   "size": 46,
+   "color": "#FFD3DE",
+   "tracking": 8,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.45,
+    "#2A1C14"
+   ],
+   "y": 0.235,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
   }
  },
  "spa_clean": {
@@ -4264,6 +4532,22 @@
    "y": 0.2,
    "line_gap": 1.2,
    "max_w": 800
+  },
+  "accent": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 500,
+   "size": 46,
+   "color": "#2A9D8F",
+   "tracking": 10,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.45,
+    "#2A1C14"
+   ],
+   "y": 0.235,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
   }
  },
  "spa_vintage": {
@@ -4503,6 +4787,20 @@
    "y": 0.2,
    "line_gap": 1.15,
    "max_w": 840
+  },
+  "accent": {
+   "font": "Allura-Regular.ttf",
+   "size": 66,
+   "color": "#F3DDB3",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.45,
+    "#2A1C14"
+   ],
+   "y": 0.235,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
   }
  },
  "cafe_chill": {
@@ -4743,6 +5041,22 @@
    ],
    "rotate": -8,
    "y": 0.5
+  },
+  "accent": {
+   "font": "DancingScript-VF.ttf",
+   "weight": 700,
+   "size": 46,
+   "color": "#BDF5A6",
+   "rotate": -7,
+   "shadow": [
+    0,
+    3,
+    9,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.245,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
   }
  },
  "korean_pop": {
@@ -5003,6 +5317,22 @@
    ],
    "rotate": -8,
    "y": 0.5
+  },
+  "accent": {
+   "font": "Nunito-Italic-VF.ttf",
+   "fallback": "Coiny-Regular.ttf",
+   "size": 66,
+   "color": "#F7E27F",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.5,
+    "#000000"
+   ],
+   "y": 0.37,
+   "weight": 900,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
   }
  },
  "question_hook": {
@@ -5249,6 +5579,24 @@
    ],
    "rotate": -8,
    "y": 0.5
+  },
+  "accent": {
+   "font": "Coiny-Regular.ttf",
+   "size": 66,
+   "color": "#FFF2B0",
+   "stroke": [
+    4,
+    "#2A1C14"
+   ],
+   "shadow": [
+    0,
+    3,
+    8,
+    0.5,
+    "#000000"
+   ],
+   "y": 0.2,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
   }
  },
  "story_dark": {
@@ -5485,6 +5833,20 @@
    ],
    "rotate": -8,
    "y": 0.5
+  },
+  "accent": {
+   "font": "BeVietnamPro-Bold.ttf",
+   "size": 48,
+   "color": "#FFD54A",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.255,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
   }
  },
  "bbq_night": {
@@ -5733,6 +6095,21 @@
    ],
    "rotate": -8,
    "y": 0.5
+  },
+  "accent": {
+   "font": "Itim-Regular.ttf",
+   "fallback": "Itim-Regular.ttf",
+   "size": 46,
+   "color": "#FFC93C",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.23,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
   }
  },
  "sparkle_float": {
@@ -5981,6 +6358,21 @@
    ],
    "rotate": -8,
    "y": 0.5
+  },
+  "accent": {
+   "font": "Gaegu-Bold.ttf",
+   "fallback": "Mali-Bold.ttf",
+   "size": 66,
+   "color": "#FFE58A",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.55,
+    "#000000"
+   ],
+   "y": 0.31,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
   }
  },
  "korean_yellow": {
@@ -6223,6 +6615,21 @@
    ],
    "rotate": -8,
    "y": 0.5
+  },
+  "accent": {
+   "font": "BlackHanSans-Regular.ttf",
+   "fallback": "Baloo2-VF.ttf",
+   "size": 66,
+   "color": "#F5D71E",
+   "shadow": [
+    0,
+    4,
+    12,
+    0.75,
+    "#120B06"
+   ],
+   "y": 0.58,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
   }
  },
  "brand_bold": {
@@ -6497,6 +6904,21 @@
    ],
    "rotate": -8,
    "y": 0.5
+  },
+  "accent": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 600,
+   "size": 46,
+   "color": "#FFD27A",
+   "y": 0.215,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
   }
  },
  "date_night": {
@@ -6740,6 +7162,21 @@
    ],
    "rotate": -8,
    "y": 0.5
+  },
+  "accent": {
+   "font": "Itim-Regular.ttf",
+   "size": 52,
+   "color": "#FFE066",
+   "rotate": -14,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.138,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
   }
  }
 }

@@ -9,7 +9,8 @@ other, and print a numbered delivery table with the QC verdict of every video.
 Cross-video rules (house rule: every video in a batch must feel different):
   FAIL  same opening clip segment or same end-card clip in two videos
   FAIL  same footage segment (same file, overlapping in-points) used in 2+ videos
-  WARN  same text preset in two videos of the same client
+  FAIL  same preset AND same variant seed (identical text look) in two videos
+  WARN  same text preset in two videos (auto-remixed, but vary the hook/layout too)
   WARN  same hook text / same meme used in several videos
 Only videos with QC PASS are listed as deliverable.
 """
@@ -51,9 +52,13 @@ def cross_check(plans):
             if k:
                 used.setdefault(k, name)
         st = p.get("style")
-        if st in presets:
-            warns.append(f"{name} trùng preset '{st}' với {presets[st]}")
-        presets.setdefault(st, name)
+        import remix
+        look = (st, remix.seed_for(p))
+        if look in presets:
+            fails.append(f"{name} giống hệt kiểu chữ của {presets[look]} (cùng preset '{st}', cùng biến thể) -> đổi 'variant' hoặc preset")
+        elif any(k[0] == st for k in presets):
+            warns.append(f"{name} cùng preset '{st}' với video khác (đã tự biến tấu font/màu/vị trí; nên đổi thêm hook/bố cục)")
+        presets.setdefault(look, name)
         first = next((t for t in p.get("texts", []) if "block" in t or t.get("role") == "title"), None)
         if first:
             h = json.dumps(first.get("block") or first.get("text"), ensure_ascii=False)

@@ -425,7 +425,9 @@ def make_card(t, sp, styles, fix=None):
             roles.append(p["role"])
         img = textcard.render_block(parts, gap=t.get("gap", 0))
         info["part_lines"] = list(zip(roles, img.info.get("lines", [1] * len(roles))))
-        y = textcard.style_for(styles, sp, roles[0]).get("y", 0.3) + 0.04
+        st0 = textcard.style_for(styles, sp, roles[0])
+        info["anim"] = st0.get("anim") if roles[0] == "title" else None
+        y = st0.get("y", 0.3) + 0.04
         return img, roles[0], y, info
     ov = dict(t.get("override") or {})
     if fix:
@@ -436,6 +438,7 @@ def make_card(t, sp, styles, fix=None):
     info["x"] = st.get("x", 0.5)
     info["text_color"] = st.get("color", "#FFFFFF")
     info["has_bg"] = bool(st.get("bg"))
+    info["anim"] = st.get("anim")
     return img, t["role"], st.get("y", 0.3), info
 
 
@@ -454,7 +457,7 @@ def place_card(img, t, role, y_def, info, k, tmpdir, start, end, x_def=0.5):
     img.save(p)
     box = (cx - img.width / 2 + vb[0], cy - img.height / 2 + vb[1], cx - img.width / 2 + vb[2], cy - img.height / 2 + vb[3])
     return {"png": p, "start": start, "end": end, "cx": cx, "cy": cy, "w": img.width, "h": img.height, "box": box,
-            "anim": t.get("anim", "pop" if role in ("title", "dish", "end_title", "stamp", "label") else "fade"),
+            "anim": t.get("anim", info.get("anim") or ("pop" if role in ("title", "dish", "end_title", "stamp", "label") else "fade")),
             "role": role, "image": "image" in t, "custom_y": "y" in t, "allow_offsafe": t.get("allow_offsafe", False),
             "lines": info.get("lines", 1), "part_lines": info.get("part_lines"), "item": t,
             "text_color": info.get("text_color"), "has_bg": info.get("has_bg"),
@@ -802,10 +805,11 @@ def main():
 
     tmpdir = tempfile.mkdtemp(prefix="tfe_", dir=plan_dir)
     try:
-        cards = build_cards(plan, styles, tmpdir, total)
-        if not a.no_autofix and plan.get("autofix", True):
-            contrast_autofix(plan, cards, styles, tmpdir)
-        import lint
+        import lint, remix
+        base_styles = styles
+        seed0 = remix.seed_for(plan)
+        # house rule: every video looks different from the template -> try remixed looks, keep the first that lints clean
+        tries = ([seed0 + k * 7919 for k in range(5)] if seed0 is not None else []) + [None]
         mw = []
         for t in plan.get("texts", []):
             if "meme" in t:
@@ -819,7 +823,22 @@ def main():
                     sc = float(t.get("scale", 0.42)); cy = t.get("y", 0.6) * H
                     mw.append((ms, me, cy - sc * H / 2, cy + sc * H / 2, t["meme"]))
         plan["_meme_windows"] = mw
-        fails, warns = lint.lint(plan, styles, cards)
+        for seed in tries:
+            styles, notes = remix.remix(base_styles, plan.get("style", "review_bold"), seed)
+            cards = build_cards(plan, styles, tmpdir, total)
+            if not a.no_autofix and plan.get("autofix", True):
+                contrast_autofix(plan, cards, styles, tmpdir)
+            fails, warns = lint.lint(plan, styles, cards)
+            layout_keys = ("chữ đè", "ra ngoài vùng", "dòng", "meme '", "lỗi phông", "lỗi font", "lệch")
+            if seed is None or not any(any(k in f for k in layout_keys) for f in fails):
+                break  # no layout error (content errors are not caused by the remix)
+            lf = next(f for f in fails if any(k in f for k in layout_keys))
+            print(f"  biến thể #{seed} làm lỗi bố cục ({lf[:60]}...) -> thử biến thể khác")
+        plan["_variant"] = {"seed": seed, "notes": notes}
+        if seed is None:
+            print("  biến thể: preset gốc" + (" ('variant': false)" if seed0 is None else " (các biến thể đều lỗi bố cục)"))
+        else:
+            print(f"  biến thể #{seed}: " + "; ".join(notes))
         lint.report(fails, warns, "LINT (trước khi render)")
         if a.lint_only:
             raise SystemExit(1 if fails else 0)
@@ -974,6 +993,7 @@ def write_manifest(plan, cards, total, out):
            "clips": [{k: c.get(k) for k in ("src", "in", "speed", "focus", "_start", "_dur", "layout", "meme", "meme_fx")}
                      for c in plan["clips"]],
            "grade_ok_none": plan.get("grade_ok_none", False),
+           "variant": plan.get("_variant"),
            "texts": [{**{k: c.get(k) for k in ("start", "end", "cx", "cy", "w", "h", "role", "text", "anim", "box", "autofix")}}
                      for c in cards]}
     with open(out + ".manifest.json", "w", encoding="utf-8") as f:

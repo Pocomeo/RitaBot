@@ -12,3 +12,6 @@ Also: Gaegu (OFL) - Korean handwriting for kicker lines.
 Also: Black Han Sans (OFL) - Korean display.
 Also: Noto Sans, Noto Sans Math/Gujarati/Gurmukhi/Oriya/Georgian/Lao/Yi/Vai/Canadian Aboriginal/Egyptian Hieroglyphs (OFL) - fallback fonts for kaomoji.
 DejaVuSans-Bold.ttf: Bitstream Vera / DejaVu license (free redistribution).
+Also (OFL, Google Fonts) - foreign-language accent lines, CJK fonts subset to common characters:
+  ZCOOL KuaiLe, Ma Shan Zheng (Chinese, GB2312 subset); Dela Gothic One, Yusei Magic (Japanese, JIS level 1 + kana);
+  Jua, Do Hyeon (Korean, KS X 1001 hangul); Russo One, Rubik Mono One, Neucha (Cyrillic).

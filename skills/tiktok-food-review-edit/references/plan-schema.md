@@ -172,3 +172,10 @@ Ví dụ khối tiêu đề quán Hàn:
 
 ## Emoji
 Emoji màu trong `text` được tự đổi (bảng `EMOJI_MAP` trong `textcard.py`): 😋→(っ˘ڡ˘ς), ✨→✧˖°, 📍→`:pin:`, ❤️→`:heart:`… Emoji không có trong bảng thì lint chặn (font không vẽ được).
+
+## Biến thể và ngoại ngữ
+- `"variant"`: `"auto"` (mặc định, mỗi video tự khác mẫu) · số nguyên (chọn biến thể) · `false` (giữ preset gốc 1:1). Xem `multilang.md` §5.
+- `"cuisine"`: `korean` · `chinese` · `japanese` · `russian` · `thai` · `italian` · `french` · `spanish` · `western` · `indian` — lint bắt câu ngoại ngữ sai mô hình quán.
+- Role `"accent"` (mọi preset): câu ngoại ngữ điểm nhấn, cỡ nhỏ màu nhấn. Chữ Hàn/Trung/Nhật/Nga/Thái tự dùng font hiển thị hợp mood;
+  ép font bằng `"override": {"script_fonts": {"hangul": "Jua-Regular.ttf"}}` (khóa: hangul, han, kana, cyrillic, thai).
+- Role preset có thể có `"anim"` mặc định (biến thể tự đặt); `"anim"` trong text vẫn thắng.

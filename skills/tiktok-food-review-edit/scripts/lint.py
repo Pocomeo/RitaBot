@@ -209,6 +209,44 @@ def lint(plan, styles, cards, clips_info=None):
         (F if len(ads) >= 3 else Wn)(f"giọng quảng cáo/sáo rỗng: {', '.join(ads)} -> viết lại như kể với bạn (caption-copywriting.md §2)")
     if joined.count("nhất") > 2:
         Wn(f"'nhất' xuất hiện {joined.count('nhất')} lần - khen quá đà, giữ tối đa 1–2")
+    # ---------- copied template text (house rule: every video must differ from the samples)
+    import glob as _glob
+    def _txts(p):
+        out = set()
+        for t in p.get("texts", []):
+            for q in (t.get("block") or [t]):
+                for r in (q.get("row") or [q]):
+                    if r.get("text") and len(strip_markup(r["text"]).strip()) > 6:
+                        out.add(re.sub(r"\s+", " ", strip_markup(r["text"])).strip().lower())
+        return out
+    mine = _txts(plan)
+    for tp in _glob.glob(os.path.join(HERE, "..", "assets", "templates", "*.json")):
+        try:
+            ts = _txts(json.load(open(tp, encoding="utf-8")))
+        except Exception:
+            continue
+        same = mine & ts
+        if same and len(same) >= max(2, len(ts) // 3):
+            F(f"chép nguyên {len(same)} câu từ mẫu {os.path.basename(tp)} -> viết lại theo quán thật, mỗi video phải khác mẫu")
+        elif same:
+            Wn(f"câu giống mẫu {os.path.basename(tp)}: {', '.join(list(same)[:2])[:60]} -> viết lại cho riêng quán")
+
+    # ---------- foreign-language accents (lang_accents.json)
+    import lang_lib
+    runs_all = [(r, sc) for _, t in all_text for r, sc in lang_lib.foreign_runs(t)]
+    for w in lang_lib.banned(joined):
+        F(f"từ rượu/bia bằng ngoại ngữ '{w}' -> bỏ (luật nhà áp dụng mọi ngôn ngữ)")
+    for r, sc in dict.fromkeys(runs_all):
+        if not lang_lib.known(r):
+            Wn(f"câu ngoại ngữ ngoài thư viện '{r}' -> kiểm chắc nghĩa (lang_lib.py check) hoặc dùng câu có sẵn (lang_lib.py suggest)")
+    if len({r for r, _ in runs_all}) > 3:
+        Wn(f"{len({r for r, _ in runs_all})} câu ngoại ngữ - chỉ 1–2 câu điểm nhấn, còn lại tiếng Việt")
+    if plan.get("cuisine"):
+        for r, sc in runs_all:
+            k = lang_lib.cuisine_of_script(sc) if sc and not sc.startswith("latin") else (sc or "")[6:]
+            if k and k != plan["cuisine"]:
+                Wn(f"'{r}' là tiếng {k} nhưng quán là '{plan['cuisine']}' -> dùng đúng ngôn ngữ của mô hình quán")
+    plan["_foreign_runs"] = runs_all
     bangs = sum(1 for _, t in all_text if "!!" in t)
     if bangs > 2:
         Wn(f"{bangs} câu có '!!' - giảm còn 1–2 câu cảm thán")
@@ -267,6 +305,21 @@ def lint(plan, styles, cards, clips_info=None):
             b = c.get("box")
             if b and b[1] < my1 and my0 < b[3]:
                 F(f"meme '{mid}' ({ms:.1f}-{me:.1f}s) đè lên chữ '{c['text'][:30]}' -> cho chữ kết thúc trước meme hoặc dời meme (y)")
+    # a foreign line must have its Vietnamese meaning on screen at the same time (or right after)
+    import lang_lib
+    for c in vis:
+        txt = strip_markup(c.get("text", ""))
+        runs = lang_lib.foreign_runs(txt)
+        if not runs or c["role"] in ("end_title",):
+            continue
+        rest = txt
+        for r, _ in runs:
+            rest = rest.replace(r, "")
+        if re.search(r"[a-zà-ỹđ]{2,}", rest.lower()):
+            continue  # already mixed with Vietnamese
+        if not any(o is not c and min(o["end"], c["end"] + 1.0) - max(o["start"], c["start"]) > 0.3
+                   and not lang_lib.foreign_runs(strip_markup(o.get("text", ""))) for o in vis):
+            Wn(f"câu ngoại ngữ '{txt[:25]}' đứng một mình -> thêm nghĩa tiếng Việt cùng lúc (dòng dưới hoặc caption)")
     caps = sorted({round(c["cy"] / H, 2) for c in vis if c["role"] == "caption" and not c.get("custom_y")})
     if len(caps) > 2:
         Wn(f"caption nằm ở {len(caps)} độ cao khác nhau {caps} - giữ 1 vị trí cho cả video")
