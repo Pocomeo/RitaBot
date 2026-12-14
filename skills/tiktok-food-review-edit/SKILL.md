@@ -67,7 +67,8 @@ Food (học từ video mẫu + preset cũ của CY HUB): `A_condensed` (Xiao Ge)
 Spa: `spa_luxe` · `spa_soft` · `spa_clean` · `spa_vintage` (chi tiết `references/spa.md`).
 Mỗi preset có role: kicker, title, subtitle, caption, dish, dish_desc, minus, note, end_title, end_line, watermark,
 bubble (chat POV), label, pov, stamp, meme_top, meme_bottom. Markup: `{keyword}` tô màu · `\n` · `:pin: :clock: :star: :heart: :spark:`.
-KHÔNG dùng emoji màu trong chữ (font không vẽ được -> lint chặn); dùng icon `:pin:` v.v. Kaomoji và ký tự ✧ ♡ ★ thì dùng được
+Trang trí dễ thương: 54 kaomoji/ký hiệu đã kiểm font (mèo ฅ^•ﻌ•^ฅ, gấu ʕ•ᴥ•ʔ, thỏ ૮ ˶ᵔ ᵕ ᵔ˶ ა, ngon (っ˘ڡ˘ς), ✧˖° ♡ ★…),
+gõ thẳng hoặc mã `:k_ngon:` — xem `references/cute-chars.md`. KHÔNG dùng emoji màu trong chữ (font không vẽ được -> lint chặn); dùng icon `:pin:` v.v. Kaomoji và ký tự ✧ ♡ ★ thì dùng được
 (engine tự lấy font phụ cho từng ký tự).
 
 ## Grade — màu
@@ -108,4 +109,4 @@ chuyển cảnh xoay/lật · màu cam lè, da đỏ, phô mai cháy sáng · ch
 
 ## Tài liệu
 `references/style-bible.md` (10 video mẫu + 10 bố cục chữ–món–người) · `references/caption-copywriting.md` ·
-`references/qc-checklist.md` · `references/sfx-catalog.md` · `references/meme-catalog.md` · `references/spa.md` · `references/plan-schema.md`.
+`references/qc-checklist.md` · `references/cute-chars.md` · `references/sfx-catalog.md` · `references/meme-catalog.md` · `references/spa.md` · `references/plan-schema.md`.

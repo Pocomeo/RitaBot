@@ -60,7 +60,10 @@ _cmap_cache = {}
 
 
 # per-character fallback for symbols the main font lacks (kaomoji ฅ^•ﻌ•^ฅ, ✧ ♡ ★, Thai, Arabic forms)
-FALLBACK_CHAIN = ["NotoSansSymbols2-Regular.ttf", "NotoSansThai-VF.ttf", "NotoSansArabic-VF.ttf",
+FALLBACK_CHAIN = ["NotoSansSymbols2-Regular.ttf", "NotoSans-VF.ttf", "DejaVuSans-Bold.ttf", "NotoSansMath-Regular.ttf",
+                  "NotoSansThai-VF.ttf", "NotoSansArabic-VF.ttf", "NotoSansGujarati-VF.ttf", "NotoSansGurmukhi-VF.ttf",
+                  "NotoSansOriya-VF.ttf", "NotoSansGeorgian-VF.ttf", "NotoSansLao-VF.ttf", "NotoSansYi-Regular.ttf",
+                  "NotoSansVai-Regular.ttf", "NotoSansCanadianAboriginal-VF.ttf", "NotoSansEgyptianHieroglyphs-Regular.ttf",
                   "BeVietnamPro-Bold.ttf", "NotoSansKR-VF.ttf", "NotoSansSC-VF.ttf", "NotoSansJP-VF.ttf"]
 
 
@@ -75,11 +78,37 @@ def _cmap(path):
 
 
 def fallback_path(ch):
+    """first fallback font that has EVERY code point of ch (a char or a char + combining marks)"""
     for name in FALLBACK_CHAIN:
         p = find_font(name)
-        if p and _cmap(p) and ord(ch) in _cmap(p):
+        if p and _cmap(p) and all(ord(x) in _cmap(p) for x in ch):
             return p
+    if len(ch) > 1:
+        return fallback_path(ch[0])
     return None
+
+
+_CUTE = None
+
+
+def cute_chars():
+    """{id: text} of the cute-character library (assets/cute_chars.json)"""
+    global _CUTE
+    if _CUTE is None:
+        try:
+            with open(os.path.join(SKILL, "assets", "cute_chars.json"), encoding="utf-8") as f:
+                _CUTE = {it["id"]: it["text"] for it in json.load(f)["items"]}
+        except Exception:
+            _CUTE = {}
+    return _CUTE
+
+
+def expand_cute(text):
+    """:k_meo: -> ฅ^•ﻌ•^ฅ  (unknown codes are left as-is so lint can report them)"""
+    if ":k_" not in text:
+        return text
+    lib = cute_chars()
+    return re.sub(r":k_([a-z0-9_]+):", lambda m: lib.get(m.group(1), m.group(0)), text)
 
 
 def missing_glyphs(text, st):
@@ -92,7 +121,7 @@ def missing_glyphs(text, st):
     if path not in _cmap_cache:
         _cmap_cache[path] = set(TTFont(path, fontNumber=0, lazy=True).getBestCmap().keys())
     cmap = _cmap_cache[path]
-    t = unicodedata.normalize("NFC", text)
+    t = unicodedata.normalize("NFC", expand_cute(text)).replace("\ufe0e", "").replace("\ufe0f", "")
     for k in ICONS:
         t = t.replace(k, "")
     if st.get("upper"):
@@ -152,6 +181,10 @@ def parse_runs(text, hl_on):
             hl = True; i += 1; continue
         if c == "}" and hl_on is not None:
             hl = False; i += 1; continue
+        # combining marks (•́ •̀ ੈ ...) stay glued to the previous character: drawn as ONE cluster,
+        # otherwise they show up alone with a dotted circle
+        if out and out[-1][0] == "ch" and unicodedata.combining(c) or (out and out[-1][0] == "ch" and unicodedata.category(c) in ("Mn", "Me")):
+            out[-1] = ("ch", out[-1][1] + c, out[-1][2]); i += 1; continue
         out.append(("ch", c, hl)); i += 1
     return out
 
@@ -334,7 +367,9 @@ def balance(text):
 def render(text, st, scale=1.0, seed=7):
     text = unicodedata.normalize("NFC", text)
     # some fonts (Mali...) draw "•" as a square that looks like a tofu box -> always use the vector dot
-    text = text.replace("•", ":dot:")
+    text = re.sub("•(?![\u0300-\u036f])", ":dot:", text)  # keep "•́" (bullet + accent) as a real glyph cluster
+    text = text.replace("\ufe0e", "").replace("\ufe0f", "")  # variation selectors: invisible, never tofu
+    text = expand_cute(text)
     if st.get("upper"):
         text = re.sub(r"(:[a-z]+:)|([^:]+)", lambda m: m.group(1) or m.group(2).upper(), text)
     st = dict(st)
@@ -346,10 +381,11 @@ def render(text, st, scale=1.0, seed=7):
     # characters the main font lacks -> draw them one by one with a fallback font
     main_path, _ = resolve_font(st)
     main_cmap = _cmap(main_path)
-    need_fb = bool(main_cmap) and any(tk[0] == "ch" and tk[1] not in " \n" and ord(tk[1]) not in main_cmap for tk in tokens)
+    need_fb = bool(main_cmap) and any(tk[0] == "ch" and tk[1] not in " \n" and any(ord(x) not in main_cmap for x in tk[1])
+                                      for tk in tokens)
     if need_fb:
         def _font_for(ch, _st=st):
-            if ord(ch) in main_cmap or ch in " \n":
+            if ch in " \n" or all(ord(x) in main_cmap for x in ch):
                 return load_font(_st)
             p = fallback_path(ch)
             return load_font({"font": os.path.basename(p), "weight": 700}, _st["size"]) if p else load_font(_st)

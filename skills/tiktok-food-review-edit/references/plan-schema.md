@@ -166,3 +166,4 @@ Ví dụ khối tiêu đề quán Hàn:
 - Hàng ngang trong block: `{"block": [{"row": [{"role": "kicker", "text": ":pin: Quận 2"}, {"role": "kicker2", "text": "Korean BBQ"},
   {"role": "kicker3", "text": "감동"}], "gap": 36}, {"role": "title", "text": "GamDong"}, ...]}` (role kicker2/kicker3 có trong `brand_bold`;
   preset khác dùng `override`).
+- Kaomoji dễ thương: gõ mã `:k_<tên>:` trong mọi text (vd `:k_meo:` -> ฅ^•ﻌ•^ฅ). Danh sách: `references/cute-chars.md`.

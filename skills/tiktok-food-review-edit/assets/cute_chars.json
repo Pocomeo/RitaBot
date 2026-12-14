@@ -1,0 +1,329 @@
+{
+ "_doc": "Ký tự dễ thương (kaomoji + ký hiệu) đã kiểm đủ font. Dùng thẳng trong text hoặc gõ mã :k_<id>: (vd :k_meo:). Emoji màu (😋🔥) KHÔNG dùng được.",
+ "items": [
+  {
+   "id": "meo",
+   "text": "ฅ^•ﻌ•^ฅ",
+   "group": "động vật",
+   "use": "mèo giơ tay - hook dễ thương, câu hỏi"
+  },
+  {
+   "id": "meo2",
+   "text": "(=^･ω･^=)",
+   "group": "động vật",
+   "use": "mèo cười - quán dễ thương, đồ ngọt"
+  },
+  {
+   "id": "meo3",
+   "text": "₍^. .^₎⟆",
+   "group": "động vật",
+   "use": "mèo ngồi - góc nhỏ chill, cafe"
+  },
+  {
+   "id": "meo4",
+   "text": "/ᐠ｡ꞈ｡ᐟ\\",
+   "group": "động vật",
+   "use": "mèo lười - 'lười nấu nên đi ăn'"
+  },
+  {
+   "id": "gau",
+   "text": "ʕ•ᴥ•ʔ",
+   "group": "động vật",
+   "use": "gấu - quán Hàn, đồ ăn ngọt"
+  },
+  {
+   "id": "gau_om",
+   "text": "ʕっ•ᴥ•ʔっ",
+   "group": "động vật",
+   "use": "gấu ôm - 'ôm hết về', món ngon muốn mang về"
+  },
+  {
+   "id": "tho",
+   "text": "૮ ˶ᵔ ᵕ ᵔ˶ ა",
+   "group": "động vật",
+   "use": "thỏ híp mắt cười - món ngon, hài lòng"
+  },
+  {
+   "id": "tho2",
+   "text": "૮₍ ˶•⤙•˶ ₎ა",
+   "group": "động vật",
+   "use": "thỏ chu môi - đáng yêu, tiếc vì hết món"
+  },
+  {
+   "id": "cun",
+   "text": "૮ ・ﻌ・ა",
+   "group": "động vật",
+   "use": "cún - quán thú cưng, cute"
+  },
+  {
+   "id": "cun2",
+   "text": "U・ᴥ・U",
+   "group": "động vật",
+   "use": "cún vẫy - chào, mở đầu"
+  },
+  {
+   "id": "vui",
+   "text": "(◕‿◕)",
+   "group": "vui",
+   "use": "cười nhẹ"
+  },
+  {
+   "id": "vui2",
+   "text": "(˶ᵔ ᵕ ᵔ˶)",
+   "group": "vui",
+   "use": "cười híp mắt - ngon, mãn nguyện"
+  },
+  {
+   "id": "phan_khich",
+   "text": "(≧▽≦)",
+   "group": "vui",
+   "use": "phấn khích - món ra bàn"
+  },
+  {
+   "id": "hoan_ho",
+   "text": "٩(◕‿◕)۶",
+   "group": "vui",
+   "use": "hoan hô - tìm được quán ngon"
+  },
+  {
+   "id": "phep_thuat",
+   "text": "(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧",
+   "group": "vui",
+   "use": "tung phép - reveal món, khui hộp"
+  },
+  {
+   "id": "vay_tay",
+   "text": "ヽ(•‿•)ノ",
+   "group": "vui",
+   "use": "vẫy tay - chào/kết video"
+  },
+  {
+   "id": "hoa",
+   "text": "(✿◠‿◠)",
+   "group": "vui",
+   "use": "dịu dàng - cafe, tráng miệng, spa"
+  },
+  {
+   "id": "quyet_tam",
+   "text": "(๑˃ᴗ˂)ﻭ",
+   "group": "vui",
+   "use": "quyết tâm - 'chiến thôi', ăn hết"
+  },
+  {
+   "id": "cuoi_tit",
+   "text": "(˶˃ ᵕ ˂˶)",
+   "group": "vui",
+   "use": "cười tít mắt"
+  },
+  {
+   "id": "yeu",
+   "text": "(♡˙︶˙♡)",
+   "group": "yêu",
+   "use": "mê món này"
+  },
+  {
+   "id": "yeu2",
+   "text": "(｡♥‿♥｡)",
+   "group": "yêu",
+   "use": "mắt tim - money shot"
+  },
+  {
+   "id": "om_yeu",
+   "text": "(づ｡◕‿‿◕｡)づ",
+   "group": "yêu",
+   "use": "ôm - quán cưng, muốn quay lại"
+  },
+  {
+   "id": "yeu3",
+   "text": "(*˘︶˘*).｡.:*♡",
+   "group": "yêu",
+   "use": "say đắm - cảnh thưởng thức, spa thư giãn"
+  },
+  {
+   "id": "ngon",
+   "text": "(っ˘ڡ˘ς)",
+   "group": "ăn uống",
+   "use": "liếm mép - NGON, đặt cạnh tên món"
+  },
+  {
+   "id": "ngon2",
+   "text": "(๑´ڡ`๑)",
+   "group": "ăn uống",
+   "use": "thòm thèm - món sắp ăn"
+  },
+  {
+   "id": "nong_hoi",
+   "text": "( ˘▽˘)っ♨",
+   "group": "ăn uống",
+   "use": "đồ nóng hổi - lẩu, canh, mì"
+  },
+  {
+   "id": "bay_lap_lanh",
+   "text": "ଘ(੭ˊᵕˋ)੭* ✩‧₊˚",
+   "group": "ăn uống",
+   "use": "bay lên vì ngon - cắn miếng đầu"
+  },
+  {
+   "id": "ngac_nhien",
+   "text": "(⊙_⊙)",
+   "group": "bất ngờ",
+   "use": "ngạc nhiên - phần ăn to"
+  },
+  {
+   "id": "soc",
+   "text": "Σ(°△°|||)",
+   "group": "bất ngờ",
+   "use": "sốc - lộ rá, hết món"
+  },
+  {
+   "id": "hoang",
+   "text": "(°ロ°) !",
+   "group": "bất ngờ",
+   "use": "hoảng - cay quá"
+  },
+  {
+   "id": "khoc",
+   "text": "(╥﹏╥)",
+   "group": "buồn/ngại",
+   "use": "khóc - hết món, chờ lâu (chê nhẹ)"
+  },
+  {
+   "id": "buon",
+   "text": "(｡•́︿•̀｡)",
+   "group": "buồn/ngại",
+   "use": "buồn - điểm trừ nhỏ, trời mưa"
+  },
+  {
+   "id": "ngai",
+   "text": "(⁄ ⁄•⁄ω⁄•⁄ ⁄)",
+   "group": "buồn/ngại",
+   "use": "ngại ngùng - quay lén, ăn nhiều"
+  },
+  {
+   "id": "manh_me",
+   "text": "ᕦ(ò_óˇ)ᕤ",
+   "group": "năng lượng",
+   "use": "no căng sức - món nhiều đạm, gym"
+  },
+  {
+   "id": "chien",
+   "text": "(ง •̀_•́)ง",
+   "group": "năng lượng",
+   "use": "chiến - thử thách ăn cay, ăn hết"
+  },
+  {
+   "id": "sao1",
+   "text": "✧˖°",
+   "group": "lấp lánh",
+   "use": "rắc quanh tiêu đề"
+  },
+  {
+   "id": "sao2",
+   "text": "⋆｡˚",
+   "group": "lấp lánh",
+   "use": "rắc quanh tiêu đề"
+  },
+  {
+   "id": "vien1",
+   "text": "˚₊‧꒰ა ☆ ໒꒱ ‧₊˚",
+   "group": "lấp lánh",
+   "use": "viền 2 bên tên quán / tên món"
+  },
+  {
+   "id": "sao3",
+   "text": "✩°｡⋆",
+   "group": "lấp lánh",
+   "use": "đuôi câu"
+  },
+  {
+   "id": "sao4",
+   "text": "⋆˙⟡",
+   "group": "lấp lánh",
+   "use": "đuôi câu"
+  },
+  {
+   "id": "sao5",
+   "text": "･ﾟ✧",
+   "group": "lấp lánh",
+   "use": "đuôi câu"
+  },
+  {
+   "id": "sao6",
+   "text": "⊹ ˖ ⋆",
+   "group": "lấp lánh",
+   "use": "rắc nhỏ"
+  },
+  {
+   "id": "tim_canh",
+   "text": "˚ʚ♡ɞ˚",
+   "group": "lấp lánh",
+   "use": "tim có cánh - quán hẹn hò"
+  },
+  {
+   "id": "sao7",
+   "text": "⋆⭒˚.⋆",
+   "group": "lấp lánh",
+   "use": "đuôi câu"
+  },
+  {
+   "id": "hoa_set",
+   "text": "✿ ❀ ❁ ꕤ",
+   "group": "ký hiệu",
+   "use": "hoa - cafe, spa, tráng miệng"
+  },
+  {
+   "id": "tim_set",
+   "text": "♡ ❤ ♥ ❥",
+   "group": "ký hiệu",
+   "use": "tim"
+  },
+  {
+   "id": "sao_set",
+   "text": "☆ ★ ✦ ✧ ✩ ✪",
+   "group": "ký hiệu",
+   "use": "sao - chấm điểm ★★★★☆"
+  },
+  {
+   "id": "nhac",
+   "text": "♪ ♫ ♬",
+   "group": "ký hiệu",
+   "use": "nhạc - quán có nhạc sống, chill"
+  },
+  {
+   "id": "troi",
+   "text": "☁ ☀ ☾ ☼",
+   "group": "ký hiệu",
+   "use": "thời tiết - 'trời mưa', 'tối nay'"
+  },
+  {
+   "id": "rac",
+   "text": "⊹ ⁺ ₊ ˚ ｡ ﾟ",
+   "group": "ký hiệu",
+   "use": "bụi lấp lánh"
+  },
+  {
+   "id": "mui_ten",
+   "text": "→ ⇢ ➜ ➺",
+   "group": "ký hiệu",
+   "use": "chỉ vào món / địa chỉ"
+  },
+  {
+   "id": "ngoac",
+   "text": "「 」 『 』 【 】",
+   "group": "ký hiệu",
+   "use": "đóng khung tên món: 【Mì lạnh】"
+  },
+  {
+   "id": "tick",
+   "text": "✓ ✔ ✗",
+   "group": "ký hiệu",
+   "use": "checklist: ✓ ngon ✓ rẻ ✗ chỗ ngồi"
+  },
+  {
+   "id": "but",
+   "text": "𓂃 ✍",
+   "group": "ký hiệu",
+   "use": "ghi chú / note"
+  }
+ ]
+}

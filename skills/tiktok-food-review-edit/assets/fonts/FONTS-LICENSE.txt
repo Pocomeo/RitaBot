@@ -10,3 +10,5 @@ Also: Coiny, Sigmar (OFL).
 Also: Grandstander, Noto Sans Thai, Noto Sans Arabic, Noto Sans Symbols 2 (OFL) - fallback fonts for kaomoji/symbols.
 Also: Gaegu (OFL) - Korean handwriting for kicker lines.
 Also: Black Han Sans (OFL) - Korean display.
+Also: Noto Sans, Noto Sans Math/Gujarati/Gurmukhi/Oriya/Georgian/Lao/Yi/Vai/Canadian Aboriginal/Egyptian Hieroglyphs (OFL) - fallback fonts for kaomoji.
+DejaVuSans-Bold.ttf: Bitstream Vera / DejaVu license (free redistribution).
