@@ -46,8 +46,9 @@ def _fold(t):
 
 def show(role=None, kw=None, data=None):
     data = data or load()
+    views = {v["id"]: v.get("stats", {}).get("views", 0) for v in data["videos"]}
     out = []
-    for l in data["lines"]:
+    for l in sorted(data["lines"], key=lambda l: -views.get(l["v"], 0)):
         if role and l["role"] != role:
             continue
         if kw and _fold(kw) not in _fold(l["text"]):
@@ -132,7 +133,8 @@ def main():
     elif a[0] == "style":
         for v in data["videos"]:
             if v["id"] == a[1]:
-                print(v["channel"], "|", v["topic"], "| xưng:", v["xung_ho"])
+                print(v.get("channel_id") or v["channel"], "|", v["topic"], "| xưng:", v["xung_ho"],
+                      "| số liệu:", v.get("stats", "chưa có"))
                 for s in v["style"]:
                     print(" -", s)
     elif a[0] == "check":

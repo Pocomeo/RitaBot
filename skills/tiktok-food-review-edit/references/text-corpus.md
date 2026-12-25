@@ -191,3 +191,37 @@ Càng khuya càng đông
 mà mấy bạn vẫn nướng dùm từ a-z
 ```
 Bản sau có 12 dòng chia thành 6 câu, mỗi câu 2 dòng; 3 con số; 1 điểm trừ thật; 2 câu có trợ từ/khẩu ngữ; không câu nào cố duyên.
+
+## 8. Video nào trong mẫu kéo tương tác cao nhất (số liệu thật, lấy 25/12/2026)
+
+`text_corpus.py style vNN` in kèm số liệu. Khi chọn khuôn câu, **ưu tiên video lượt xem cao**: lệnh `show` đã xếp câu của video nhiều view lên trước.
+
+| Mã | Kênh | Xem | Tim | Chia sẻ | Tương tác | Dài |
+|---|---|---|---|---|---|---|
+| v08 | @daitiengnoianuong | 996K | 15,7K | **19,1K** | 3,5% | 34 s |
+| v06 | @dianthoii_ (Đi Ăn Thôi) | 996K | 17K | 11,3K | 2,9% | 28 s |
+| v03 | @didingaichi | 738K | 7K | 8,2K | 2,1% | 45 s |
+| v10 | @tuhoangdethuong | 607K | 12,8K | 9,4K | 3,7% | 24 s |
+| v07 | @annievu259 | 598K | 15,5K | 11,3K | 4,5% | 127 s |
+| v09 | @utcungdidau | 422K | 10,5K | 6,2K | 4,0% | 32 s |
+| v01 | @diuanhlaca | 305K | 12,1K | 5,4K | 5,7% | 62 s |
+| v11 | @dianthoii_ | 229K | 24,4K | 1,6K | **11,4%** | 26 s |
+| v02 | @daitiengnoianuong | 105K | 2,3K | 1,3K | 3,4% | 36 s |
+| v05 | @daitiengnoianuong | 59K | 3,5K | 0,7K | 7,1% | 41 s |
+| v04 | @diuanhlaca | 19K | 1,4K | 0,3K | 8,7% | 71 s |
+
+**Rút ra (áp dụng khi viết):**
+1. **Video food được CHIA SẺ nhiều gần bằng (có khi hơn) lượt tim.** Người xem gửi cho bạn để rủ đi ăn. Vì vậy chữ phải có đủ thông tin để đi được: món, khu vực, rá, giờ, mẹo. Video thiếu thông tin thì ít share.
+2. **Hook của cả 5 video top đều có ba phần: [món/loại quán CỤ THỂ] + [1 điểm khác biệt hoặc 1 lời khẳng định cá nhân] + [khu vực].**
+   - "Tiệm lẩu Trùng Khánh của anh chủ người Trung / đang hot tại Quận 10"
+   - "Hải sản sốt Cajun / ngon nhất từng ăn ở Sài Gòn"
+   - "Tiệm thịt nướng như phim Hàn / dành cho người lười"
+   - "Quán ăn Nhật núp hẻm / giá mềm ở Quận 3"
+
+   Video thấp view nhất (v04, 19K) có hook chỉ "pizza & pasta / Thảo Điền": không có điểm khác biệt, lại dài 71 s.
+3. **Độ dài:** 4/5 video top dài 24–45 s. Chỉ dài hơn khi có câu chuyện, như v07 có chủ quán kể.
+4. **Caption đăng bài của video top** là một câu nói thật, có tò mò hoặc khẳng định:
+   - "Hải sản sốt Cajun ngon nhất mình từng ăn ở Sài Gòn"
+   - "Tui đã biết lý do tại sao cái quán này hot…"
+   - "Tiệm lẩu Trùng Khánh mới tại Quận 10, hiện mới bán…"
+5. **Tỉ lệ tương tác cao nhất (11,4%) là v11, giọng dễ thương** ("Chời ơi", >.<, !!!) cho đối tượng hẹp ("team thích ăn chay thèm cafe"). Muốn nhiều tim/lưu thì gọi đúng nhóm người xem; muốn nhiều view thì dùng hook kiểu ở ý 2.
