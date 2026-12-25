@@ -758,8 +758,20 @@ def load_styles(path=None):
         return json.load(f)
 
 
+# vai trò lấy từ kho chữ thật (text_corpus) -> kiểu chữ có sẵn trong preset
+ROLE_ALIAS = {"tip": "caption", "price": "caption", "question": "caption", "cta": "caption", "other": "caption",
+              "dish_label": "dish", "end_card": "end_line", "sticker": "stamp", "hook": "title"}
+
+
 def style_for(styles, preset, role, override=None):
-    base = dict(styles[preset][role])
+    p = styles[preset]
+    if role not in p:
+        if ROLE_ALIAS.get(role) in p:
+            role = ROLE_ALIAS[role]
+        else:
+            raise KeyError(f"vai trò chữ '{role}' không có trong preset '{preset}' "
+                           f"(dùng: {', '.join(r for r in p if not r.startswith('_'))})")
+    base = dict(p[role])
     if override:
         base.update({k: v for k, v in override.items() if v is not None})
     return base

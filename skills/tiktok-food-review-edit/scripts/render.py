@@ -801,6 +801,8 @@ def main():
     os.chdir(plan_dir)  # relative paths in plan are relative to the plan file
     styles = textcard.load_styles(plan.get("styles_file"))
     out = plan.get("output", "out.mp4")
+    if os.path.dirname(out):
+        os.makedirs(os.path.dirname(out), exist_ok=True)
     if a.no_music:
         out = os.path.splitext(out)[0] + "_nomusic.mp4"
     music = plan.get("music")

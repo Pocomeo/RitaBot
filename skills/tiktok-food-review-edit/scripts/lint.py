@@ -165,7 +165,7 @@ def lint(plan, styles, cards, clips_info=None):
         parts = [(q["role"], q["text"], q.get("override")) for p in t["block"] for q in (p["row"] if "row" in p else [p])] if "block" in t else \
                 ([(t["role"], t["text"], t.get("override"))] if "role" in t and "text" in t else [])
         for role, txt, ov in parts:
-            if sp not in styles or role not in styles[sp]:
+            if sp not in styles or (role not in styles[sp] and textcard.ROLE_ALIAS.get(role) not in styles[sp]):
                 F(f"role '{role}' không có trong preset '{sp}'")
                 continue
             st = textcard.style_for(styles, sp, role, ov)
