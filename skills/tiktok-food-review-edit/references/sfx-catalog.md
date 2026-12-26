@@ -54,3 +54,48 @@ thì khi đăng có thể chọn lại đúng âm đó trong thư viện Commerc
 3. `python scripts/sfx_lib.py add sfx_cuts/seg_03_....wav --name crunch_chips --cat ăn --use "cắn snack" --gain -6`
    (hoặc `add video.mp4 --start 3.86 --end 4.20 --name ...`). Âm vào thư viện team, dùng được ngay bằng tên.
 4. Âm dùng cho mọi video về sau nên đưa vào `assets/sfx/` + `catalog.json` của skill rồi đóng gói lại skill.
+
+## 6. Foley đồ ăn + bộ âm CUTE (tự tổng hợp, `make_foley.py`, mỗi âm 3 biến thể)
+Âm tổng hợp theo mô hình vật lý: bọt nước Minnaert, va chạm mode, chuỗi nứt. Không bản quyền, tự sinh lần đầu.
+Danh sách đầy đủ kèm từ khoá tự chọn: `python scripts/make_foley.py --list` · `python scripts/sfx_lib.py list --cat cute`.
+
+| Nhóm | Âm |
+|---|---|
+| Nấu | `boil` lẩu sôi · `sauce` rưới sốt sệt/phô mai · `sizzle_pour` thả thịt lên vỉ xèo bùng · `wok_toss` đảo chảo · `steam` mở nắp xửng · `chop` / `chop_fast` dao thớt · `egg_crack` đập trứng |
+| Ăn | `crack` bẻ càng cua, tách vỏ tôm/ốc · `crispy` cắn giòn (dự phòng) · `clink` muỗng chạm chén · `chopsticks` đũa |
+| Uống | `pour` rót trà · `ice` đá rơi vào ly · `fizz` soda xì · `can_open` khui lon nước ngọt · `stir_cup` khuấy cà phê · `gulp` uống ực |
+| Cute | `cute_pop` `squeak` (chít chít) `twinkle` (hộp nhạc) `xylo_up` / `xylo_down` `heart_pop` `bell_cute` `boing_cute` `ting` `nom_nom` `pew_tiny` `yay_chime` `wobble` (flan, thạch rung rinh) `bubble_trail` `stretch` (kéo phô mai, mochi) |
+
+**Tự chọn foley theo món** (`"auto_food_sfx": "auto"`, mặc định; preset spa thì tắt): render đọc chữ đang hiện trên clip, cùng `tags` / `action` / tên file của clip, rồi gắn âm khớp.
+- Ví dụ: "lẩu" → `boil`, "sốt / phô mai" → `sauce`, "cua / ốc / tôm" → `crack`, "trà sữa / cà phê" → `ice`, "nướng / ba chỉ" → `sizzle_pour`, "flan / mochi" → `wobble`.
+- Giới hạn: tối đa 1 âm cho mỗi 2 clip, 1 âm không quá 2 lần, ưu tiên âm chưa dùng.
+- Clip có `food_sfx` riêng thì giữ nguyên; muốn tắt cho 1 clip thì đặt `"food_sfx": false`.
+
+**Preset cute** (`cute_hand`, `C_cute_arc`, `pastel_pop`, `sparkle_float`, `I_doodle`, `D_vibe_hand`, hoặc đặt `"sfx_theme": "cute"`): âm UI tự đổi sang bộ cute.
+- pop → `cute_pop`, whoosh → `pew_tiny`, chuyển đoạn → `bubble_trail`, boom ở hook → `heart_pop`, ding / kaching → `bell_cute`.
+- Muốn tắt thì đặt `"sfx_theme": "normal"`.
+
+## 7. Ghép SFX + meme kiểu dân edit chuyên (`"sfx_style": "pro"`, mặc định)
+Đo trên 14 video mẫu (tách phần âm xung kích bằng HPSS, so với điểm cắt cảnh và lúc chữ hiện):
+- **Không phải cảnh nào cũng có âm.** Chỉ 5–47% điểm cắt có tiếng "hit" trong ±90 ms, nhiều video gần bằng mức ngẫu nhiên. Người làm chuyên chỉ đặt âm ở **khoảnh khắc có nghĩa**: hook, món đầu tiên xuất hiện, động tác thật (rưới, bẻ, cắn, rót), meme, khung cuối.
+- **Âm chữ (pop) thưa:** chỉ 6–45% lần chữ hiện có pop. Video top (v03) có khoảng 1 pop trên 2 caption.
+- **Video càng nhiều view càng ít âm UI,** nhường chỗ cho tiếng món thật và giọng.
+
+Render tự áp các luật này:
+1. **Tầng ưu tiên:** `sfx` viết tay trong plan > meme / foley món / hook / ding cuối > whoosh chuyển đoạn > pop / ting của chữ.
+2. **Mật độ:**
+   - âm UI cách nhau ≥ 2,2 s;
+   - mọi âm cách nhau ≥ 0,35 s (trừ combo whoosh + boom ở hook);
+   - trung bình ≤ 1 âm mỗi 1,4 s;
+   - cùng 1 âm cách nhau ≥ 0,6 s.
+3. **Meme phải "đắt":**
+   - trong 4 s quanh âm meme hoặc clip meme video thì không có pop/ting;
+   - 2 âm meme cách nhau ≥ 6 s;
+   - clip meme video giữ âm gốc của nó.
+4. **Không lặp y chang:** mỗi lần dùng lại 1 âm sẽ xoay biến thể (`~2`, `~3`) và lệch cao độ ±4%.
+5. Manifest ghi danh sách âm cuối cùng (`sfx`) để soát. Muốn tự đặt hết thì để `"sfx_style": "manual"`.
+
+Ghép meme đúng nhịp:
+- âm meme vào **đúng frame punchline** (chữ chê, giá bất ngờ, vẻ mặt), không đặt trước;
+- whoosh chuyển cảnh đặt **0,05–0,1 s trước** điểm cắt;
+- foley món đặt **0,1–0,2 s sau** khi cảnh bắt đầu, lúc động tác thật xảy ra (`food_sfx_at`).

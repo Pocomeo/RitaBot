@@ -189,3 +189,20 @@ Emoji màu trong `text` được tự đổi (bảng `EMOJI_MAP` trong `textcard
 - `"voice": "thuyet_minh"`: giọng kể chuyện (cho phép từ nối kể chuyện; lint nhắc thiếu con số / thiếu so sánh).
 - `"karaoke": {"srt": "audio/vo.srt"}` (VoiceStudio) hoặc `{"script": "...", "start": 0.3, "end": 95}` hoặc `{"lines": [...]}`;
   `"words": 3`, `"y": 0.655`, `"max_w": 760`, `"style": {...}` (mặc định Be Vietnam Pro Black 62, trắng viền đen, chữ đang đọc #FFE600).
+
+## Chống rung, bố cục, SFX chuyên (mới)
+```jsonc
+{
+ "stabilize": "auto",          // mặc định: tự đo, chỉ chống rung clip rung > 1,2%; false = tắt cả video
+ "layout": "auto",             // caption tự đặt ở khoảng trống 1/3 trên, cùng độ cao cả video; "fixed" = y của preset
+ "auto_food_sfx": "auto",      // tự gắn foley theo chữ/món (false = tắt)
+ "sfx_style": "pro",           // lọc mật độ + ưu tiên + biến thể; "manual" = giữ nguyên mọi âm
+ "sfx_theme": null,            // null = theo preset (preset cute -> âm cute) | "cute" | "normal"
+ "clips": [
+   {"src": "rung.mp4", "stabilize": "tripod"},   // "light" | "normal" | "smooth" (đi bộ/lia) | "tripod" (cảnh đứng yên bị rung tay) | false
+   {"src": "lau.mp4", "tags": "lẩu sôi"},          // tags/action giúp tự chọn foley (boil)
+   {"src": "x.mp4", "food_sfx": false}             // clip này không gắn foley tự động
+ ]
+}
+```
+Clip có `meme_fx: "shake"` không bao giờ bị chống rung. Kết quả chống rung (rung %, chế độ) và danh sách SFX cuối cùng đều ghi trong manifest.

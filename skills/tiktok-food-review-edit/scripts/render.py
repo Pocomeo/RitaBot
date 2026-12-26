@@ -18,7 +18,7 @@ What it does (each step mirrors what the reference creators do in CapCut):
 Plan format: see references/plan-schema.md.  Requires ffmpeg + Pillow;
 librosa (optional) for automatic beat detection.
 """
-import argparse, json, math, os, shutil, subprocess, sys, tempfile
+import argparse, json, math, os, re, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.dirname(HERE)
@@ -291,6 +291,19 @@ def make_segment(c, i, plan, tmpdir, crf=16):
     speed = float(c.get("speed", 1.0))
     src_in = float(c.get("in", 0))
     need = dur * speed
+    if not info["is_image"] and not c.get("_no_stab"):
+        # chống rung (stabilize.py): đo rung tay, chỉ xử lý khi cần; bản đã chống rung được cache
+        import stabilize
+        try:
+            s_src, s_in, s_info = stabilize.for_clip(c, plan, need, pre=(HDR_TONEMAP + ",") if info.get("hdr") else "")
+        except Exception as e:  # noqa: BLE001 - never block a render because of stabilisation
+            print(f"  ! chống rung lỗi ở clip {i}: {e} -> dùng bản gốc")
+            s_src, s_in, s_info = src, src_in, None
+        c["_stab"] = s_info
+        if s_info and s_info.get("stabilized"):
+            print(f"  chống rung clip {i} ({os.path.basename(src)}): rung {s_info.get('jitter', '?')}% -> chế độ {s_info['mode']}")
+            src, src_in = s_src, s_in
+            info = probe(src)
     gname = c.get("grade") or plan.get("grade", "appetite_warm")
     grade = GRADES.get(gname, gname)  # preset name, or a raw ffmpeg filter chain
     exp = float(c.get("exposure", 0))
@@ -472,9 +485,68 @@ def place_card(img, t, role, y_def, info, k, tmpdir, start, end, x_def=0.5):
             "text": t.get("text") or " / ".join(p_.get("text") or " ".join(q["text"] for q in p_["row"]) for p_ in t.get("block", []))}
 
 
+CAPTION_ROLES = {"caption", "dish_desc", "minus", "tip", "price", "question", "cta", "pov", "note"}
+
+
+def _clip_frame(c, w=270, h=480):
+    """mid frame of a clip, cover-cropped to 9:16 like the render (grey + saturation), or None"""
+    import numpy as np
+    if c.get("meme") or c.get("layout") or not c.get("src") or not os.path.exists(c["src"]):
+        return None
+    info = probe(c["src"])
+    if info["is_image"]:
+        t = 0
+    else:
+        t = float(c.get("in", 0)) + c["_dur"] * float(c.get("speed", 1.0)) / 2
+    fx, fy = c.get("focus", [0.5, 0.5])
+    vf = (f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}:(iw-{w})*{fx}:(ih-{h})*{fy},format=rgb24")
+    raw = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-ss", f"{t}", "-i", c["src"], "-frames:v", "1",
+                          "-vf", vf, "-f", "rawvideo", "-"], capture_output=True).stdout
+    if len(raw) < w * h * 3:
+        return None
+    return np.frombuffer(raw[: w * h * 3], np.uint8).reshape(h, w, 3).astype(np.float32)
+
+
+def quiet_anchors(plan):
+    """bố cục kiểu video mẫu: caption ở 1/3 trên, nằm trên KHOẢNG TRỐNG phía trên món, cùng 1 độ cao cả video.
+    -> (global_y, {clip_index: y}) ; đo độ 'bận' (cạnh + độ bão hoà màu = món ăn) của từng dải ngang."""
+    import numpy as np
+    cand = [round(0.13 + 0.02 * i, 2) for i in range(14)]          # 0.13 … 0.39
+    per = {}
+    for k, c in enumerate(plan["clips"]):
+        a = _clip_frame(c)
+        if a is None:
+            continue
+        g = a.mean(2)
+        e = np.abs(np.diff(g, axis=0))[:, :-1] + np.abs(np.diff(g, axis=1))[:-1, :]
+        sat = (a.max(2) - a.min(2))[:-1, :-1] / 255.0
+        busy = e * (0.6 + sat)                                     # food = textured + saturated
+        H, W = busy.shape
+        mid = busy[:, int(W * 0.1):int(W * 0.9)]
+        per[k] = [float(mid[int((y - 0.045) * H):int((y + 0.045) * H)].mean()) for y in cand]
+    if not per:
+        return None, {}
+    norm = {k: np.array(v) / (np.mean(v) + 1e-6) for k, v in per.items()}
+    prior = np.array([abs(y - 0.23) for y in cand]) * 1.2              # mẫu thật: trung vị caption y ≈ 0.24
+    tot = np.mean(list(norm.values()), axis=0) + prior
+    gi = int(np.argmin(tot))
+    out = {}
+    for k, v in norm.items():
+        if v[gi] > 1.5 * v.min() + 0.25:                              # this shot is busy at the anchor: nearest quiet band
+            near = [i for i in range(len(cand)) if abs(cand[i] - cand[gi]) <= 0.1]
+            out[k] = cand[min(near, key=lambda i: v[i] + prior[i])]
+    return cand[gi], out
+
+
 def build_cards(plan, styles, tmpdir, total):
     preset = plan.get("style", "review_bold")
     cards = []
+    auto_layout = plan.get("layout", "auto") == "auto" and not str(preset).startswith("spa_")
+    g_y, per_clip = quiet_anchors(plan) if auto_layout else (None, {})
+    if g_y is not None:
+        plan["_layout"] = {"caption_y": g_y, "moved": per_clip}
+        print(f"  bố cục: caption đặt ở y={g_y} (khoảng trống phía trên món); "
+              f"{len(per_clip)} cảnh bận ở độ cao đó -> dời nhẹ")
     texts = list(plan.get("texts", []))
     if plan.get("watermark"):
         texts.append({"role": "watermark", "text": plan["watermark"], "start": 0, "end": total, "anim": "none"})
@@ -487,6 +559,10 @@ def build_cards(plan, styles, tmpdir, total):
             continue
         sp = t.get("style", preset)
         img, role, y_def, info = make_card(t, sp, styles)
+        if g_y is not None and "block" not in t and role in CAPTION_ROLES and "y" not in t \
+                and not (t.get("override") or {}).get("y"):
+            ci = max([i for i, c_ in enumerate(plan["clips"]) if c_["_start"] <= start + 0.01] or [0])
+            y_def = per_clip.get(ci, g_y)
         c = place_card(img, t, role, y_def, info, k, tmpdir, start, end)
         c["k"], c["sp"] = k, sp
         first_role = (t["block"][0].get("role") or t["block"][0]["row"][0]["role"]) if "block" in t else t.get("role")
@@ -701,7 +777,7 @@ def auto_sfx(plan, cards):
                    {"name": "boom", "at": st + 0.12, "gain_db": -15}]
             title_done = True
         elif r == "end_title":
-            ev.append({"name": "ding", "at": st, "gain_db": -13})
+            ev.append({"name": "ding", "at": st, "gain_db": -13, "_prio": 3})
         elif r == "watermark":
             continue
         elif r == "decor":
@@ -778,6 +854,100 @@ def food_and_intro_sfx(plan):
             off = off[k] if isinstance(off, list) else off + k * 0.4
             ev.append({"name": name, "at": c["_start"] + off, "gain_db": c.get("food_sfx_gain_db", sfx_gain(name, -6))})
     return ev
+
+
+# ---------------------------------------------------------------- pro SFX pass
+MEME_SFX = {"vine_boom", "record_scratch", "sad_trombone", "bonk", "airhorn", "dun_dun_dun", "slide_down", "slide_up",
+            "crickets", "drumroll", "tada"}
+UI_SFX = {"pop", "boing", "tick", "ding", "kaching", "sparkle", "click", "cute_pop", "boing_cute", "ting", "bell_cute"}
+CUTE_PRESETS = {"cute_hand", "C_cute_arc", "pastel_pop", "sparkle_float", "I_doodle", "D_vibe_hand"}
+CUTE_MAP = {"pop": "cute_pop", "boing": "boing_cute", "ding": "bell_cute", "sparkle": "twinkle", "whoosh": "pew_tiny",
+            "swoosh_s": "bubble_trail", "boom": "heart_pop", "kaching": "bell_cute", "tick": "ting"}
+
+
+def auto_food_foley(plan, cards):
+    """chọn foley theo chữ đang hiện trên clip + tên file/tags của clip (make_foley.FOLEY keywords).
+    Kiểu dân chuyên: chỉ cảnh có động tác thật (rót, rưới, bẻ, xèo, sôi), không quá 1 âm / 2 clip."""
+    mode = plan.get("auto_food_sfx", "auto")
+    if not mode or str(plan.get("style", "")).startswith("spa_"):
+        return []
+    import make_foley
+    rules = [(n, re.compile(r"(?<!\w)(" + kw + r")(?!\w)", re.I)) for n, (_f, _c, _g, _u, kw) in make_foley.FOLEY.items() if kw]
+    ev, last_k, count = [], -9, {}
+    skip_roles = {"watermark", "kicker", "title", "subtitle", "end_title", "end_line", "decor"}
+    for k, c in enumerate(plan["clips"]):
+        if k == 0 or c.get("food_sfx") or c.get("meme") or c.get("food_sfx") is False or k - last_k < 2:
+            continue
+        a0, a1 = c["_start"] + 0.15, c["_start"] + c["_dur"] - 0.15
+        on = " ".join(x["text"] for x in cards if x["role"] not in skip_roles and x["start"] < a1 and x["end"] > a0)
+        hint = " ".join(str(c.get(f, "")) for f in ("tags", "action")) + " " + os.path.basename(c.get("src", "")).replace("_", " ")
+        for n, rx in sorted(rules, key=lambda r: count.get(r[0], 0)):   # prefer a sound not used yet
+            if count.get(n, 0) >= 2:
+                continue
+            if rx.search(hint) or rx.search(on):
+                count[n] = count.get(n, 0) + 1
+                ev.append({"name": n, "at": c["_start"] + float(c.get("food_sfx_at", 0.12)), "_prio": 3, "_auto": True})
+                last_k = k
+                break
+    return ev
+
+
+def pro_sfx(plan, events):
+    """lớp SFX kiểu edit chuyên nghiệp (đo từ 14 video mẫu + quy tắc dựng):
+    - tầng ưu tiên: lệnh sfx trong plan (4) > meme / foley món / hook (3) > chuyển đoạn (2) > âm UI pop/ting (1)
+    - mật độ: âm UI cách nhau >= 2.2 s, mọi âm cách nhau >= 0.35 s, trung bình <= 1 âm / 1.4 s
+    - meme: 4 s quanh âm meme không có âm UI (để meme 'đắt'), 2 âm meme cách nhau >= 6 s
+    - preset cute -> bộ âm cute; mỗi lần dùng xoay biến thể (~2, ~3) + lệch cao độ ±4% cho tự nhiên"""
+    if plan.get("sfx_style", "pro") != "pro":
+        return events
+    import random
+    import sfx_lib
+    rng = random.Random(str(plan.get("_variant") or plan.get("output", "")))
+    cute = plan.get("sfx_theme") == "cute" or (plan.get("sfx_theme") is None and plan.get("style") in CUTE_PRESETS)
+    out = []
+    for e in events:
+        e = dict(e)
+        n = e.get("name")
+        if "_prio" not in e:
+            e["_prio"] = 4 if e.get("_explicit") else (3 if (n in MEME_SFX or e["at"] < 1.0 or n not in UI_SFX | {"swoosh_s", "whoosh", "boom"})
+                                                      else (2 if n in ("swoosh_s", "whoosh", "boom", "ding") else 1))
+        e.setdefault("at", 0.0)
+        if cute and n in CUTE_MAP and not e.get("_explicit"):
+            e["name"] = CUTE_MAP[n]
+        out.append(e)
+    out.sort(key=lambda e: (-e["_prio"], e["at"]))
+    kept = []
+    # meme video clips carry their own sound: keep UI sounds and other memes away from them
+    memes = [c["_start"] for c in plan.get("clips", []) if c.get("meme")]
+    total = plan.get("_total", 60)
+    for e in out:
+        at, pr = e["at"], e["_prio"]
+        if pr < 4:
+            if at >= 1.0 and any(abs(at - k["at"]) < 0.35 for k in kept):   # hook combo (whoosh + boom) is allowed
+                continue
+            if any(k.get("name") == e.get("name") and abs(at - k["at"]) < 0.6 for k in kept):
+                continue
+            if e.get("name") in MEME_SFX:
+                if any(abs(at - m) < 6 for m in memes):
+                    continue
+                memes.append(at)
+            if pr == 1 and (any(abs(at - k["at"]) < 2.2 for k in kept if k["_prio"] == 1) or any(abs(at - m) < 4 for m in memes)):
+                continue
+            if pr <= 2 and len(kept) >= max(4, total / 1.4):
+                continue
+        kept.append(e)
+    used = {}
+    for e in kept:
+        base = e.get("name")
+        if not base or e.get("src"):
+            continue
+        k = used.get(base, 0); used[base] = k + 1
+        v = f"{base}~{k % 3 + 1}" if k % 3 else base
+        if sfx_lib.sfx_info(v):
+            e["name"] = v
+        if not e.get("_explicit"):
+            e["_rate"] = round(rng.uniform(0.96, 1.04), 3)
+    return sorted(kept, key=lambda e: e["at"])
 
 
 # ---------------------------------------------------------------- main
@@ -952,7 +1122,10 @@ def main():
             mix.append("[vo]")
         elif has_music:
             mix.append("[mus]")
-        events = auto_sfx(plan, cards) + food_and_intro_sfx(plan) + list(plan.get("sfx", []))
+        plan["_total"] = total
+        events = pro_sfx(plan, auto_sfx(plan, cards) + food_and_intro_sfx(plan) + auto_food_foley(plan, cards)
+                         + [dict(e, _explicit=True) for e in plan.get("sfx", [])])
+        plan["_sfx_events"] = [{k: e.get(k) for k in ("name", "src", "at", "gain_db", "_rate")} for e in events]
         for k, e in enumerate(events):
             p = sfx_path(e.get("src") or e["name"])
             if not p:
@@ -962,12 +1135,14 @@ def main():
             si = nin; nin += 1
             ms = max(0, int(at * 1000))
             g = e.get("gain_db", sfx_gain(e.get("src") or e["name"], -10))
-            fc.append(f"[{si}:a]aresample=48000,aformat=channel_layouts=stereo,volume={db(g)},"
+            rt = e.get("_rate")
+            pitch = f"asetrate={int(48000 * rt)},aresample=48000," if rt and abs(rt - 1) > 0.004 else ""
+            fc.append(f"[{si}:a]aresample=48000,{pitch}aformat=channel_layouts=stereo,volume={db(g)},"
                       f"adelay={ms}|{ms}[sx{k}]")
             mix.append(f"[sx{k}]")
         fc.append(f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0:dropout_transition=0,"
                   f"atrim=duration={total:.3f},loudnorm=I=-14:TP=-1.5:LRA=11,"
-                  f"aresample=192000,alimiter=limit=0.8:level=0,aresample=48000,afade=t=in:st=0:d=0.03[aout]")
+                  f"aresample=192000,alimiter=limit=0.7:level=0:attack=1:release=40,aresample=48000,afade=t=in:st=0:d=0.03[aout]")
         script = os.path.join(tmpdir, "graph.txt")
         with open(script, "w", encoding="utf-8") as f:
             f.write(";\n".join(fc))
@@ -1007,10 +1182,10 @@ def main():
 def write_manifest(plan, cards, total, out):
     man = {"duration": total, "style": plan.get("style"), "grade": plan.get("grade"),
            "cuts": [c["_start"] for c in plan["clips"]],
-           "clips": [{k: c.get(k) for k in ("src", "in", "speed", "focus", "_start", "_dur", "layout", "meme", "meme_fx")}
+           "clips": [{k: c.get(k) for k in ("src", "in", "speed", "focus", "_start", "_dur", "layout", "meme", "meme_fx", "_stab")}
                      for c in plan["clips"]],
            "grade_ok_none": plan.get("grade_ok_none", False),
-           "variant": plan.get("_variant"), "voice": plan.get("voice", "reviewer"),
+           "variant": plan.get("_variant"), "voice": plan.get("voice", "reviewer"), "sfx": plan.get("_sfx_events"),
            "texts": [{**{k: c.get(k) for k in ("start", "end", "cx", "cy", "w", "h", "role", "text", "anim", "box", "autofix")}}
                      for c in cards]}
     with open(out + ".manifest.json", "w", encoding="utf-8") as f:

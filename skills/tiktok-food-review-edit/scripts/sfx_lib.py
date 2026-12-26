@@ -40,6 +40,14 @@ def catalog():
             items[k] = {"name": k, "cat": "tổng hợp", "source": "synth", "file": os.path.join(SYNTH, k + ".wav"), "gain_db": -12}
     except Exception:
         pass
+    try:
+        from make_foley import FOLEY, variant_names
+        for k, (_fn, cat, g, use, kw) in FOLEY.items():
+            for vn in variant_names(k):
+                items[vn] = {"name": vn, "cat": cat, "source": "foley", "file": os.path.join(SYNTH, vn + ".wav"),
+                             "gain_db": g, "use": use if vn == k else f"biến thể của {k}", "tags": kw}
+    except Exception:
+        pass
     for m in _load(os.path.join(BUNDLED, "catalog.json")):
         m["file"] = os.path.join(BUNDLED, m["name"] + ".wav"); m["source"] = "bundled"; items[m["name"]] = m
     for m in _load(os.path.join(USER_LIB, "library.json")):
@@ -58,6 +66,9 @@ def resolve(name):
     it = catalog().get(name)
     if not it:
         return None
+    if it["source"] == "foley" and not os.path.exists(it["file"]):
+        subprocess.run([sys.executable, os.path.join(HERE, "make_foley.py"), "--out", SYNTH], check=True,
+                       stdout=subprocess.DEVNULL)
     if it["source"] == "synth" and not os.path.exists(it["file"]):
         subprocess.run([sys.executable, os.path.join(HERE, "make_sfx.py"), "--out", SYNTH], check=True,
                        stdout=subprocess.DEVNULL)
@@ -84,6 +95,8 @@ def normalise(src, dst, start=None, end=None):
 
 def cmd_list(a):
     for m in sorted(catalog().values(), key=lambda m: (m["source"] != "bundled", m.get("cat", ""), m["name"])):
+        if "~" in m["name"]:
+            continue
         if a.cat and a.cat not in m.get("cat", ""):
             continue
         print(f"{m['name']:20} {m['source']:8} {m.get('cat', ''):10} {m.get('dur', 0) or 0:4.1f}s gain {m.get('gain_db', -10):>4}  {m.get('use', '')}")

@@ -169,6 +169,14 @@ def lint(plan, styles, cards, clips_info=None):
                 F(f"role '{role}' không có trong preset '{sp}'")
                 continue
             st = textcard.style_for(styles, sp, role, ov)
+            # bố cục cân: 2 dòng lệch quá xa nhau (mẫu thật: dòng 2 / dòng 1 = 0.5–1.45, 60% dòng 2 ngắn hơn)
+            plain_lines = [re.sub(r"[{}]|:[a-z_0-9]+:", "", x).strip() for x in txt.split("\n")]
+            if role in ("caption", "dish_desc", "minus", "tip", "price", "pov", "subtitle") and len(plain_lines) == 2 \
+                    and sum(map(len, plain_lines)) > 24 and min(map(len, plain_lines)) > 0:
+                rt = len(plain_lines[1]) / len(plain_lines[0])
+                if rt < 0.35 or rt > 2.2:
+                    Wn(f"2 dòng lệch nhau ({len(plain_lines[0])} / {len(plain_lines[1])} ký tự): '{txt[:40]}' -> ngắt lại "
+                       f"theo cụm nghĩa cho 2 dòng gần bằng nhau, dòng 2 bằng hoặc ngắn hơn (layout.md §3)")
             path, note = textcard.resolve_font(st)
             if note and not st.get("fallback"):
                 F(f"lỗi font: {note} ('{txt[:30]}') - chạy setup_fonts.py hoặc đổi font")

@@ -30,12 +30,15 @@ và **không bao giờ gửi video lỗi**: render.py tự chặn lỗi trước
 | `batch.py plans/*.json` | làm hàng loạt: kiểm trùng lặp giữa các video, render, bảng bàn giao đánh số |
 | `meme_lib.py list / search / add / import-folder / card / sheet` | thư viện meme (24 thẻ tự tạo + meme team sưu tầm) |
 | `sfx_lib.py list / search / split / add / preview` | SFX: 11 âm thật đang trend cho đồ ăn (âm mở đầu trend, cắn giòn, nhai, húp mì, hút ống hút, chiên, xé gói snack) + thư viện team + tách SFX từ video sếp gửi |
+| `make_foley.py --list` | **33 âm đồ ăn + cute mới** (lẩu sôi, rưới sốt, xèo vỉ, đảo chảo, mở xửng, dao thớt, bẻ càng cua, đập trứng, rót trà, đá vào ly, soda, khui lon, khuấy cà phê, uống ực · chít chít, hộp nhạc, xylophone, bật tim, chuông nhỏ, rung rinh flan, kéo phô mai…), mỗi âm 3 biến thể; render tự chọn theo chữ/món |
+| `stabilize.py score clip.mp4` / `folder footage/` | **chống rung chuyên nghiệp**: đo rung (bỏ qua chuyển động của tay/món), clip rung tự chống 2 lượt vidstab (chế độ light/normal/smooth/tripod), không viền đen, cache lại |
 | `make_sfx.py` | 23 SFX tự tổng hợp (pop, whoosh, ding, kaching, vine boom, record scratch, kèn buồn, bonk, airhorn, dế…) |
 
 ## Quy trình bắt buộc
 1. **Brief**: đọc memory khách (địa chỉ, giờ, món, từ cấm). Hỏi gộp 1 lần: thiếu gì + **1 điểm trừ thật của quán**
    (chờ món giờ cao điểm, ship lâu, mưa chỉ ngồi trong…). Không có thì hỏi, không bịa.
-2. **Xem footage**: `analyze_clips.py`, mở từng `*_sheet.jpg`. Ghi: nội dung, khoảnh khắc đắt (rưới, kéo phô mai,
+2. **Xem footage**: `analyze_clips.py` + `stabilize.py folder footage/` (clip nào rung, chế độ gợi ý; render tự chống rung
+   clip rung > 1,2% — `"stabilize": "auto"` mặc định, ép `"tripod"`/`"smooth"`/`false` theo clip), mở từng `*_sheet.jpg`. Ghi: nội dung, khoảnh khắc đắt (rưới, kéo phô mai,
    gắp, cắn, khói), chỗ có chữ/biển/số điện thoại, mặt người.
 3. **Chọn preset + grade** (bảng §Preset). Làm nhiều video: mỗi video preset khác, footage không lặp, mở/kết khác nhau.
    Xác định mô hình quán -> `lang_lib.py suggest "<mô tả quán>"` chọn 1–2 câu ngoại ngữ (nếu quán nước ngoài).
@@ -47,12 +50,14 @@ và **không bao giờ gửi video lỗi**: render.py tự chặn lỗi trước
    kể như nhắn cho bạn, mỗi câu 1 chi tiết thật (vị, con số, so sánh, người thật), 1 ý chê nhẹ có mẹo.
    Không văn AI (hành trình, khám phá, hòa quyện, tinh tế, đánh thức vị giác…), không câu rỗng, không từ nối văn viết.
    Chấm bằng `copy_check.py` trước khi dựng; đọc to từng câu, nghe như đọc bản tin là viết lại.
-5. **Bố cục chữ** theo 10 bố cục ở `references/style-bible.md` §7 (nhãn món cố định + bình luận đổi; chữ dưới mặt;
+5. **Bố cục chữ** — đọc `references/layout.md`: món ở 2/3 dưới, caption ở 1/3 trên trong khoảng trống trên món, cùng 1 độ cao
+   cả video (render tự đo và đặt, `"layout": "auto"`), căn giữa, 2 dòng cân (dòng 2 ≤ dòng 1). Rồi chọn theo 10 bố cục ở `references/style-bible.md` §7 (nhãn món cố định + bình luận đổi; chữ dưới mặt;
    nhãn uốn theo vành bát; nhãn nghiêng theo khay; câu kể chia nhiều cảnh; chia đôi màn hình có dải đen chứa chữ
    `split_band`; bookend mở/kết cùng cảnh bước vào quán; nhãn món 2 tầng `:dot: TÊN :dot:`; chữ gõ từng ký tự `"anim": "type"`;
    câu hỏi lựa chọn A hay B; cảnh hoá đơn; chữ chuyển động nhẹ liên tục `"idle": ["float","breathe"]` + sao nhấp nháy `"decor": "sparkles"`…).
-6. **Meme** theo `references/meme-catalog.md`: tối đa 1 meme/10 s, không ở hook/end card, chê nhẹ đi kèm
-   `diem_tru_nho`/`khoan_da`/`freeze_zoom` rất hợp.
+6. **Meme + SFX** theo `references/meme-catalog.md` và `references/sfx-catalog.md` §6–7: tối đa 1 meme/10 s, không ở hook/end card,
+   chê nhẹ đi kèm `diem_tru_nho`/`khoan_da`/`freeze_zoom` rất hợp. SFX kiểu dân chuyên: âm chỉ ở khoảnh khắc có nghĩa
+   (hook, động tác thật của món, meme, kết), không phải cảnh nào cũng pop; render tự lọc mật độ, xoay biến thể, đổi sang bộ âm cute với preset cute.
 7. **plan.json** từ `assets/templates/` (review_bold, vlog_diary_vo, thuyet_minh, cute_hand, cafe_chill, story_dark, spa_soft). Chữ bám cảnh bằng
    `"c3"`/`"c5e"`, clip đo bằng `beats`. Schema: `references/plan-schema.md`.
 8. `render.py --preview` -> xem ảnh -> sửa. Rồi `render.py` (tự lint + QC). Sửa hết `[FAIL]`, xử lý `[WARN]`.
@@ -146,7 +151,7 @@ câu sáo rỗng kiểu quảng cáo · khen tuyệt đối không có ý chê n
 chuyển cảnh xoay/lật · màu cam lè, da đỏ, phô mai cháy sáng · chữ dưới y 1450 hoặc sát cột nút phải · tự convert HDR trước.
 
 ## Tài liệu
-`references/text-corpus.md` (CHỮ THẬT 14 video mẫu + khuôn câu — đọc trước khi viết) · `references/style-bible.md` (10 video mẫu + 10 bố cục chữ–món–người) · `references/caption-copywriting.md` ·
+`references/text-corpus.md` (CHỮ THẬT 14 video mẫu + khuôn câu — đọc trước khi viết) · `references/layout.md` (bố cục cân đối đo từ video top) · `references/style-bible.md` (10 video mẫu + 10 bố cục chữ–món–người) · `references/caption-copywriting.md` ·
 `references/voice-script-writing.md` · `references/qc-checklist.md` · `references/multilang.md` · `references/cute-chars.md` · `references/sfx-catalog.md` · `references/meme-catalog.md` · `references/spa.md` · `references/plan-schema.md`.
 
 - Emoji màu (😋✨📍…) tự được đổi sang kaomoji/biểu tượng vẽ để không lỗi ô vuông.
