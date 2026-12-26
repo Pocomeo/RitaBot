@@ -103,6 +103,8 @@ def _cam_shift(a, b, gy=3, gx=2):
 
 def score(src, start=0.0, dur=None):
     """-> dict(jitter %w, pan %w/s, mode suggestion)"""
+    if not os.path.isfile(src):
+        raise FileNotFoundError(f"không thấy file: {src}")
     if dur is None:
         out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src],
                              capture_output=True, text=True).stdout.strip()
@@ -219,4 +221,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except FileNotFoundError as e:
+        sys.exit(f"Lỗi: {e}")
