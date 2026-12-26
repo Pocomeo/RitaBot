@@ -1,0 +1,180 @@
+{
+ "output": "spa_review.mp4",
+ "style": "spa_soft",
+ "grade": "spa_soft",
+ "grade_strength": 0.85,
+ "beat_sync": true,
+ "account": "business",
+ "_note": "House rule: no background music in the export (user adds the sound in TikTok). music.src is only used for the beat grid.",
+ "music": {
+  "src": "audio/music.mp3",
+  "start": 0,
+  "mix": false
+ },
+ "clip_audio_db": -8,
+ "auto_sfx": "light",
+ "watermark": "@cyhub.spa",
+ "clips": [
+  {
+   "src": "footage/hero_massage_hands.mp4",
+   "in": 0.0,
+   "beats": 4
+  },
+  {
+   "src": "footage/hero_steam.mp4",
+   "in": 0.0,
+   "beats": 3
+  },
+  {
+   "src": "footage/space_reception.mp4",
+   "in": 0.0,
+   "beats": 3,
+   "section": true
+  },
+  {
+   "src": "footage/space_room.mp4",
+   "in": 0.0,
+   "beats": 3
+  },
+  {
+   "src": "footage/step1_cleanse.mp4",
+   "in": 0.0,
+   "beats": 4,
+   "section": true
+  },
+  {
+   "src": "footage/step2_massage.mp4",
+   "in": 0.0,
+   "beats": 4
+  },
+  {
+   "src": "footage/step3_hairwash.mp4",
+   "in": 0.0,
+   "beats": 4,
+   "section": true
+  },
+  {
+   "src": "footage/relax_face.mp4",
+   "in": 0.0,
+   "beats": 4,
+   "meme_fx": "freeze_zoom"
+  },
+  {
+   "src": "footage/result_mirror.mp4",
+   "in": 0.0,
+   "beats": 4,
+   "section": true
+  },
+  {
+   "src": "footage/tea_after.mp4",
+   "in": 0.0,
+   "beats": 3
+  },
+  {
+   "src": "footage/storefront.mp4",
+   "in": 0.0,
+   "beats": 5,
+   "fade_out": true
+  }
+ ],
+ "sfx": [
+  {
+   "name": "sparkle",
+   "at": "c8",
+   "gain_db": -14
+  }
+ ],
+ "texts": [
+  {
+   "block": [
+    {
+     "role": "kicker",
+     "text": "gội đầu dưỡng sinh"
+    },
+    {
+     "role": "title",
+     "text": "Tên Spa"
+    },
+    {
+     "role": "subtitle",
+     "text": "90 phút thả lỏng giữa trung tâm Quận 3"
+    }
+   ],
+   "start": 0,
+   "end": "c1e",
+   "y": 0.3
+  },
+  {
+   "role": "caption",
+   "text": "Phòng thơm mùi sả,\nnhạc nhỏ nhỏ dễ chịu",
+   "start": "c2",
+   "end": "c3e"
+  },
+  {
+   "role": "dish",
+   "text": "Bước 1 · Làm sạch",
+   "start": "c4",
+   "end": "c4e"
+  },
+  {
+   "role": "dish_desc",
+   "text": "nước ấm vừa, {không bị rát}",
+   "start": "c4",
+   "end": "c4e"
+  },
+  {
+   "role": "dish",
+   "text": "Bước 2 · Massage",
+   "start": "c5",
+   "end": "c5e"
+  },
+  {
+   "role": "dish_desc",
+   "text": "cổ vai gáy {lực vừa tay}, mỏi mấy cũng tan",
+   "start": "c5",
+   "end": "c5e"
+  },
+  {
+   "role": "dish",
+   "text": "Bước 3 · Gội & hấp",
+   "start": "c6",
+   "end": "c6e"
+  },
+  {
+   "role": "dish_desc",
+   "text": "tới đây là tui {ngủ quên} luôn",
+   "start": "c6",
+   "end": "c7e"
+  },
+  {
+   "meme": "thu_gian_max",
+   "start": "c7+0.4"
+  },
+  {
+   "role": "caption",
+   "text": "Về nhà tóc mềm,\nngủ một giấc tới sáng",
+   "start": "c8",
+   "end": "c8e"
+  },
+  {
+   "role": "minus",
+   "text": "Cuối tuần {kín lịch},\nnhớ giữ chỗ trước 1–2 ngày",
+   "start": "c9",
+   "end": "c9e"
+  },
+  {
+   "block": [
+    {
+     "role": "end_title",
+     "text": "Tên Spa"
+    },
+    {
+     "role": "end_line",
+     "text": ":pin: Số nhà, Đường, Quận 3\n:clock: 9h - 21h"
+    }
+   ],
+   "start": "c10",
+   "end": "end"
+  }
+ ]
+}

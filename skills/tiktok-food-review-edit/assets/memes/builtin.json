@@ -1,0 +1,334 @@
+[
+ {
+  "id": "vai_phut_sau",
+  "title": "VÀI PHÚT SAU...",
+  "file": "vai_phut_sau.mp4",
+  "tags": [
+   "chuyển cảnh",
+   "thời gian"
+  ],
+  "use": "nhảy từ lúc gọi món sang lúc món ra / ăn xong",
+  "green": true,
+  "dur": 1.6,
+  "sfx": "swoosh_s",
+  "license": "tự tạo - dùng thoải mái, kể cả tài khoản doanh nghiệp"
+ },
+ {
+  "id": "mot_tieng_sau",
+  "title": "MỘT TIẾNG SAU...",
+  "file": "mot_tieng_sau.mp4",
+  "tags": [
+   "chuyển cảnh",
+   "thời gian"
+  ],
+  "use": "ăn no / ngồi lâu / chờ món (điểm trừ nhẹ)",
+  "green": true,
+  "dur": 1.6,
+  "sfx": "swoosh_s",
+  "license": "tự tạo - dùng thoải mái, kể cả tài khoản doanh nghiệp"
+ },
+ {
+  "id": "doi_xiu",
+  "title": "ĐỢI XÍU...",
+  "file": "doi_xiu.mp4",
+  "tags": [
+   "hồi hộp"
+  ],
+  "use": "trước khi mở nắp, cắt bánh, kéo phô mai",
+  "green": true,
+  "dur": 1.7,
+  "sfx": "drumroll",
+  "license": "tự tạo - dùng thoải mái, kể cả tài khoản doanh nghiệp"
+ },
+ {
+  "id": "ua_alo",
+  "title": "ỦA ALO?",
+  "file": "ua_alo.mp4",
+  "tags": [
+   "bất ngờ",
+   "hài"
+  ],
+  "use": "món to bất ngờ, giá rẻ bất ngờ, phần ăn quá nhiều",
+  "green": true,
+  "dur": 1.3,
+  "sfx": "boing",
+  "license": "tự tạo - dùng thoải mái, kể cả tài khoản doanh nghiệp"
+ },
+ {
+  "id": "thoi_xong",
+  "title": "THÔI XONG",
+  "file": "thoi_xong.mp4",
+  "tags": [
+   "hài",
+   "thất bại"
+  ],
+  "use": "lỡ ăn hết, no căng, quên chụp hình",
+  "green": true,
+  "dur": 2.0,
+  "sfx": "sad_trombone",
+  "license": "tự tạo - dùng thoải mái, kể cả tài khoản doanh nghiệp"
+ },
+ {
+  "id": "het_cuu",
+  "title": "HẾT CỨU",
+  "file": "het_cuu.mp4",
+  "tags": [
+   "khen",
+   "ngon"
+  ],
+  "use": "ngon tới mức 'hết cứu', nghiện",
+  "green": true,
+  "dur": 1.4,
+  "sfx": "vine_boom",
+  "license": "tự tạo - dùng thoải mái, kể cả tài khoản doanh nghiệp"
+ },
+ {
+  "id": "choi_oi",
+  "title": "CHỜI ƠI!!!",
+  "file": "choi_oi.mp4",
+  "tags": [
+   "khen",
+   "ngon",
+   "bất ngờ"
+  ],
+  "use": "cắn miếng đầu, money shot",
+  "green": true,
+  "dur": 1.4,
+  "sfx": "airhorn",
+  "license": "tự tạo - dùng thoải mái, kể cả tài khoản doanh nghiệp"
+ },
+ {
+  "id": "plot_twist",
+  "title": "PLOT TWIST",
+  "file": "plot_twist.mp4",
+  "tags": [
+   "bất ngờ"
+  ],
+  "use": "món nhìn bình thường nhưng ngon, quán nhỏ mà xịn",
+  "green": true,
+  "dur": 2.0,
+  "sfx": "dun_dun_dun",
+  "license": "tự tạo - dùng thoải mái, kể cả tài khoản doanh nghiệp"
+ },
+ {
+  "id": "muoi_tren_muoi",
+  "title": "10/10 KHÔNG CÓ NHƯNG",
+  "file": "muoi_tren_muoi.mp4",
+  "tags": [
+   "khen",
+   "chấm điểm"
+  ],
+  "use": "chốt món ngon nhất",
+  "green": true,
+  "dur": 1.5,
+  "sfx": "tada",
+  "license": "tự tạo - dùng thoải mái, kể cả tài khoản doanh nghiệp"
+ },
+ {
+  "id": "diem_tru_nho",
+  "title": "ĐIỂM TRỪ NHỎ",
+  "file": "diem_tru_nho.mp4",
+  "tags": [
+   "chê nhẹ",
+   "khách quan"
+  ],
+  "use": "mở ý chê: chờ lâu, chỗ ngồi chật, mưa...",
+  "green": true,
+  "dur": 1.4,
+  "sfx": "bonk",
+  "license": "tự tạo - dùng thoải mái, kể cả tài khoản doanh nghiệp"
+ },
+ {
+  "id": "su_that_la",
+  "title": "SỰ THẬT LÀ...",
+  "file": "su_that_la.mp4",
+  "tags": [
+   "bất ngờ",
+   "khách quan"
+  ],
+  "use": "lật kỳ vọng: 'tưởng mắc nhưng...'",
+  "green": true,
+  "dur": 1.6,
+  "sfx": "record_scratch",
+  "license": "tự tạo - dùng thoải mái, kể cả tài khoản doanh nghiệp"
+ },
+ {
+  "id": "loading",
+  "title": "ĐANG TẢI ĐỘ NO...",
+  "file": "loading.mp4",
+  "tags": [
+   "hài",
+   "no"
+  ],
+  "use": "ăn tới món thứ N",
+  "green": true,
+  "dur": 1.6,
+  "sfx": "tick",
+  "license": "tự tạo - dùng thoải mái, kể cả tài khoản doanh nghiệp"
+ },
+ {
+  "id": "bum",
+  "title": "BÙM!",
+  "file": "bum.mp4",
+  "tags": [
+   "nhấn mạnh"
+  ],
+  "use": "món ra bàn, mở nắp lẩu",
+  "green": true,
+  "dur": 1.1,
+  "sfx": "vine_boom",
+  "license": "tự tạo - dùng thoải mái, kể cả tài khoản doanh nghiệp"
+ },
+ {
+  "id": "bat_ngo_chua",
+  "title": "BẤT NGỜ CHƯA",
+  "file": "bat_ngo_chua.mp4",
+  "tags": [
+   "bất ngờ"
+  ],
+  "use": "lộ giá, lộ phần ăn khổng lồ",
+  "green": true,
+  "dur": 1.8,
+  "sfx": "dun_dun_dun",
+  "license": "tự tạo - dùng thoải mái, kể cả tài khoản doanh nghiệp"
+ },
+ {
+  "id": "quen_quay",
+  "title": "ĂN XONG MỚI NHỚ CHƯA QUAY",
+  "file": "quen_quay.mp4",
+  "tags": [
+   "hài"
+  ],
+  "use": "cảnh dĩa trống / ăn sạch",
+  "green": true,
+  "dur": 2.2,
+  "sfx": "crickets",
+  "license": "tự tạo - dùng thoải mái, kể cả tài khoản doanh nghiệp"
+ },
+ {
+  "id": "no_cang",
+  "title": "NO CĂNG BỤNG",
+  "file": "no_cang.mp4",
+  "tags": [
+   "hài",
+   "no"
+  ],
+  "use": "cuối bữa, ngả lưng",
+  "green": true,
+  "dur": 1.5,
+  "sfx": "slide_down",
+  "license": "tự tạo - dùng thoải mái, kể cả tài khoản doanh nghiệp"
+ },
+ {
+  "id": "mot_lat_sau",
+  "title": "MỘT LÁT SAU...",
+  "file": "mot_lat_sau.mp4",
+  "tags": [
+   "chuyển cảnh",
+   "thời gian"
+  ],
+  "use": "giữa 2 món",
+  "green": true,
+  "dur": 1.5,
+  "sfx": "swoosh_s",
+  "license": "tự tạo - dùng thoải mái, kể cả tài khoản doanh nghiệp"
+ },
+ {
+  "id": "ra_hat_de",
+  "title": "RÁ HẠT DẺ",
+  "file": "ra_hat_de.mp4",
+  "tags": [
+   "rá",
+   "bình dân"
+  ],
+  "use": "lộ rá mềm (chỉ khi sếp đưa rá)",
+  "green": true,
+  "dur": 1.4,
+  "sfx": "kaching",
+  "license": "tự tạo - dùng thoải mái, kể cả tài khoản doanh nghiệp"
+ },
+ {
+  "id": "ngon_xiu",
+  "title": "NGON XỈUUU",
+  "file": "ngon_xiu.mp4",
+  "tags": [
+   "khen",
+   "ngon"
+  ],
+  "use": "reaction cắn thử",
+  "green": true,
+  "dur": 1.3,
+  "sfx": "vine_boom",
+  "license": "tự tạo - dùng thoải mái, kể cả tài khoản doanh nghiệp"
+ },
+ {
+  "id": "khoan_da",
+  "title": "KHOAN ĐÃ...",
+  "file": "khoan_da.mp4",
+  "tags": [
+   "hồi hộp",
+   "khách quan"
+  ],
+  "use": "dừng lại để nói lưu ý / điểm trừ",
+  "green": true,
+  "dur": 1.5,
+  "sfx": "record_scratch",
+  "license": "tự tạo - dùng thoải mái, kể cả tài khoản doanh nghiệp"
+ },
+ {
+  "id": "nhan_vien_dinh",
+  "title": "NHÂN VIÊN DỄ THƯƠNG +1",
+  "file": "nhan_vien_dinh.mp4",
+  "tags": [
+   "khen",
+   "dịch vụ"
+  ],
+  "use": "nhân viên nướng giùm, tư vấn",
+  "green": true,
+  "dur": 1.4,
+  "sfx": "tada",
+  "license": "tự tạo - dùng thoải mái, kể cả tài khoản doanh nghiệp"
+ },
+ {
+  "id": "phai_quay_lai",
+  "title": "CHẮC CHẮN QUAY LẠI",
+  "file": "phai_quay_lai.mp4",
+  "tags": [
+   "chốt",
+   "cta"
+  ],
+  "use": "cuối video",
+  "green": true,
+  "dur": 1.5,
+  "sfx": "tada",
+  "license": "tự tạo - dùng thoải mái, kể cả tài khoản doanh nghiệp"
+ },
+ {
+  "id": "thu_gian_max",
+  "title": "THƯ GIÃN MAX ĐIỂM",
+  "file": "thu_gian_max.mp4",
+  "tags": [
+   "spa",
+   "khen"
+  ],
+  "use": "spa: lúc nằm massage, gội đầu",
+  "green": true,
+  "dur": 1.6,
+  "sfx": "sparkle",
+  "license": "tự tạo - dùng thoải mái, kể cả tài khoản doanh nghiệp"
+ },
+ {
+  "id": "da_cang_bong",
+  "title": "DA CĂNG BÓNG CHƯA NÈ",
+  "file": "da_cang_bong.mp4",
+  "tags": [
+   "spa",
+   "kết quả"
+  ],
+  "use": "spa: soi gương sau liệu trình (không hứa hẹn y tế)",
+  "green": true,
+  "dur": 1.6,
+  "sfx": "sparkle",
+  "license": "tự tạo - dùng thoải mái, kể cả tài khoản doanh nghiệp"
+ }
+]

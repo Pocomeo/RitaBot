@@ -1,0 +1,7182 @@
+{
+ "_doc": "Text style presets learned from the reference TikTok food videos. Sizes are px on a 1080x1920 canvas. y = vertical centre as a fraction of the frame height. Edit freely; render.py reads this file. Colours are hex. shadow = [dx, dy, blur, opacity 0-1, colour]. weight applies to -VF (variable) fonts only. Roles: kicker title subtitle caption dish dish_desc note end_title end_line watermark bubble label. Presets A_..I_ come from the original Cy Hub skill; review_bold..street_night were measured from the 10 reference videos.",
+ "A_condensed": {
+  "_desc": "A. Condensed (Xiao Ge Hotpot). Small foreign/English top line, huge Anton name, 2 thin Nunito subs. Captions Nunito 800 top of frame.",
+  "kicker": {
+   "font": "NotoSansSC-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.24,
+   "fallback": "Nunito-VF.ttf"
+  },
+  "title": {
+   "font": "Anton-Regular.ttf",
+   "size": 150,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    5,
+    14,
+    0.6,
+    "#000000"
+   ],
+   "y": 0.3,
+   "max_w": 900
+  },
+  "subtitle": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 44,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.37,
+   "line_gap": 1.12,
+   "max_w": 880
+  },
+  "caption": {
+   "font": "Nunito-VF.ttf",
+   "weight": 800,
+   "size": 46,
+   "color": "#FFFFFF",
+   "hl": "#FFE066",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.165,
+   "line_gap": 1.08,
+   "max_w": 860
+  },
+  "dish": {
+   "font": "Nunito-VF.ttf",
+   "weight": 800,
+   "size": 60,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    4,
+    10,
+    0.6,
+    "#000000"
+   ],
+   "y": 0.16
+  },
+  "dish_desc": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 42,
+   "color": "#FFFFFF",
+   "hl": "#FFE066",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 860
+  },
+  "note": {
+   "font": "Itim-Regular.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "rotate": -10,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "Anton-Regular.ttf",
+   "size": 120,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    5,
+    14,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.33,
+   "max_w": 900
+  },
+  "end_line": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 44,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.4,
+   "line_gap": 1.2,
+   "max_w": 920
+  },
+  "watermark": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 28,
+   "color": "#FFFFFF",
+   "opacity": 0.45,
+   "y": 0.66
+  },
+  "bubble": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#111111",
+   "bg": [
+    "#FFFFFF",
+    0.96,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "minus": {
+   "font": "Nunito-VF.ttf",
+   "weight": 800,
+   "size": 46,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.165,
+   "line_gap": 1.08,
+   "max_w": 860
+  },
+  "accent": {
+   "font": "Nunito-VF.ttf",
+   "size": 46,
+   "color": "#FFE066",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.24,
+   "fallback": "Nunito-VF.ttf",
+   "weight": 700,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
+  }
+ },
+ "B_script": {
+  "_desc": "B. Script (Moggumeong). Location pill with pin, Great Vibes script name, Itim subs, script watermark top-right. Moody grade.",
+  "kicker": {
+   "font": "Itim-Regular.ttf",
+   "size": 34,
+   "color": "#FFFFFF",
+   "bg": [
+    "#000000",
+    0.35,
+    22,
+    18
+   ],
+   "y": 0.22
+  },
+  "title": {
+   "font": "GreatVibes-Regular.ttf",
+   "size": 170,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    5,
+    14,
+    0.55,
+    "#000000"
+   ],
+   "y": 0.29,
+   "max_w": 980
+  },
+  "subtitle": {
+   "font": "Itim-Regular.ttf",
+   "size": 46,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.37,
+   "line_gap": 1.12,
+   "max_w": 880
+  },
+  "caption": {
+   "font": "Itim-Regular.ttf",
+   "size": 50,
+   "color": "#FFFFFF",
+   "hl": "#FFE066",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.172,
+   "line_gap": 1.1,
+   "max_w": 860
+  },
+  "dish": {
+   "font": "GreatVibes-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    4,
+    10,
+    0.6,
+    "#000000"
+   ],
+   "y": 0.17
+  },
+  "dish_desc": {
+   "font": "Itim-Regular.ttf",
+   "size": 44,
+   "color": "#FFFFFF",
+   "hl": "#FFE066",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.22,
+   "max_w": 860
+  },
+  "note": {
+   "font": "Itim-Regular.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "rotate": -10,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "GreatVibes-Regular.ttf",
+   "size": 130,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    5,
+    14,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.33
+  },
+  "end_line": {
+   "font": "Itim-Regular.ttf",
+   "size": 44,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.4,
+   "line_gap": 1.2,
+   "max_w": 920
+  },
+  "watermark": {
+   "font": "GreatVibes-Regular.ttf",
+   "size": 44,
+   "color": "#FFFFFF",
+   "opacity": 0.75,
+   "y": 0.06,
+   "x": 0.84
+  },
+  "bubble": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#111111",
+   "bg": [
+    "#FFFFFF",
+    0.96,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "minus": {
+   "font": "Itim-Regular.ttf",
+   "size": 50,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.172,
+   "line_gap": 1.1,
+   "max_w": 860
+  },
+  "accent": {
+   "font": "Itim-Regular.ttf",
+   "size": 46,
+   "color": "#FFE066",
+   "y": 0.22,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
+  }
+ },
+ "C_cute_arc": {
+  "_desc": "C. Cute arc (Tron Kitchen). Yellow Mali name on an upward arc, Mali subs/captions with 3px dark outline, arched dish labels right above each dish. Soft bright grade.",
+  "kicker": {
+   "font": "Mali-Bold.ttf",
+   "size": 36,
+   "color": "#FFFFFF",
+   "stroke": [
+    3,
+    "#2A1A12"
+   ],
+   "y": 0.22
+  },
+  "title": {
+   "font": "Mali-Bold.ttf",
+   "size": 104,
+   "color": "#FFD650",
+   "stroke": [
+    4,
+    "#4A2A10"
+   ],
+   "shadow": [
+    0,
+    4,
+    10,
+    0.45,
+    "#000000"
+   ],
+   "arc": 24,
+   "y": 0.27,
+   "max_w": 980
+  },
+  "subtitle": {
+   "font": "Mali-Bold.ttf",
+   "size": 46,
+   "color": "#FFFFFF",
+   "stroke": [
+    3,
+    "#2A1A12"
+   ],
+   "y": 0.34,
+   "line_gap": 1.12,
+   "max_w": 880
+  },
+  "caption": {
+   "font": "Mali-Bold.ttf",
+   "size": 42,
+   "color": "#FFFFFF",
+   "hl": "#FFD650",
+   "stroke": [
+    3,
+    "#2A1A12"
+   ],
+   "y": 0.2,
+   "line_gap": 1.12,
+   "max_w": 860
+  },
+  "dish": {
+   "font": "Mali-Bold.ttf",
+   "size": 54,
+   "color": "#FFD650",
+   "stroke": [
+    3,
+    "#2A1A12"
+   ],
+   "arc": 18,
+   "y": 0.4
+  },
+  "dish_desc": {
+   "font": "Mali-Bold.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "hl": "#FFD650",
+   "stroke": [
+    3,
+    "#2A1A12"
+   ],
+   "y": 0.45,
+   "max_w": 860
+  },
+  "note": {
+   "font": "Mali-Bold.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "stroke": [
+    3,
+    "#2A1A12"
+   ],
+   "rotate": -10,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "Mali-Bold.ttf",
+   "size": 84,
+   "color": "#FFD650",
+   "stroke": [
+    4,
+    "#4A2A10"
+   ],
+   "y": 0.33
+  },
+  "end_line": {
+   "font": "Mali-Bold.ttf",
+   "size": 42,
+   "color": "#FFFFFF",
+   "stroke": [
+    3,
+    "#2A1A12"
+   ],
+   "y": 0.39,
+   "line_gap": 1.2,
+   "max_w": 920
+  },
+  "watermark": {
+   "font": "Itim-Regular.ttf",
+   "size": 26,
+   "color": "#FFFFFF",
+   "opacity": 0.5,
+   "y": 0.62
+  },
+  "bubble": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#111111",
+   "bg": [
+    "#FFFFFF",
+    0.96,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "minus": {
+   "font": "Mali-Bold.ttf",
+   "size": 42,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "stroke": [
+    3,
+    "#2A1A12"
+   ],
+   "y": 0.2,
+   "line_gap": 1.12,
+   "max_w": 860
+  },
+  "accent": {
+   "font": "Mali-Bold.ttf",
+   "size": 46,
+   "color": "#FFD650",
+   "stroke": [
+    3,
+    "#2A1A12"
+   ],
+   "y": 0.22,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
+  }
+ },
+ "D_vibe_hand": {
+  "_desc": "D. Vibe handwritten (Tiem Nuong Truoc San). Orange small top line + white Mali 2-line headline, no big logo; dish names written next to the food, slightly rotated.",
+  "kicker": {
+   "font": "Mali-Bold.ttf",
+   "size": 38,
+   "color": "#FFA62B",
+   "stroke": [
+    3,
+    "#2A1A12"
+   ],
+   "y": 0.2,
+   "fallback": "Mali-Bold.ttf"
+  },
+  "title": {
+   "font": "Mali-Bold.ttf",
+   "size": 64,
+   "color": "#FFFFFF",
+   "stroke": [
+    3,
+    "#2A1A12"
+   ],
+   "y": 0.25,
+   "line_gap": 1.1,
+   "max_w": 900
+  },
+  "subtitle": {
+   "font": "Mali-Bold.ttf",
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    3,
+    "#2A1A12"
+   ],
+   "y": 0.31,
+   "max_w": 880
+  },
+  "caption": {
+   "font": "Mali-Bold.ttf",
+   "size": 44,
+   "color": "#FFFFFF",
+   "hl": "#FFA62B",
+   "stroke": [
+    3,
+    "#2A1A12"
+   ],
+   "y": 0.2,
+   "line_gap": 1.12,
+   "max_w": 860
+  },
+  "dish": {
+   "font": "Mali-Bold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "stroke": [
+    3,
+    "#2A1A12"
+   ],
+   "rotate": -12,
+   "y": 0.45
+  },
+  "dish_desc": {
+   "font": "Mali-Bold.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "hl": "#FFA62B",
+   "stroke": [
+    3,
+    "#2A1A12"
+   ],
+   "rotate": -8,
+   "y": 0.5,
+   "max_w": 800
+  },
+  "note": {
+   "font": "Mali-Bold.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "stroke": [
+    3,
+    "#2A1A12"
+   ],
+   "rotate": -12,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "Mali-Bold.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "stroke": [
+    3,
+    "#2A1A12"
+   ],
+   "y": 0.33
+  },
+  "end_line": {
+   "font": "Mali-Bold.ttf",
+   "size": 42,
+   "color": "#FFFFFF",
+   "stroke": [
+    3,
+    "#2A1A12"
+   ],
+   "y": 0.39,
+   "line_gap": 1.2,
+   "max_w": 920
+  },
+  "watermark": {
+   "font": "Itim-Regular.ttf",
+   "size": 26,
+   "color": "#FFFFFF",
+   "opacity": 0.5,
+   "y": 0.62
+  },
+  "bubble": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#111111",
+   "bg": [
+    "#FFFFFF",
+    0.96,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "minus": {
+   "font": "Mali-Bold.ttf",
+   "size": 44,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "stroke": [
+    3,
+    "#2A1A12"
+   ],
+   "y": 0.2,
+   "line_gap": 1.12,
+   "max_w": 860
+  },
+  "accent": {
+   "font": "Mali-Bold.ttf",
+   "size": 46,
+   "color": "#FFA62B",
+   "stroke": [
+    3,
+    "#2A1A12"
+   ],
+   "y": 0.2,
+   "fallback": "Mali-Bold.ttf",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
+  }
+ },
+ "E_bold_geo": {
+  "_desc": "E. Bold geometric (Butoomac). Tracked uppercase top line + Nunito 800 name + subs. Moody grade.",
+  "kicker": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 34,
+   "color": "#FFFFFF",
+   "upper": true,
+   "tracking": 6,
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.235
+  },
+  "title": {
+   "font": "Nunito-VF.ttf",
+   "weight": 800,
+   "size": 130,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    5,
+    14,
+    0.6,
+    "#000000"
+   ],
+   "y": 0.29,
+   "max_w": 980
+  },
+  "subtitle": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 44,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.36,
+   "line_gap": 1.12,
+   "max_w": 880
+  },
+  "caption": {
+   "font": "Nunito-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "hl": "#FFE066",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.172,
+   "line_gap": 1.08,
+   "max_w": 860
+  },
+  "dish": {
+   "font": "Nunito-VF.ttf",
+   "weight": 800,
+   "size": 60,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    4,
+    10,
+    0.6,
+    "#000000"
+   ],
+   "y": 0.17
+  },
+  "dish_desc": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#FFFFFF",
+   "hl": "#FFE066",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.21,
+   "max_w": 860
+  },
+  "note": {
+   "font": "Itim-Regular.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "rotate": -10,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "Nunito-VF.ttf",
+   "weight": 800,
+   "size": 100,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    5,
+    14,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.33
+  },
+  "end_line": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 44,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.4,
+   "line_gap": 1.2,
+   "max_w": 920
+  },
+  "watermark": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 26,
+   "color": "#FFFFFF",
+   "opacity": 0.45,
+   "y": 0.66
+  },
+  "bubble": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#111111",
+   "bg": [
+    "#FFFFFF",
+    0.96,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "minus": {
+   "font": "Nunito-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.172,
+   "line_gap": 1.08,
+   "max_w": 860
+  },
+  "accent": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 46,
+   "color": "#FFE066",
+   "tracking": 6,
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.235,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
+  }
+ },
+ "F_serif": {
+  "_desc": "F. Serif (That Ly Tuong). Name in Playfair Display 800 over the storefront + Nunito subs. Warm grade.",
+  "kicker": {
+   "font": "NotoSansSC-VF.ttf",
+   "weight": 700,
+   "size": 38,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.235,
+   "fallback": "Nunito-VF.ttf"
+  },
+  "title": {
+   "font": "PlayfairDisplay-VF.ttf",
+   "weight": 800,
+   "size": 116,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    5,
+    14,
+    0.6,
+    "#000000"
+   ],
+   "y": 0.3,
+   "max_w": 980
+  },
+  "subtitle": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 44,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.37,
+   "line_gap": 1.12,
+   "max_w": 880
+  },
+  "caption": {
+   "font": "Nunito-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "hl": "#FFE066",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.2,
+   "line_gap": 1.08,
+   "max_w": 860
+  },
+  "dish": {
+   "font": "PlayfairDisplay-VF.ttf",
+   "weight": 800,
+   "size": 64,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    4,
+    10,
+    0.6,
+    "#000000"
+   ],
+   "y": 0.2
+  },
+  "dish_desc": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#FFFFFF",
+   "hl": "#FFE066",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.24,
+   "max_w": 860
+  },
+  "note": {
+   "font": "Itim-Regular.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "rotate": -10,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "PlayfairDisplay-VF.ttf",
+   "weight": 800,
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    5,
+    14,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.33
+  },
+  "end_line": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 44,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.4,
+   "line_gap": 1.2,
+   "max_w": 920
+  },
+  "watermark": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 26,
+   "color": "#FFFFFF",
+   "opacity": 0.45,
+   "y": 0.66
+  },
+  "bubble": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#111111",
+   "bg": [
+    "#FFFFFF",
+    0.96,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "minus": {
+   "font": "Nunito-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.2,
+   "line_gap": 1.08,
+   "max_w": 860
+  },
+  "accent": {
+   "font": "Nunito-VF.ttf",
+   "size": 46,
+   "color": "#FFE066",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.235,
+   "fallback": "Nunito-VF.ttf",
+   "weight": 700,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
+  }
+ },
+ "G_trend_city": {
+  "_desc": "G. Trend 'X in my city'. Yellow bubbly Baloo 800 sticker with black outline + 'an theo trend'; location labels yellow + white, outlined. Pair with a fake TikTok search screen (image overlay) and a 2x2 grid.",
+  "kicker": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 700,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.36
+  },
+  "title": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 120,
+   "color": "#FFE135",
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "rotate": -4,
+   "y": 0.3,
+   "max_w": 980
+  },
+  "subtitle": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 56,
+   "color": "#FFFFFF",
+   "stroke": [
+    5,
+    "#000000"
+   ],
+   "y": 0.37,
+   "max_w": 900
+  },
+  "caption": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 48,
+   "color": "#FFFFFF",
+   "hl": "#FFE135",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.156,
+   "line_gap": 1.0,
+   "max_w": 880
+  },
+  "dish": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 64,
+   "color": "#FFE135",
+   "stroke": [
+    5,
+    "#000000"
+   ],
+   "y": 0.16
+  },
+  "dish_desc": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "hl": "#FFE135",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 880
+  },
+  "note": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 42,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "rotate": -10,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 90,
+   "color": "#FFE135",
+   "stroke": [
+    6,
+    "#000000"
+   ],
+   "y": 0.33
+  },
+  "end_line": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.39,
+   "line_gap": 1.1,
+   "max_w": 920
+  },
+  "watermark": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 700,
+   "size": 28,
+   "color": "#FFFFFF",
+   "opacity": 0.5,
+   "y": 0.66
+  },
+  "bubble": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#111111",
+   "bg": [
+    "#FFFFFF",
+    0.96,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "minus": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 48,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.156,
+   "line_gap": 1.0,
+   "max_w": 880
+  },
+  "accent": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 700,
+   "size": 46,
+   "color": "#FFE135",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.36,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
+  }
+ },
+ "H_kol_fast": {
+  "_desc": "H. KOL fast review. Yellow Oswald heading mid-screen + white sub; short white Nunito captions low-middle (y~1150), one punchline in caps. 0.9-1.0 s shots.",
+  "kicker": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 38,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.4
+  },
+  "title": {
+   "font": "Oswald-VF.ttf",
+   "weight": 700,
+   "size": 110,
+   "color": "#FFD43B",
+   "upper": true,
+   "shadow": [
+    0,
+    5,
+    14,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.45,
+   "max_w": 960
+  },
+  "subtitle": {
+   "font": "Nunito-VF.ttf",
+   "weight": 800,
+   "size": 46,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.51,
+   "max_w": 880
+  },
+  "caption": {
+   "font": "Nunito-VF.ttf",
+   "weight": 800,
+   "size": 42,
+   "color": "#FFFFFF",
+   "hl": "#FFD43B",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.6,
+   "line_gap": 1.08,
+   "max_w": 860
+  },
+  "dish": {
+   "font": "Oswald-VF.ttf",
+   "weight": 700,
+   "size": 72,
+   "color": "#FFD43B",
+   "upper": true,
+   "shadow": [
+    0,
+    4,
+    10,
+    0.6,
+    "#000000"
+   ],
+   "y": 0.56
+  },
+  "dish_desc": {
+   "font": "Nunito-VF.ttf",
+   "weight": 800,
+   "size": 40,
+   "color": "#FFFFFF",
+   "hl": "#FFD43B",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.6,
+   "max_w": 860
+  },
+  "note": {
+   "font": "Itim-Regular.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "rotate": -10,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "Oswald-VF.ttf",
+   "weight": 700,
+   "size": 96,
+   "color": "#FFD43B",
+   "upper": true,
+   "shadow": [
+    0,
+    5,
+    14,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.45
+  },
+  "end_line": {
+   "font": "Nunito-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.51,
+   "line_gap": 1.2,
+   "max_w": 920
+  },
+  "watermark": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 26,
+   "color": "#FFFFFF",
+   "opacity": 0.45,
+   "y": 0.7
+  },
+  "bubble": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#111111",
+   "bg": [
+    "#FFFFFF",
+    0.96,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "minus": {
+   "font": "Nunito-VF.ttf",
+   "weight": 800,
+   "size": 42,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.6,
+   "line_gap": 1.08,
+   "max_w": 860
+  },
+  "accent": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 46,
+   "color": "#FFD43B",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.4,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
+  }
+ },
+ "I_doodle": {
+  "_desc": "I. Doodle (Cy Hub add-on). Baloo/Paytone arc title; captions pastel yellow line 1 (wrap it in {}) + white line 2; hand-drawn doodles as image overlays. 3 s scenes.",
+  "kicker": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#FFF3A3",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.22
+  },
+  "title": {
+   "font": "PaytoneOne-Regular.ttf",
+   "size": 104,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#3B2A20"
+   ],
+   "arc": 22,
+   "shadow": [
+    0,
+    4,
+    10,
+    0.45,
+    "#000000"
+   ],
+   "y": 0.28,
+   "max_w": 980
+  },
+  "subtitle": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 700,
+   "size": 46,
+   "color": "#FFF3A3",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.35,
+   "max_w": 880
+  },
+  "caption": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 48,
+   "color": "#FFFFFF",
+   "hl": "#FFF3A3",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.2,
+   "line_gap": 1.02,
+   "max_w": 860
+  },
+  "dish": {
+   "font": "PaytoneOne-Regular.ttf",
+   "size": 60,
+   "color": "#FFF3A3",
+   "stroke": [
+    3,
+    "#3B2A20"
+   ],
+   "y": 0.2
+  },
+  "dish_desc": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 700,
+   "size": 42,
+   "color": "#FFFFFF",
+   "hl": "#FFF3A3",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.245,
+   "max_w": 860
+  },
+  "note": {
+   "font": "Itim-Regular.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "rotate": -10,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "PaytoneOne-Regular.ttf",
+   "size": 84,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#3B2A20"
+   ],
+   "y": 0.33
+  },
+  "end_line": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 700,
+   "size": 44,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.39,
+   "line_gap": 1.15,
+   "max_w": 920
+  },
+  "watermark": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 700,
+   "size": 26,
+   "color": "#FFFFFF",
+   "opacity": 0.45,
+   "y": 0.66
+  },
+  "bubble": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#111111",
+   "bg": [
+    "#FFFFFF",
+    0.96,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "minus": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 48,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.2,
+   "line_gap": 1.02,
+   "max_w": 860
+  },
+  "accent": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 700,
+   "size": 46,
+   "color": "#FFF3A3",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.22,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
+  }
+ },
+ "review_bold": {
+  "_desc": "Review-account look (Xiao Ge Hotpot / Butoomac / That Ly Tuong / Moggumeong). Huge condensed white brand name, small foreign-script kicker above, soft rounded descriptor below. Captions rounded bold white, upper third.",
+  "kicker": {
+   "font": "NotoSansSC-VF.ttf",
+   "fallback": "BeVietnamPro-Medium.ttf",
+   "weight": 500,
+   "size": 40,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.55,
+    "#000000"
+   ],
+   "y": 0.255
+  },
+  "title": {
+   "font": "Oswald-VF.ttf",
+   "weight": 700,
+   "size": 132,
+   "color": "#FFFFFF",
+   "upper": true,
+   "tracking": 0,
+   "shadow": [
+    0,
+    5,
+    14,
+    0.6,
+    "#000000"
+   ],
+   "y": 0.31,
+   "max_w": 940
+  },
+  "subtitle": {
+   "font": "Quicksand-VF.ttf",
+   "weight": 700,
+   "size": 46,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.375,
+   "line_gap": 1.15,
+   "max_w": 860
+  },
+  "caption": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 700,
+   "size": 50,
+   "color": "#FFFFFF",
+   "hl": "#FFE066",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.3,
+   "line_gap": 1.05,
+   "max_w": 820
+  },
+  "dish": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 64,
+   "color": "#FFFFFF",
+   "hl": "#FFE066",
+   "upper": true,
+   "shadow": [
+    0,
+    4,
+    10,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.28,
+   "max_w": 880
+  },
+  "dish_desc": {
+   "font": "Quicksand-VF.ttf",
+   "weight": 700,
+   "size": 42,
+   "color": "#FFFFFF",
+   "hl": "#FFE066",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.33,
+   "max_w": 820
+  },
+  "note": {
+   "font": "Itim-Regular.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    2,
+    6,
+    0.6,
+    "#000000"
+   ],
+   "rotate": -12,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "Oswald-VF.ttf",
+   "weight": 700,
+   "size": 104,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    5,
+    14,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.34
+  },
+  "end_line": {
+   "font": "Quicksand-VF.ttf",
+   "weight": 700,
+   "size": 44,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.395,
+   "line_gap": 1.2,
+   "max_w": 900
+  },
+  "watermark": {
+   "font": "Pangolin-Regular.ttf",
+   "size": 30,
+   "color": "#FFFFFF",
+   "opacity": 0.45,
+   "y": 0.66
+  },
+  "bubble": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#111111",
+   "bg": [
+    "#FFFFFF",
+    0.96,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "minus": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 700,
+   "size": 50,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.3,
+   "line_gap": 1.05,
+   "max_w": 820
+  },
+  "accent": {
+   "font": "Quicksand-VF.ttf",
+   "fallback": "BeVietnamPro-Medium.ttf",
+   "size": 46,
+   "color": "#FFE066",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.55,
+    "#000000"
+   ],
+   "y": 0.255,
+   "weight": 700,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
+  }
+ },
+ "brand_script": {
+  "_desc": "Premium/Korean-BBQ look (Moggumeong). Script swash brand + bold sans, kicker in Korean, crisp white.",
+  "kicker": {
+   "font": "NotoSansKR-VF.ttf",
+   "fallback": "BeVietnamPro-Medium.ttf",
+   "weight": 600,
+   "size": 38,
+   "color": "#FFFFFF",
+   "rotate": -6,
+   "shadow": [
+    0,
+    3,
+    8,
+    0.5,
+    "#000000"
+   ],
+   "y": 0.245
+  },
+  "title": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 104,
+   "color": "#FFFFFF",
+   "upper": true,
+   "tracking": -2,
+   "shadow": [
+    0,
+    5,
+    14,
+    0.55,
+    "#000000"
+   ],
+   "y": 0.3,
+   "max_w": 960,
+   "first_letter_font": "DancingScript-VF.ttf",
+   "first_letter_scale": 1.7
+  },
+  "subtitle": {
+   "font": "BeVietnamPro-Medium.ttf",
+   "size": 42,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.6,
+    "#000000"
+   ],
+   "y": 0.365,
+   "line_gap": 1.18,
+   "max_w": 820
+  },
+  "caption": {
+   "font": "BeVietnamPro-Bold.ttf",
+   "size": 46,
+   "color": "#FFFFFF",
+   "hl": "#FFE066",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.31,
+   "line_gap": 1.12,
+   "max_w": 820
+  },
+  "dish": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 60,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    4,
+    10,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.28,
+   "max_w": 880
+  },
+  "dish_desc": {
+   "font": "BeVietnamPro-Medium.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "hl": "#FFE066",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.325,
+   "max_w": 820
+  },
+  "note": {
+   "font": "Itim-Regular.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    2,
+    6,
+    0.6,
+    "#000000"
+   ],
+   "rotate": -10,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 84,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    5,
+    14,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.34
+  },
+  "end_line": {
+   "font": "BeVietnamPro-Bold.ttf",
+   "size": 42,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.39,
+   "line_gap": 1.2,
+   "max_w": 900
+  },
+  "watermark": {
+   "font": "PlayfairDisplay-Italic-VF.ttf",
+   "weight": 600,
+   "size": 30,
+   "color": "#FFFFFF",
+   "opacity": 0.6,
+   "y": 0.06
+  },
+  "bubble": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#111111",
+   "bg": [
+    "#FFFFFF",
+    0.96,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "minus": {
+   "font": "BeVietnamPro-Bold.ttf",
+   "size": 46,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.31,
+   "line_gap": 1.12,
+   "max_w": 820
+  },
+  "accent": {
+   "font": "BeVietnamPro-Medium.ttf",
+   "fallback": "BeVietnamPro-Medium.ttf",
+   "size": 46,
+   "color": "#FFE066",
+   "rotate": -6,
+   "shadow": [
+    0,
+    3,
+    8,
+    0.5,
+    "#000000"
+   ],
+   "y": 0.245,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
+  }
+ },
+ "cute_hand": {
+  "_desc": "Cute handwritten look (Tron Kitchen / The Crab Shack / Tiem Nuong Truoc San). Yellow display name (arc or bouncy), handwritten white captions, yellow keyword, sparkles.",
+  "kicker": {
+   "font": "NotoSansKR-VF.ttf",
+   "fallback": "Mali-SemiBold.ttf",
+   "weight": 600,
+   "size": 38,
+   "color": "#FFD23F",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.55,
+    "#000000"
+   ],
+   "y": 0.24
+  },
+  "title": {
+   "font": "Lobster-Regular.ttf",
+   "size": 104,
+   "color": "#FFD84D",
+   "stroke": [
+    3,
+    "#B8560F"
+   ],
+   "shadow": [
+    0,
+    5,
+    12,
+    0.55,
+    "#000000"
+   ],
+   "arc": 26,
+   "y": 0.27,
+   "sparkles": false,
+   "max_w": 980
+  },
+  "subtitle": {
+   "font": "Mali-Bold.ttf",
+   "size": 46,
+   "color": "#FFFFFF",
+   "hl": "#FFE066",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.345,
+   "line_gap": 1.15,
+   "max_w": 860
+  },
+  "caption": {
+   "font": "Mali-Bold.ttf",
+   "size": 46,
+   "color": "#FFFFFF",
+   "hl": "#FFE066",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.29,
+   "line_gap": 1.15,
+   "max_w": 820,
+   "jitter": 2.5
+  },
+  "dish": {
+   "font": "Mali-Bold.ttf",
+   "size": 56,
+   "color": "#FFE066",
+   "shadow": [
+    0,
+    4,
+    10,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.27,
+   "jitter": 3,
+   "sparkles": false
+  },
+  "dish_desc": {
+   "font": "Mali-Bold.ttf",
+   "size": 44,
+   "color": "#FFFFFF",
+   "hl": "#FFE066",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.32,
+   "line_gap": 1.15,
+   "max_w": 820
+  },
+  "note": {
+   "font": "Itim-Regular.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    2,
+    6,
+    0.6,
+    "#000000"
+   ],
+   "rotate": -14,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "Mali-Bold.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    4,
+    12,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.33,
+   "max_w": 960
+  },
+  "end_line": {
+   "font": "Mali-Bold.ttf",
+   "size": 44,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.38,
+   "line_gap": 1.2,
+   "max_w": 900
+  },
+  "watermark": {
+   "font": "Itim-Regular.ttf",
+   "size": 26,
+   "color": "#FFFFFF",
+   "opacity": 0.5,
+   "y": 0.6
+  },
+  "bubble": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#111111",
+   "bg": [
+    "#FFFFFF",
+    0.96,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "minus": {
+   "font": "Mali-Bold.ttf",
+   "size": 46,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.29,
+   "line_gap": 1.15,
+   "max_w": 820,
+   "jitter": 2.5
+  },
+  "accent": {
+   "font": "Mali-Bold.ttf",
+   "fallback": "Mali-SemiBold.ttf",
+   "size": 46,
+   "color": "#FFE066",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.55,
+    "#000000"
+   ],
+   "y": 0.24,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
+  }
+ },
+ "vlog_diary": {
+  "_desc": "Personal vlog / diary look (@diuanhlaca). Thin handwriting dish name + small clean sans description directly under it, keyword in yellow, text sits mid-frame on the food. Two-tone tiny tags left/right under the title.",
+  "kicker": {
+   "font": "Pangolin-Regular.ttf",
+   "size": 34,
+   "color": "#C8F7C5",
+   "shadow": [
+    0,
+    2,
+    6,
+    0.5,
+    "#000000"
+   ],
+   "y": 0.165
+  },
+  "title": {
+   "font": "Pangolin-Regular.ttf",
+   "size": 64,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.45,
+    "#000000"
+   ],
+   "y": 0.145,
+   "tracking": 2
+  },
+  "subtitle": {
+   "font": "Pangolin-Regular.ttf",
+   "size": 38,
+   "color": "#C8F7C5",
+   "shadow": [
+    0,
+    2,
+    6,
+    0.45,
+    "#000000"
+   ],
+   "y": 0.19
+  },
+  "caption": {
+   "font": "BeVietnamPro-Medium.ttf",
+   "size": 34,
+   "color": "#FFFFFF",
+   "hl": "#FFE066",
+   "shadow": [
+    0,
+    2,
+    7,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.62,
+   "line_gap": 1.15,
+   "max_w": 820
+  },
+  "dish": {
+   "font": "Pangolin-Regular.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.6,
+    "#000000"
+   ],
+   "y": 0.585,
+   "tracking": 1
+  },
+  "dish_desc": {
+   "font": "BeVietnamPro-Medium.ttf",
+   "size": 32,
+   "color": "#FFFFFF",
+   "hl": "#FFE066",
+   "shadow": [
+    0,
+    2,
+    7,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.625,
+   "max_w": 840
+  },
+  "note": {
+   "font": "Pangolin-Regular.ttf",
+   "size": 36,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    2,
+    6,
+    0.6,
+    "#000000"
+   ],
+   "rotate": -10,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "BeVietnamPro-Bold.ttf",
+   "size": 48,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.52
+  },
+  "end_line": {
+   "font": "BeVietnamPro-Medium.ttf",
+   "size": 34,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    2,
+    7,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.555,
+   "line_gap": 1.2,
+   "max_w": 900
+  },
+  "watermark": {
+   "font": "Pangolin-Regular.ttf",
+   "size": 30,
+   "color": "#FFFFFF",
+   "opacity": 0.4,
+   "y": 0.665
+  },
+  "bubble": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#111111",
+   "bg": [
+    "#FFFFFF",
+    0.96,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "minus": {
+   "font": "BeVietnamPro-Medium.ttf",
+   "size": 34,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "shadow": [
+    0,
+    2,
+    7,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.62,
+   "line_gap": 1.15,
+   "max_w": 820
+  },
+  "accent": {
+   "font": "Pangolin-Regular.ttf",
+   "size": 46,
+   "color": "#FFE066",
+   "shadow": [
+    0,
+    2,
+    6,
+    0.5,
+    "#000000"
+   ],
+   "y": 0.165,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
+  }
+ },
+ "pastel_pop": {
+  "_desc": "Bright cafe/western look (pizza & pasta Thao Dien). Chunky italic rounded title in aqua, location in yellow, star doodles, captions small italic white.",
+  "kicker": {
+   "font": "Nunito-Italic-VF.ttf",
+   "weight": 900,
+   "size": 46,
+   "color": "#FFE45C",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.45,
+    "#000000"
+   ],
+   "y": 0.2
+  },
+  "title": {
+   "font": "Nunito-Italic-VF.ttf",
+   "weight": 900,
+   "size": 92,
+   "color": "#8BE9F5",
+   "stroke": [
+    3,
+    "#1F6F86"
+   ],
+   "shadow": [
+    0,
+    4,
+    10,
+    0.5,
+    "#000000"
+   ],
+   "y": 0.155,
+   "sparkles": false,
+   "star_doodles": false
+  },
+  "subtitle": {
+   "font": "Nunito-Italic-VF.ttf",
+   "weight": 900,
+   "size": 52,
+   "color": "#FFE45C",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.5,
+    "#000000"
+   ],
+   "y": 0.2
+  },
+  "caption": {
+   "font": "Nunito-Italic-VF.ttf",
+   "weight": 800,
+   "size": 40,
+   "color": "#FFFFFF",
+   "hl": "#FFE45C",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.6,
+   "line_gap": 1.12,
+   "max_w": 820
+  },
+  "dish": {
+   "font": "Pangolin-Regular.ttf",
+   "size": 56,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.58
+  },
+  "dish_desc": {
+   "font": "Nunito-Italic-VF.ttf",
+   "weight": 700,
+   "size": 36,
+   "color": "#FFFFFF",
+   "hl": "#FFE45C",
+   "shadow": [
+    0,
+    2,
+    7,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.62,
+   "max_w": 820
+  },
+  "note": {
+   "font": "Pangolin-Regular.ttf",
+   "size": 38,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    2,
+    6,
+    0.6,
+    "#000000"
+   ],
+   "rotate": -10,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "Nunito-Italic-VF.ttf",
+   "weight": 900,
+   "size": 64,
+   "color": "#FFE45C",
+   "shadow": [
+    0,
+    4,
+    10,
+    0.6,
+    "#000000"
+   ],
+   "y": 0.58
+  },
+  "end_line": {
+   "font": "Nunito-Italic-VF.ttf",
+   "weight": 700,
+   "size": 38,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.62,
+   "line_gap": 1.2,
+   "max_w": 900
+  },
+  "watermark": {
+   "font": "Pangolin-Regular.ttf",
+   "size": 30,
+   "color": "#FFFFFF",
+   "opacity": 0.45,
+   "y": 0.665
+  },
+  "bubble": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#111111",
+   "bg": [
+    "#FFFFFF",
+    0.96,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "minus": {
+   "font": "Nunito-Italic-VF.ttf",
+   "weight": 800,
+   "size": 40,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.6,
+   "line_gap": 1.12,
+   "max_w": 820
+  },
+  "accent": {
+   "font": "Nunito-Italic-VF.ttf",
+   "weight": 900,
+   "size": 46,
+   "color": "#FFE45C",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.45,
+    "#000000"
+   ],
+   "y": 0.2,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
+  }
+ },
+ "street_night": {
+  "_desc": "Street-food / night / mukbang energy (oc quan Ha Noi). Bold uppercase headline with tight shadow, small tilde-ended sub-captions, punchy.",
+  "kicker": {
+   "font": "BeVietnamPro-Bold.ttf",
+   "size": 36,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.6,
+    "#000000"
+   ],
+   "y": 0.235
+  },
+  "title": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 76,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    4,
+    10,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.29,
+   "max_w": 960
+  },
+  "subtitle": {
+   "font": "BeVietnamPro-Medium.ttf",
+   "size": 38,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.33,
+   "max_w": 860
+  },
+  "caption": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 50,
+   "color": "#FFFFFF",
+   "hl": "#FFC233",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.62,
+   "line_gap": 1.1,
+   "max_w": 820
+  },
+  "dish": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 66,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    4,
+    10,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.6
+  },
+  "dish_desc": {
+   "font": "BeVietnamPro-Medium.ttf",
+   "size": 36,
+   "color": "#FFFFFF",
+   "hl": "#FFC233",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.645,
+   "max_w": 820
+  },
+  "note": {
+   "font": "Itim-Regular.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    2,
+    6,
+    0.6,
+    "#000000"
+   ],
+   "rotate": -10,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 80,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    5,
+    14,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.34
+  },
+  "end_line": {
+   "font": "BeVietnamPro-Bold.ttf",
+   "size": 42,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.39,
+   "line_gap": 1.2,
+   "max_w": 900
+  },
+  "watermark": {
+   "font": "BeVietnamPro-Medium.ttf",
+   "size": 26,
+   "color": "#FFFFFF",
+   "opacity": 0.45,
+   "y": 0.66
+  },
+  "bubble": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#111111",
+   "bg": [
+    "#FFFFFF",
+    0.96,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "minus": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 50,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.62,
+   "line_gap": 1.1,
+   "max_w": 820
+  },
+  "accent": {
+   "font": "BeVietnamPro-Bold.ttf",
+   "size": 46,
+   "color": "#FFC233",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.6,
+    "#000000"
+   ],
+   "y": 0.235,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
+  }
+ },
+ "spa_luxe": {
+  "_desc": "Spa cao cấp / luxury (Lena Spa, King Spa...): Cormorant Garamond chữ HOA giãn rộng, dòng script vàng champagne, phụ đề Montserrat mảnh. Grade spa_soft hoặc spa_candle.",
+  "kicker": {
+   "font": "PinyonScript-Regular.ttf",
+   "size": 74,
+   "color": "#E9CF9E",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.45,
+    "#2A1C14"
+   ],
+   "y": 0.235
+  },
+  "title": {
+   "font": "CormorantGaramond-VF.ttf",
+   "weight": 600,
+   "size": 112,
+   "color": "#FFF8EE",
+   "upper": true,
+   "tracking": 8,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.45,
+    "#2A1C14"
+   ],
+   "y": 0.3,
+   "max_w": 960
+  },
+  "subtitle": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 300,
+   "size": 38,
+   "color": "#FFF8EE",
+   "tracking": 2,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.45,
+    "#2A1C14"
+   ],
+   "y": 0.365,
+   "line_gap": 1.25,
+   "max_w": 860
+  },
+  "caption": {
+   "font": "Lora-VF.ttf",
+   "weight": 500,
+   "size": 44,
+   "color": "#FFF8EE",
+   "hl": "#F1D7A4",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.6,
+    "#1E140F"
+   ],
+   "y": 0.2,
+   "line_gap": 1.15,
+   "max_w": 840
+  },
+  "dish": {
+   "font": "CormorantGaramond-Italic-VF.ttf",
+   "weight": 600,
+   "size": 72,
+   "color": "#FFF8EE",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.45,
+    "#2A1C14"
+   ],
+   "y": 0.6
+  },
+  "dish_desc": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 400,
+   "size": 36,
+   "color": "#FFF8EE",
+   "hl": "#F1D7A4",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.6,
+    "#1E140F"
+   ],
+   "y": 0.645,
+   "max_w": 840
+  },
+  "note": {
+   "font": "Allura-Regular.ttf",
+   "size": 60,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.45,
+    "#2A1C14"
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "CormorantGaramond-VF.ttf",
+   "weight": 600,
+   "size": 92,
+   "color": "#FFF8EE",
+   "upper": true,
+   "tracking": 6,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.45,
+    "#2A1C14"
+   ],
+   "y": 0.34
+  },
+  "end_line": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 400,
+   "size": 38,
+   "color": "#FFF8EE",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.6,
+    "#1E140F"
+   ],
+   "y": 0.4,
+   "line_gap": 1.3,
+   "max_w": 900
+  },
+  "watermark": {
+   "font": "CormorantGaramond-Italic-VF.ttf",
+   "weight": 500,
+   "size": 32,
+   "color": "#FFFFFF",
+   "opacity": 0.55,
+   "y": 0.66
+  },
+  "bubble": {
+   "font": "NunitoSans-VF.ttf",
+   "weight": 600,
+   "size": 40,
+   "color": "#2B2B2B",
+   "bg": [
+    "#FFFFFF",
+    0.95,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 600,
+   "size": 40,
+   "color": "#2F2A26",
+   "bg": [
+    "#FFFFFF",
+    0.88,
+    26,
+    20
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "minus": {
+   "font": "Lora-VF.ttf",
+   "weight": 500,
+   "size": 44,
+   "color": "#FFF8EE",
+   "hl": "#FF9F9F",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.6,
+    "#1E140F"
+   ],
+   "y": 0.2,
+   "line_gap": 1.15,
+   "max_w": 840
+  },
+  "accent": {
+   "font": "PinyonScript-Regular.ttf",
+   "size": 66,
+   "color": "#F1D7A4",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.45,
+    "#2A1C14"
+   ],
+   "y": 0.235,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
+  }
+ },
+ "spa_soft": {
+  "_desc": "Spa nhẹ nhàng kiểu Hàn (chăm sóc da, gội đầu dưỡng sinh, nail, mi): tên Imperial Script trắng, phụ đề Josefin Sans mảnh, caption Nunito Sans, keyword hồng phấn. Grade spa_soft.",
+  "kicker": {
+   "font": "JosefinSans-VF.ttf",
+   "weight": 400,
+   "size": 34,
+   "color": "#FFFFFF",
+   "upper": true,
+   "tracking": 8,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.45,
+    "#2A1C14"
+   ],
+   "y": 0.235
+  },
+  "title": {
+   "font": "ImperialScript-Regular.ttf",
+   "size": 150,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    4,
+    14,
+    0.4,
+    "#5A3A3A"
+   ],
+   "y": 0.3,
+   "max_w": 980
+  },
+  "subtitle": {
+   "font": "JosefinSans-VF.ttf",
+   "weight": 300,
+   "size": 42,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.45,
+    "#2A1C14"
+   ],
+   "y": 0.37,
+   "line_gap": 1.2,
+   "max_w": 860
+  },
+  "caption": {
+   "font": "NunitoSans-VF.ttf",
+   "weight": 600,
+   "size": 44,
+   "color": "#FFFFFF",
+   "hl": "#FFD3DE",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.6,
+    "#1E140F"
+   ],
+   "y": 0.2,
+   "line_gap": 1.12,
+   "max_w": 840
+  },
+  "dish": {
+   "font": "Allura-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.45,
+    "#2A1C14"
+   ],
+   "y": 0.6
+  },
+  "dish_desc": {
+   "font": "NunitoSans-VF.ttf",
+   "weight": 500,
+   "size": 38,
+   "color": "#FFFFFF",
+   "hl": "#FFD3DE",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.6,
+    "#1E140F"
+   ],
+   "y": 0.645,
+   "max_w": 840
+  },
+  "note": {
+   "font": "Allura-Regular.ttf",
+   "size": 60,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.45,
+    "#2A1C14"
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "ImperialScript-Regular.ttf",
+   "size": 120,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    4,
+    14,
+    0.45,
+    "#5A3A3A"
+   ],
+   "y": 0.34
+  },
+  "end_line": {
+   "font": "JosefinSans-VF.ttf",
+   "weight": 400,
+   "size": 40,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.6,
+    "#1E140F"
+   ],
+   "y": 0.405,
+   "line_gap": 1.3,
+   "max_w": 900
+  },
+  "watermark": {
+   "font": "JosefinSans-VF.ttf",
+   "weight": 400,
+   "size": 28,
+   "color": "#FFFFFF",
+   "opacity": 0.5,
+   "y": 0.66
+  },
+  "bubble": {
+   "font": "NunitoSans-VF.ttf",
+   "weight": 600,
+   "size": 40,
+   "color": "#2B2B2B",
+   "bg": [
+    "#FFFFFF",
+    0.95,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 600,
+   "size": 40,
+   "color": "#2F2A26",
+   "bg": [
+    "#FFFFFF",
+    0.88,
+    26,
+    20
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "minus": {
+   "font": "NunitoSans-VF.ttf",
+   "weight": 600,
+   "size": 44,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.6,
+    "#1E140F"
+   ],
+   "y": 0.2,
+   "line_gap": 1.12,
+   "max_w": 840
+  },
+  "accent": {
+   "font": "JosefinSans-VF.ttf",
+   "weight": 400,
+   "size": 46,
+   "color": "#FFD3DE",
+   "tracking": 8,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.45,
+    "#2A1C14"
+   ],
+   "y": 0.235,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
+  }
+ },
+ "spa_clean": {
+  "_desc": "Spa / clinic tối giản, sáng sủa (trị liệu, massage chuyên sâu): Montserrat chữ HOA giãn, caption trên pill trắng mờ chữ xám đậm, nhấn xanh ngọc. Grade spa_clean.",
+  "kicker": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 500,
+   "size": 32,
+   "color": "#FFFFFF",
+   "upper": true,
+   "tracking": 10,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.45,
+    "#2A1C14"
+   ],
+   "y": 0.235
+  },
+  "title": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 600,
+   "size": 92,
+   "color": "#FFFFFF",
+   "upper": true,
+   "tracking": 10,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.45,
+    "#2A1C14"
+   ],
+   "y": 0.3,
+   "max_w": 960
+  },
+  "subtitle": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 300,
+   "size": 38,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.45,
+    "#2A1C14"
+   ],
+   "y": 0.36,
+   "line_gap": 1.25,
+   "max_w": 860
+  },
+  "caption": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 500,
+   "size": 40,
+   "color": "#2E3A3A",
+   "hl": "#2A9D8F",
+   "bg": [
+    "#FFFFFF",
+    0.86,
+    28,
+    24
+   ],
+   "y": 0.2,
+   "line_gap": 1.2,
+   "max_w": 800
+  },
+  "dish": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 600,
+   "size": 56,
+   "color": "#FFFFFF",
+   "upper": true,
+   "tracking": 4,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.45,
+    "#2A1C14"
+   ],
+   "y": 0.6
+  },
+  "dish_desc": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 400,
+   "size": 36,
+   "color": "#2E3A3A",
+   "hl": "#2A9D8F",
+   "bg": [
+    "#FFFFFF",
+    0.86,
+    24,
+    20
+   ],
+   "y": 0.65,
+   "max_w": 820
+  },
+  "note": {
+   "font": "Allura-Regular.ttf",
+   "size": 60,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.45,
+    "#2A1C14"
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 600,
+   "size": 80,
+   "color": "#FFFFFF",
+   "upper": true,
+   "tracking": 8,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.45,
+    "#2A1C14"
+   ],
+   "y": 0.34
+  },
+  "end_line": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 400,
+   "size": 38,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.6,
+    "#1E140F"
+   ],
+   "y": 0.4,
+   "line_gap": 1.3,
+   "max_w": 900
+  },
+  "watermark": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 400,
+   "size": 26,
+   "color": "#FFFFFF",
+   "opacity": 0.5,
+   "y": 0.66
+  },
+  "bubble": {
+   "font": "NunitoSans-VF.ttf",
+   "weight": 600,
+   "size": 40,
+   "color": "#2B2B2B",
+   "bg": [
+    "#FFFFFF",
+    0.95,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 600,
+   "size": 40,
+   "color": "#2F2A26",
+   "bg": [
+    "#FFFFFF",
+    0.88,
+    26,
+    20
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "minus": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 500,
+   "size": 40,
+   "color": "#2E3A3A",
+   "hl": "#FF9F9F",
+   "bg": [
+    "#FFFFFF",
+    0.86,
+    28,
+    24
+   ],
+   "y": 0.2,
+   "line_gap": 1.2,
+   "max_w": 800
+  },
+  "accent": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 500,
+   "size": 46,
+   "color": "#2A9D8F",
+   "tracking": 10,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.45,
+    "#2A1C14"
+   ],
+   "y": 0.235,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
+  }
+ },
+ "spa_vintage": {
+  "_desc": "Spa phong cách cổ điển / Đông Dương / thảo mộc: Prata + Playfair SC, dòng script Allura, caption Lora italic. Grade spa_candle.",
+  "kicker": {
+   "font": "Allura-Regular.ttf",
+   "size": 78,
+   "color": "#F3DDB3",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.45,
+    "#2A1C14"
+   ],
+   "y": 0.235
+  },
+  "title": {
+   "font": "PlayfairDisplaySC-Regular.ttf",
+   "size": 100,
+   "color": "#FFF6E8",
+   "tracking": 3,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.45,
+    "#2A1C14"
+   ],
+   "y": 0.3,
+   "max_w": 960
+  },
+  "subtitle": {
+   "font": "Prata-Regular.ttf",
+   "size": 38,
+   "color": "#FFF6E8",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.45,
+    "#2A1C14"
+   ],
+   "y": 0.365,
+   "line_gap": 1.25,
+   "max_w": 860
+  },
+  "caption": {
+   "font": "Lora-Italic-VF.ttf",
+   "weight": 500,
+   "size": 44,
+   "color": "#FFF6E8",
+   "hl": "#F3DDB3",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.6,
+    "#1E140F"
+   ],
+   "y": 0.2,
+   "line_gap": 1.15,
+   "max_w": 840
+  },
+  "dish": {
+   "font": "Prata-Regular.ttf",
+   "size": 60,
+   "color": "#FFF6E8",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.45,
+    "#2A1C14"
+   ],
+   "y": 0.6
+  },
+  "dish_desc": {
+   "font": "Lora-Italic-VF.ttf",
+   "weight": 500,
+   "size": 38,
+   "color": "#FFF6E8",
+   "hl": "#F3DDB3",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.6,
+    "#1E140F"
+   ],
+   "y": 0.645,
+   "max_w": 840
+  },
+  "note": {
+   "font": "Allura-Regular.ttf",
+   "size": 60,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.45,
+    "#2A1C14"
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "PlayfairDisplaySC-Regular.ttf",
+   "size": 84,
+   "color": "#FFF6E8",
+   "tracking": 3,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.45,
+    "#2A1C14"
+   ],
+   "y": 0.34
+  },
+  "end_line": {
+   "font": "Prata-Regular.ttf",
+   "size": 38,
+   "color": "#FFF6E8",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.6,
+    "#1E140F"
+   ],
+   "y": 0.4,
+   "line_gap": 1.3,
+   "max_w": 900
+  },
+  "watermark": {
+   "font": "Allura-Regular.ttf",
+   "size": 44,
+   "color": "#FFFFFF",
+   "opacity": 0.55,
+   "y": 0.66
+  },
+  "bubble": {
+   "font": "NunitoSans-VF.ttf",
+   "weight": 600,
+   "size": 40,
+   "color": "#2B2B2B",
+   "bg": [
+    "#FFFFFF",
+    0.95,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 600,
+   "size": 40,
+   "color": "#2F2A26",
+   "bg": [
+    "#FFFFFF",
+    0.88,
+    26,
+    20
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "minus": {
+   "font": "Lora-Italic-VF.ttf",
+   "weight": 500,
+   "size": 44,
+   "color": "#FFF6E8",
+   "hl": "#FF9F9F",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.6,
+    "#1E140F"
+   ],
+   "y": 0.2,
+   "line_gap": 1.15,
+   "max_w": 840
+  },
+  "accent": {
+   "font": "Allura-Regular.ttf",
+   "size": 66,
+   "color": "#F3DDB3",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.45,
+    "#2A1C14"
+   ],
+   "y": 0.235,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
+  }
+ },
+ "cafe_chill": {
+  "_desc": "Cafe chay / healthy / quán chill hẹn hò (Đi Ăn Thôi - Zeroism vegan). Tên thương hiệu viết tay nghiêng phía trên, TIÊU ĐỀ Baloo HOA trắng + lá xanh :leaf:, dòng phụ viết tay, hàng sparkle nhỏ. Nhãn món 2 tầng: ':dot: TÊN MÓN :dot:' vàng nhỏ giãn chữ + 2 dòng mô tả viết tay trắng. Keyword xanh bạc hà. Caption y≈0.30, nhịp 1,2 s, grade bright_cafe/appetite_warm 0.6.",
+  "kicker": {
+   "font": "DancingScript-VF.ttf",
+   "weight": 700,
+   "size": 46,
+   "color": "#FFFFFF",
+   "rotate": -7,
+   "shadow": [
+    0,
+    3,
+    9,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.245
+  },
+  "title": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 104,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    4,
+    12,
+    0.6,
+    "#000000"
+   ],
+   "y": 0.3,
+   "max_w": 940
+  },
+  "subtitle": {
+   "font": "Mali-SemiBold.ttf",
+   "size": 44,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.345,
+   "max_w": 860
+  },
+  "caption": {
+   "font": "Mali-Bold.ttf",
+   "size": 44,
+   "color": "#FFFFFF",
+   "hl": "#BDF5A6",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.3,
+   "line_gap": 1.12,
+   "max_w": 840
+  },
+  "dish": {
+   "font": "PatrickHand-Regular.ttf",
+   "size": 42,
+   "color": "#F6D44C",
+   "upper": true,
+   "tracking": 3,
+   "shadow": [
+    0,
+    3,
+    9,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.25
+  },
+  "dish_desc": {
+   "font": "Mali-Bold.ttf",
+   "size": 44,
+   "color": "#FFFFFF",
+   "hl": "#BDF5A6",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.295,
+   "line_gap": 1.12,
+   "max_w": 840
+  },
+  "minus": {
+   "font": "Mali-Bold.ttf",
+   "size": 44,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.3,
+   "line_gap": 1.12,
+   "max_w": 840
+  },
+  "note": {
+   "font": "Itim-Regular.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.65,
+    "#000000"
+   ],
+   "rotate": -10,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 92,
+   "color": "#F6D44C",
+   "upper": true,
+   "shadow": [
+    0,
+    4,
+    12,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.33
+  },
+  "end_line": {
+   "font": "Mali-Bold.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.375,
+   "line_gap": 1.2,
+   "max_w": 920
+  },
+  "watermark": {
+   "font": "Pangolin-Regular.ttf",
+   "size": 26,
+   "color": "#FFFFFF",
+   "opacity": 0.45,
+   "y": 0.66
+  },
+  "bubble": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#111111",
+   "bg": [
+    "#FFFFFF",
+    0.96,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "accent": {
+   "font": "DancingScript-VF.ttf",
+   "weight": 700,
+   "size": 46,
+   "color": "#BDF5A6",
+   "rotate": -7,
+   "shadow": [
+    0,
+    3,
+    9,
+    0.65,
+    "#000000"
+   ],
+   "y": 0.245,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
+  }
+ },
+ "korean_pop": {
+  "_desc": "Quán Hàn / quán có chủ người nước ngoài (SEEAT Korean Food): logo chữ Hàn trong vòng oval vẽ tay, TÊN QUÁN chữ tròn siêu dày (Coiny) vàng kem, dòng 2 'Korean Food' cùng màu có ngôi sao trong lòng chữ, dòng mô tả Nunito nghiêng đậm trắng. Cả khối căn giữa, giữa khung (y≈0.45), đè lên bàn đầy món.",
+  "kicker": {
+   "font": "NotoSansKR-VF.ttf",
+   "fallback": "Coiny-Regular.ttf",
+   "weight": 800,
+   "size": 86,
+   "color": "#FFFFFF",
+   "badge": "oval",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.5,
+    "#000000"
+   ],
+   "y": 0.37
+  },
+  "title": {
+   "font": "Coiny-Regular.ttf",
+   "size": 200,
+   "color": "#F7E27F",
+   "upper": true,
+   "shadow": [
+    0,
+    4,
+    12,
+    0.7,
+    "#1A0F08"
+   ],
+   "y": 0.43,
+   "max_w": 860
+  },
+  "title2": {
+   "font": "Coiny-Regular.ttf",
+   "size": 106,
+   "color": "#F7E27F",
+   "counter_stars": "#2A1A0E",
+   "shadow": [
+    0,
+    4,
+    12,
+    0.7,
+    "#1A0F08"
+   ],
+   "y": 0.5,
+   "max_w": 860
+  },
+  "subtitle": {
+   "font": "Nunito-Italic-VF.ttf",
+   "weight": 900,
+   "size": 46,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.56,
+   "line_gap": 1.12,
+   "max_w": 900
+  },
+  "caption": {
+   "font": "Nunito-Italic-VF.ttf",
+   "weight": 900,
+   "size": 46,
+   "color": "#FFFFFF",
+   "hl": "#F7E27F",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.3,
+   "line_gap": 1.1,
+   "max_w": 860
+  },
+  "dish": {
+   "font": "Coiny-Regular.ttf",
+   "size": 72,
+   "color": "#F7E27F",
+   "counter_stars": "#2A1A0E",
+   "shadow": [
+    0,
+    4,
+    12,
+    0.7,
+    "#1A0F08"
+   ],
+   "y": 0.27
+  },
+  "dish_desc": {
+   "font": "Nunito-Italic-VF.ttf",
+   "weight": 900,
+   "size": 44,
+   "color": "#FFFFFF",
+   "hl": "#F7E27F",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.325,
+   "line_gap": 1.1,
+   "max_w": 860
+  },
+  "minus": {
+   "font": "Nunito-Italic-VF.ttf",
+   "weight": 900,
+   "size": 44,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.3,
+   "line_gap": 1.1,
+   "max_w": 860
+  },
+  "note": {
+   "font": "Itim-Regular.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    2,
+    6,
+    0.6,
+    "#000000"
+   ],
+   "rotate": -10,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "Coiny-Regular.ttf",
+   "size": 120,
+   "color": "#F7E27F",
+   "upper": true,
+   "shadow": [
+    0,
+    4,
+    12,
+    0.7,
+    "#1A0F08"
+   ],
+   "y": 0.34
+  },
+  "end_line": {
+   "font": "Nunito-Italic-VF.ttf",
+   "weight": 900,
+   "size": 42,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.4,
+   "line_gap": 1.2,
+   "max_w": 920
+  },
+  "watermark": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 26,
+   "color": "#FFFFFF",
+   "opacity": 0.45,
+   "y": 0.66
+  },
+  "bubble": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#111111",
+   "bg": [
+    "#FFFFFF",
+    0.96,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "accent": {
+   "font": "Nunito-Italic-VF.ttf",
+   "fallback": "Coiny-Regular.ttf",
+   "size": 66,
+   "color": "#F7E27F",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.5,
+    "#000000"
+   ],
+   "y": 0.37,
+   "weight": 900,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
+  }
+ },
+ "question_hook": {
+  "_desc": "Hook dạng câu hỏi theo địa điểm (Băng Nhi Ăn Gì Thế): kaomoji dễ thương ฅ^•ﻌ•^ฅ trên cùng, TÊN THÀNH PHỐ/KHU VỰC chữ tròn siêu dày màu kem (Coiny), câu hỏi 'Quán ăn healthy ở đâu ngon ?' chữ tròn nét vui (Grandstander 800) trắng. Khối căn giữa ở 1/3 trên, đè cảnh bàn đầy món.",
+  "kicker": {
+   "font": "Coiny-Regular.ttf",
+   "size": 100,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#2A1C14"
+   ],
+   "shadow": [
+    0,
+    3,
+    8,
+    0.5,
+    "#000000"
+   ],
+   "y": 0.2
+  },
+  "title": {
+   "font": "Coiny-Regular.ttf",
+   "size": 190,
+   "color": "#FFF2B0",
+   "upper": true,
+   "shadow": [
+    0,
+    5,
+    16,
+    0.6,
+    "#3A2414"
+   ],
+   "y": 0.29,
+   "max_w": 900
+  },
+  "subtitle": {
+   "font": "Grandstander-VF.ttf",
+   "weight": 900,
+   "size": 66,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    4,
+    12,
+    0.75,
+    "#1A120C"
+   ],
+   "y": 0.36,
+   "max_w": 950,
+   "fit": true
+  },
+  "caption": {
+   "font": "Grandstander-VF.ttf",
+   "weight": 800,
+   "size": 50,
+   "color": "#FFFFFF",
+   "hl": "#FFF2B0",
+   "shadow": [
+    0,
+    4,
+    12,
+    0.75,
+    "#1A120C"
+   ],
+   "y": 0.3,
+   "line_gap": 1.08,
+   "max_w": 860
+  },
+  "dish": {
+   "font": "Coiny-Regular.ttf",
+   "size": 76,
+   "color": "#FFF2B0",
+   "shadow": [
+    0,
+    4,
+    12,
+    0.75,
+    "#1A120C"
+   ],
+   "y": 0.27
+  },
+  "dish_desc": {
+   "font": "Grandstander-VF.ttf",
+   "weight": 700,
+   "size": 46,
+   "color": "#FFFFFF",
+   "hl": "#FFF2B0",
+   "shadow": [
+    0,
+    4,
+    12,
+    0.75,
+    "#1A120C"
+   ],
+   "y": 0.325,
+   "line_gap": 1.08,
+   "max_w": 860
+  },
+  "minus": {
+   "font": "Grandstander-VF.ttf",
+   "weight": 800,
+   "size": 48,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "shadow": [
+    0,
+    4,
+    12,
+    0.75,
+    "#1A120C"
+   ],
+   "y": 0.3,
+   "line_gap": 1.08,
+   "max_w": 860
+  },
+  "note": {
+   "font": "Grandstander-VF.ttf",
+   "weight": 700,
+   "size": 42,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    4,
+    12,
+    0.75,
+    "#1A120C"
+   ],
+   "rotate": -10,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "Coiny-Regular.ttf",
+   "size": 120,
+   "color": "#FFF2B0",
+   "upper": true,
+   "shadow": [
+    0,
+    4,
+    12,
+    0.75,
+    "#1A120C"
+   ],
+   "y": 0.34
+  },
+  "end_line": {
+   "font": "Grandstander-VF.ttf",
+   "weight": 700,
+   "size": 44,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    4,
+    12,
+    0.75,
+    "#1A120C"
+   ],
+   "y": 0.4,
+   "line_gap": 1.15,
+   "max_w": 920
+  },
+  "watermark": {
+   "font": "Grandstander-VF.ttf",
+   "weight": 600,
+   "size": 26,
+   "color": "#FFFFFF",
+   "opacity": 0.45,
+   "y": 0.66
+  },
+  "bubble": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#111111",
+   "bg": [
+    "#FFFFFF",
+    0.96,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "accent": {
+   "font": "Coiny-Regular.ttf",
+   "size": 66,
+   "color": "#FFF2B0",
+   "stroke": [
+    4,
+    "#2A1C14"
+   ],
+   "shadow": [
+    0,
+    3,
+    8,
+    0.5,
+    "#000000"
+   ],
+   "y": 0.2,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
+  }
+ },
+ "story_dark": {
+  "_desc": "Kể chuyện tối, điện ảnh (@utcungdidau - Jinji): hook câu hỏi lựa chọn 'Trời mưa / mọi người sẽ chọn đi ăn {mì lạnh} hay {canh nóng}?' với 'Trời mưa' gõ từng chữ có con trỏ (anim 'type') trên đường cong nhẹ; caption nhỏ trắng đậm, 2 từ khoá vàng; nhận xét thật (nêm nhạt, ít nhân viên, ảnh hoá đơn); end card chữ trắng nhỏ ở trên. Grade cine_dark.",
+  "kicker": {
+   "font": "BeVietnamPro-Bold.ttf",
+   "size": 48,
+   "color": "#FFFFFF",
+   "arc": 16,
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.255
+  },
+  "title": {
+   "font": "BeVietnamPro-Bold.ttf",
+   "size": 60,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.25,
+   "max_w": 900
+  },
+  "subtitle": {
+   "font": "BeVietnamPro-Bold.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "hl": "#FFD54A",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.3,
+   "line_gap": 1.15,
+   "max_w": 860
+  },
+  "caption": {
+   "font": "BeVietnamPro-Bold.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "hl": "#FFD54A",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.24,
+   "line_gap": 1.15,
+   "max_w": 860
+  },
+  "dish": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.22
+  },
+  "dish_desc": {
+   "font": "BeVietnamPro-Bold.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "hl": "#FFD54A",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.26,
+   "line_gap": 1.15,
+   "max_w": 860
+  },
+  "minus": {
+   "font": "BeVietnamPro-Bold.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.24,
+   "line_gap": 1.15,
+   "max_w": 860
+  },
+  "note": {
+   "font": "Itim-Regular.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "rotate": -10,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 54,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.21
+  },
+  "end_line": {
+   "font": "BeVietnamPro-Bold.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.25,
+   "line_gap": 1.2,
+   "max_w": 920
+  },
+  "watermark": {
+   "font": "BeVietnamPro-Medium.ttf",
+   "size": 26,
+   "color": "#FFFFFF",
+   "opacity": 0.45,
+   "y": 0.66
+  },
+  "bubble": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#111111",
+   "bg": [
+    "#FFFFFF",
+    0.96,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "accent": {
+   "font": "BeVietnamPro-Bold.ttf",
+   "size": 48,
+   "color": "#FFD54A",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.255,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
+  }
+ },
+ "bbq_night": {
+  "_desc": "Quán nướng/quán nhậu đêm phong cách Hàn (@utcungdidau - Jang Gun BBQ): dòng chữ Hàn vàng nhỏ, 'QUÁN THỊT NƯỚNG' chữ tròn dày vàng viền nâu uốn cong, 2 dòng phụ giãn chữ; caption chữ tròn giãn chữ (Itim) trắng; end card từng dòng trên hộp đen. Grade cine_dark hoặc night_glow.",
+  "kicker": {
+   "font": "NotoSansKR-VF.ttf",
+   "fallback": "Itim-Regular.ttf",
+   "weight": 600,
+   "size": 40,
+   "color": "#FFC93C",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.23
+  },
+  "title": {
+   "font": "Coiny-Regular.ttf",
+   "size": 104,
+   "color": "#FFC93C",
+   "upper": true,
+   "stroke": [
+    6,
+    "#4A2410"
+   ],
+   "arc": 24,
+   "shadow": [
+    0,
+    4,
+    10,
+    0.6,
+    "#000000"
+   ],
+   "y": 0.27,
+   "max_w": 960
+  },
+  "subtitle": {
+   "font": "Itim-Regular.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "tracking": 2,
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.32,
+   "line_gap": 1.15,
+   "max_w": 900
+  },
+  "caption": {
+   "font": "Itim-Regular.ttf",
+   "size": 44,
+   "color": "#FFFFFF",
+   "hl": "#FFC93C",
+   "tracking": 3,
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.21,
+   "line_gap": 1.12,
+   "max_w": 860
+  },
+  "dish": {
+   "font": "Coiny-Regular.ttf",
+   "size": 66,
+   "color": "#FFC93C",
+   "stroke": [
+    4,
+    "#4A2410"
+   ],
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.2
+  },
+  "dish_desc": {
+   "font": "Itim-Regular.ttf",
+   "size": 42,
+   "color": "#FFFFFF",
+   "hl": "#FFC93C",
+   "tracking": 2,
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.245,
+   "line_gap": 1.12,
+   "max_w": 860
+  },
+  "minus": {
+   "font": "Itim-Regular.ttf",
+   "size": 44,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "tracking": 3,
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.21,
+   "line_gap": 1.12,
+   "max_w": 860
+  },
+  "note": {
+   "font": "Itim-Regular.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "rotate": -10,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 54,
+   "color": "#FFFFFF",
+   "upper": true,
+   "line_bg": [
+    "#000000",
+    0.88,
+    16,
+    6
+   ],
+   "y": 0.33
+  },
+  "end_line": {
+   "font": "BeVietnamPro-Bold.ttf",
+   "size": 44,
+   "color": "#FFFFFF",
+   "line_bg": [
+    "#000000",
+    0.88,
+    14,
+    6
+   ],
+   "y": 0.385,
+   "line_gap": 1.25,
+   "max_w": 920
+  },
+  "watermark": {
+   "font": "Itim-Regular.ttf",
+   "size": 26,
+   "color": "#FFFFFF",
+   "opacity": 0.45,
+   "y": 0.66
+  },
+  "bubble": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#111111",
+   "bg": [
+    "#FFFFFF",
+    0.96,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "accent": {
+   "font": "Itim-Regular.ttf",
+   "fallback": "Itim-Regular.ttf",
+   "size": 46,
+   "color": "#FFC93C",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.23,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
+  }
+ },
+ "sparkle_float": {
+  "_desc": "Đi Ăn Thôi 'QUÁN NƯỚNG HÀN': chữ Hàn viết tay kẹp giữa dấu ~ uốn cong nhẹ (Gaegu), TIÊU ĐỀ chữ tròn đậm HOA trắng (Baloo 800), dòng phụ viết tay; 4 ngôi sao viền trắng quanh tiêu đề nhấp nháy; cả khối lơ lửng + thở nhẹ liên tục để giữ mắt người xem. Căn giữa y≈0.38 trên cảnh mặt tiền/người bước vào.",
+  "kicker": {
+   "font": "Gaegu-Bold.ttf",
+   "fallback": "Mali-Bold.ttf",
+   "size": 88,
+   "color": "#FFFFFF",
+   "arc": 14,
+   "shadow": [
+    0,
+    3,
+    8,
+    0.55,
+    "#000000"
+   ],
+   "y": 0.31
+  },
+  "title": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 118,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    4,
+    10,
+    0.6,
+    "#1A120C"
+   ],
+   "y": 0.37,
+   "max_w": 900,
+   "idle": [
+    "float",
+    "breathe"
+   ],
+   "decor": "sparkles"
+  },
+  "subtitle": {
+   "font": "Mali-Bold.ttf",
+   "size": 54,
+   "color": "#FFFFFF",
+   "jitter": 1.6,
+   "shadow": [
+    0,
+    3,
+    9,
+    0.7,
+    "#000000"
+   ],
+   "y": 0.425,
+   "max_w": 880
+  },
+  "caption": {
+   "font": "Mali-Bold.ttf",
+   "size": 46,
+   "color": "#FFFFFF",
+   "hl": "#FFE58A",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.3,
+   "line_gap": 1.12,
+   "max_w": 860
+  },
+  "dish": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    4,
+    10,
+    0.6,
+    "#1A120C"
+   ],
+   "y": 0.27,
+   "idle": "float"
+  },
+  "dish_desc": {
+   "font": "Mali-Bold.ttf",
+   "size": 44,
+   "color": "#FFFFFF",
+   "hl": "#FFE58A",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.32,
+   "line_gap": 1.12,
+   "max_w": 860
+  },
+  "minus": {
+   "font": "Mali-Bold.ttf",
+   "size": 46,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.3,
+   "line_gap": 1.12,
+   "max_w": 860
+  },
+  "note": {
+   "font": "Mali-Bold.ttf",
+   "size": 42,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.7,
+    "#000000"
+   ],
+   "rotate": -10,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    4,
+    10,
+    0.6,
+    "#1A120C"
+   ],
+   "y": 0.34,
+   "idle": "float"
+  },
+  "end_line": {
+   "font": "Mali-Bold.ttf",
+   "size": 42,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.395,
+   "line_gap": 1.2,
+   "max_w": 920
+  },
+  "watermark": {
+   "font": "Mali-SemiBold.ttf",
+   "size": 26,
+   "color": "#FFFFFF",
+   "opacity": 0.45,
+   "y": 0.66
+  },
+  "bubble": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#111111",
+   "bg": [
+    "#FFFFFF",
+    0.96,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "accent": {
+   "font": "Gaegu-Bold.ttf",
+   "fallback": "Mali-Bold.ttf",
+   "size": 66,
+   "color": "#FFE58A",
+   "shadow": [
+    0,
+    3,
+    8,
+    0.55,
+    "#000000"
+   ],
+   "y": 0.31,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
+  }
+ },
+ "korean_yellow": {
+  "_desc": "Quán Hàn khối chữ ở 1/3 DƯỚI đè lên vỉ nướng (Moggumung - @phomai ăn ramen): tên Hàn rất to chữ khối đậm vàng (Black Han Sans), tên Latin vàng chữ tròn đậm (Baloo 800), 2 dòng mô tả trắng giãn chữ (Itim). Giữ mép phải < x 950 để không đụng cột nút TikTok.",
+  "kicker": {
+   "font": "BlackHanSans-Regular.ttf",
+   "fallback": "Baloo2-VF.ttf",
+   "size": 200,
+   "color": "#F5D71E",
+   "shadow": [
+    0,
+    4,
+    12,
+    0.75,
+    "#120B06"
+   ],
+   "y": 0.58
+  },
+  "title": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 132,
+   "color": "#F5D71E",
+   "shadow": [
+    0,
+    4,
+    12,
+    0.75,
+    "#120B06"
+   ],
+   "y": 0.65,
+   "max_w": 800
+  },
+  "subtitle": {
+   "font": "Mali-Bold.ttf",
+   "size": 46,
+   "color": "#FFFFFF",
+   "tracking": 2,
+   "shadow": [
+    0,
+    3,
+    9,
+    0.9,
+    "#000000"
+   ],
+   "y": 0.71,
+   "line_gap": 1.12,
+   "max_w": 810
+  },
+  "caption": {
+   "font": "Itim-Regular.ttf",
+   "size": 46,
+   "color": "#FFFFFF",
+   "hl": "#F5D71E",
+   "tracking": 2,
+   "shadow": [
+    0,
+    3,
+    9,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.3,
+   "line_gap": 1.15,
+   "max_w": 860
+  },
+  "dish": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 76,
+   "color": "#F5D71E",
+   "shadow": [
+    0,
+    4,
+    12,
+    0.75,
+    "#120B06"
+   ],
+   "y": 0.27
+  },
+  "dish_desc": {
+   "font": "Itim-Regular.ttf",
+   "size": 44,
+   "color": "#FFFFFF",
+   "hl": "#F5D71E",
+   "tracking": 2,
+   "shadow": [
+    0,
+    3,
+    9,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.32,
+   "line_gap": 1.15,
+   "max_w": 860
+  },
+  "minus": {
+   "font": "Itim-Regular.ttf",
+   "size": 46,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "tracking": 2,
+   "shadow": [
+    0,
+    3,
+    9,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.3,
+   "line_gap": 1.15,
+   "max_w": 860
+  },
+  "note": {
+   "font": "Itim-Regular.ttf",
+   "size": 42,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.85,
+    "#000000"
+   ],
+   "rotate": -10,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 100,
+   "color": "#F5D71E",
+   "shadow": [
+    0,
+    4,
+    12,
+    0.75,
+    "#120B06"
+   ],
+   "y": 0.34
+  },
+  "end_line": {
+   "font": "Itim-Regular.ttf",
+   "size": 44,
+   "color": "#FFFFFF",
+   "tracking": 2,
+   "shadow": [
+    0,
+    3,
+    9,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.4,
+   "line_gap": 1.2,
+   "max_w": 900
+  },
+  "watermark": {
+   "font": "Itim-Regular.ttf",
+   "size": 26,
+   "color": "#FFFFFF",
+   "opacity": 0.45,
+   "y": 0.28
+  },
+  "bubble": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#111111",
+   "bg": [
+    "#FFFFFF",
+    0.96,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "accent": {
+   "font": "BlackHanSans-Regular.ttf",
+   "fallback": "Baloo2-VF.ttf",
+   "size": 66,
+   "color": "#F5D71E",
+   "shadow": [
+    0,
+    4,
+    12,
+    0.75,
+    "#120B06"
+   ],
+   "y": 0.58,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
+  }
+ },
+ "brand_bold": {
+  "_desc": "Thương hiệu nhà hàng sang (Đi Đi Ngại Chi - GamDong Korean BBQ): hàng ngang trên cùng [pill địa điểm :pin: Quận 2] [Korean BBQ chữ mảnh] [chữ Hàn mảnh]; TÊN QUÁN Montserrat 900 trắng rất to; 2 dòng CHỮ HOA hẹp (Barlow Condensed) trắng. Khối ở y≈0.27, cảnh nền là vỉ than/thịt đang nướng. Logo kênh góc trên phải nếu có (dùng 'image').",
+  "kicker": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 600,
+   "size": 40,
+   "color": "#5A4A42",
+   "bg": [
+    "#FFFFFF",
+    0.85,
+    24,
+    16
+   ],
+   "y": 0.215
+  },
+  "kicker2": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 400,
+   "size": 76,
+   "color": "#FFFFFF",
+   "tracking": -1,
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.215
+  },
+  "kicker3": {
+   "font": "NotoSansKR-VF.ttf",
+   "fallback": "Montserrat-VF.ttf",
+   "weight": 400,
+   "size": 66,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.215
+  },
+  "title": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 900,
+   "size": 176,
+   "color": "#FFFFFF",
+   "tracking": -6,
+   "shadow": [
+    0,
+    4,
+    14,
+    0.6,
+    "#000000"
+   ],
+   "y": 0.275,
+   "max_w": 960
+  },
+  "subtitle": {
+   "font": "BarlowCondensed-ExtraBold.ttf",
+   "size": 60,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.34,
+   "line_gap": 1.05,
+   "max_w": 900
+  },
+  "caption": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 600,
+   "size": 42,
+   "color": "#FFFFFF",
+   "hl": "#FFD27A",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.3,
+   "line_gap": 1.15,
+   "max_w": 860
+  },
+  "dish": {
+   "font": "BarlowCondensed-ExtraBold.ttf",
+   "size": 76,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.27
+  },
+  "dish_desc": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 500,
+   "size": 40,
+   "color": "#FFFFFF",
+   "hl": "#FFD27A",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.315,
+   "line_gap": 1.15,
+   "max_w": 860
+  },
+  "minus": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 600,
+   "size": 42,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.3,
+   "line_gap": 1.15,
+   "max_w": 860
+  },
+  "note": {
+   "font": "Itim-Regular.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "rotate": -10,
+   "y": 0.5
+  },
+  "end_title": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 900,
+   "size": 120,
+   "color": "#FFFFFF",
+   "tracking": -4,
+   "shadow": [
+    0,
+    4,
+    14,
+    0.6,
+    "#000000"
+   ],
+   "y": 0.33
+  },
+  "end_line": {
+   "font": "BarlowCondensed-ExtraBold.ttf",
+   "size": 50,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    3,
+    9,
+    0.75,
+    "#000000"
+   ],
+   "y": 0.39,
+   "line_gap": 1.1,
+   "max_w": 900
+  },
+  "watermark": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 500,
+   "size": 26,
+   "color": "#FFFFFF",
+   "opacity": 0.45,
+   "y": 0.66
+  },
+  "bubble": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#111111",
+   "bg": [
+    "#FFFFFF",
+    0.96,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "accent": {
+   "font": "Montserrat-VF.ttf",
+   "weight": 600,
+   "size": 46,
+   "color": "#FFD27A",
+   "y": 0.215,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
+  }
+ },
+ "date_night": {
+  "_desc": "Quán nướng hẹn hò, màu tối ấm (@toiladansaigon - BBQ Ông Mập): dòng nhỏ viết tay 'Hẹn hò người iu' nghiêng -14° ĐUNG ĐƯA như bảng treo (idle 'swing', đặt thành text RIÊNG), TIÊU ĐỀ Be Vietnam Pro ExtraBold HOA trắng, 2 dòng mô tả trắng; caption đậm trắng ở trên (y≈0.24); end card tên quán + :pin: địa chỉ ở trên khung. Grade cine_dark.",
+  "kicker": {
+   "font": "Itim-Regular.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "rotate": -14,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.138,
+   "idle": [
+    "swing"
+   ]
+  },
+  "title": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 80,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.215,
+   "max_w": 940
+  },
+  "subtitle": {
+   "font": "BeVietnamPro-Medium.ttf",
+   "size": 40,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.26,
+   "line_gap": 1.15,
+   "max_w": 900
+  },
+  "caption": {
+   "font": "BeVietnamPro-Bold.ttf",
+   "size": 44,
+   "color": "#FFFFFF",
+   "hl": "#FFE066",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.235,
+   "line_gap": 1.12,
+   "max_w": 860
+  },
+  "dish": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 60,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.22
+  },
+  "dish_desc": {
+   "font": "BeVietnamPro-Bold.ttf",
+   "size": 42,
+   "color": "#FFFFFF",
+   "hl": "#FFE066",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.265,
+   "line_gap": 1.12,
+   "max_w": 860
+  },
+  "minus": {
+   "font": "BeVietnamPro-Bold.ttf",
+   "size": 44,
+   "color": "#FFFFFF",
+   "hl": "#FF9F9F",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.235,
+   "line_gap": 1.12,
+   "max_w": 860
+  },
+  "note": {
+   "font": "Itim-Regular.ttf",
+   "size": 44,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "rotate": -12,
+   "y": 0.5,
+   "idle": [
+    "swing"
+   ]
+  },
+  "end_title": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 84,
+   "color": "#FFFFFF",
+   "upper": true,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.24
+  },
+  "end_line": {
+   "font": "BeVietnamPro-Medium.ttf",
+   "size": 38,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.285,
+   "line_gap": 1.2,
+   "max_w": 920
+  },
+  "watermark": {
+   "font": "BeVietnamPro-Medium.ttf",
+   "size": 26,
+   "color": "#FFFFFF",
+   "opacity": 0.45,
+   "y": 0.66
+  },
+  "bubble": {
+   "font": "Nunito-VF.ttf",
+   "weight": 700,
+   "size": 40,
+   "color": "#111111",
+   "bg": [
+    "#FFFFFF",
+    0.96,
+    34,
+    26
+   ],
+   "max_w": 760,
+   "y": 0.3
+  },
+  "label": {
+   "font": "Baloo2-VF.ttf",
+   "weight": 800,
+   "size": 44,
+   "color": "#FFFFFF",
+   "stroke": [
+    4,
+    "#000000"
+   ],
+   "y": 0.5
+  },
+  "meme_top": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.16,
+   "max_w": 980
+  },
+  "meme_bottom": {
+   "font": "Anton-Regular.ttf",
+   "size": 96,
+   "color": "#FFFFFF",
+   "upper": true,
+   "stroke": [
+    7,
+    "#000000"
+   ],
+   "y": 0.72,
+   "max_w": 980
+  },
+  "pov": {
+   "font": "BeVietnamPro-ExtraBold.ttf",
+   "size": 52,
+   "color": "#FFFFFF",
+   "shadow": [
+    0,
+    3,
+    9,
+    0.8,
+    "#000000"
+   ],
+   "y": 0.2,
+   "max_w": 900,
+   "line_gap": 1.1
+  },
+  "stamp": {
+   "font": "BeVietnamPro-Black.ttf",
+   "size": 70,
+   "color": "#FFFFFF",
+   "upper": true,
+   "bg": [
+    "#E63946",
+    0.95,
+    18,
+    26
+   ],
+   "rotate": -8,
+   "y": 0.5
+  },
+  "accent": {
+   "font": "Itim-Regular.ttf",
+   "size": 52,
+   "color": "#FFE066",
+   "rotate": -14,
+   "shadow": [
+    0,
+    3,
+    10,
+    0.85,
+    "#000000"
+   ],
+   "y": 0.138,
+   "_desc": "Câu ngoại ngữ điểm nhấn (Hàn/Trung/Nhật/Nga/Thái...): chữ nước ngoài tự dùng font hợp mood, kèm nghĩa tiếng Việt gần đó."
+  }
+ }
+}

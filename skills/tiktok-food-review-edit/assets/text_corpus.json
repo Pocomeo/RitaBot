@@ -1,0 +1,1859 @@
+{
+ "_doc": "Chữ THẬT trên 14 video mẫu sếp gửi (chép nguyên văn từ khung hình). Dùng làm mẫu few-shot: viết câu mới theo KHUÔN của câu mẫu cùng vai trò, đổi chi tiết theo quán đang làm. KHÔNG chép nguyên câu. Quy tắc nhà (rá, me nu, giữ chỗ, dép lào, không rượu/soju) luôn thắng chữ trong mẫu.",
+ "videos": [
+  {
+   "id": "v01",
+   "channel": "@diuanhlaca",
+   "topic": "hủ tiếu mì gà cá, Q3",
+   "xung_ho": "tui",
+   "duration_s": 62.5,
+   "style": [
+    "Người nói xưng 'tui' (có lúc 'Tuii' kéo dài cho dễ thương), giọng kể chuyện cá nhân: 'Tuii không phải là người lớn lên ở Sài Gòn nên thật sự cái hương vị hủ tiếu ở đây rất là lạ với tui'.",
+    "Không gọi khán giả trực tiếp (không 'mọi người', 'các bạn'); chỉ kể trải nghiệm của mình.",
+    "Hook ngắn 3 phần: tên món viết tay + 'ngon ngon' + 'quận 3' (khen bằng từ láy, không dùng từ quảng cáo).",
+    "Cấu trúc review: tên món (font viết tay) cố định ở trên + 1 dòng mô tả ngắn 4-9 chữ đổi liên tục theo lời nói.",
+    "Khen cụ thể bằng cảm giác: 'ngọt thanh', 'ngọt và tươi', 'cay cay tê tê', 'ăn chung rất là cuốn', 'gói nhân đầy đặn', 'không thể nào ăn 1 cái mà không thèm ăn thêm 1 cái nữa'.",
+    "Chê nhẹ bằng 'mỗi tội nếu ăn hơi nhanh thì sẽ dễ bị sặc vì vị nồng của ớt nhen' — biến điểm trừ thành lưu ý vui.",
+    "Tiểu từ miền Nam: 'nhen', 'kiểu nó là', 'nên là', 'rất là' (dùng 'rất là' nhiều lần), văn nói tự nhiên.",
+    "Chêm tiếng Anh 'must try must try' lặp lại; số viết bằng chữ số '1 cái'.",
+    "Hầu như không dấu chấm/phẩy, không emoji (trừ icon ghim 📍 ở tên quán), toàn chữ thường.",
+    "Danh sách món kiểu '(1) mì cá cay' và end card có tên quán + địa chỉ đầy đủ."
+   ],
+   "tiktok_id": "7704656421425663240",
+   "stats": {
+    "views": 304600,
+    "likes": 12100,
+    "comments": 38,
+    "shares": 5368,
+    "rate": "5.7%"
+   },
+   "channel_id": "@diuanhlaca"
+  },
+  {
+   "id": "v02",
+   "channel": "",
+   "topic": "quán Tứ Xuyên - Hồ Nam, Q7",
+   "xung_ho": "tui",
+   "duration_s": 36.5,
+   "style": [
+    "Người nói xưng 'tui' (Tui còn gọi thêm chén cơm nóng), không gọi tên người xem trực tiếp; giọng kể như đang nói chuyện.",
+    "Caption ngắn 2 dòng, mỗi caption ~8-16 chữ, đặt cao ở ~17% khung hình, chữ trắng đậm có bóng, không tô màu.",
+    "Tiểu từ: nè, nha, á, luôn, 'thiệt vậy á :))' – văn nói Nam Bộ (thiệt, coi vậy mà, bao hợp).",
+    "Khen bằng cảm nhận cụ thể: 'mềm beo, thấm gia vị', 'chua chua ăn ngon lắm', 'giòn rụm, thấm vị cay tê', 'giữ được độ tươi ngọt tự nhiên' – không dùng từ quảng cáo kiểu 'tuyệt hảo', 'đẳng cấp'.",
+    "Không có điểm chê rõ ràng; chỗ 'ĐẬU HŨ THỐI tưởng không ngon nhưng mà ngon không tưởng' dùng định kiến tiêu cực rồi lật lại.",
+    "Tên món VIẾT HOA TOÀN BỘ ngay đầu câu rồi nối mô tả chữ thường (CÁ NẤU CẢI CHUA chuẩn vị Hồ Nam,...).",
+    "Mở đầu bằng hook block: tên quán to + 1 câu định vị (loại quán + 'cực ngon' + khu vực); kết thúc bằng end card địa chỉ với emoji 📍 ⏰.",
+    "Dấu câu: dấu phẩy ngắt nhịp, hầu như không chấm cuối câu; emoticon ':))' thay emoji.",
+    "Nhấn 'nguyên liệu nhập trực tiếp từ Trung', 'lấy trực tiếp từ bên Trung luôn nha' – chi tiết nguồn gốc làm tăng độ tin.",
+    "Có thông tin thực tế cho người đi nhóm: phòng VIP, hợp gia đình/đồng nghiệp."
+   ],
+   "tiktok_id": "7711313107934514453",
+   "stats": {
+    "views": 104800,
+    "likes": 2297,
+    "comments": 23,
+    "shares": 1268,
+    "rate": "3.4%"
+   },
+   "channel_id": "@daitiengnoianuong"
+  },
+  {
+   "id": "v03",
+   "channel": "Đi Đi Ngại Chi",
+   "topic": "thịt nướng Hàn, Q2",
+   "xung_ho": "mình",
+   "duration_s": 45.5,
+   "style": [
+    "Xưng 'mình' (Mình gọi set 2 chẹo 7, Mình chỉ việc ngồi ăn); gọi người xem là 'bạn' (cho bạn lựa chọn).",
+    "Caption rất ngắn: 4-12 chữ, 1-2 dòng, chữ trắng đậm, đặt ~26% chiều cao; không có chữ màu nhấn.",
+    "Dùng '..' để nối/treo câu sang caption sau (đặc biệt.. / ..sườn bò; '1 điểm cộng lớn đó là..') tạo nhịp hồi hộp.",
+    "Tiểu từ & teen code: hen, nha, thôi; 'mĩn pí', 'ngonnnnn', 'cuốn', 'lập kèo', 'tám chuyện', 'set 2 chẹo 7'.",
+    "Khen mà không quảng cáo: mô tả cảm giác (Bò mềm, béo, mọng nước / nướng lên thơm lắm / cân vị lại), nhấn tiện lợi (nhân viên \"chăm sóc\" từ A tới Z, refill mĩn pí).",
+    "Chê nhẹ/nói thật: 'thấy lạ hen..', 'Cần nước có vị hơi the mát' rồi giải thích ăn chung thịt béo sẽ cân vị.",
+    "Liệt kê món bằng 'Set gồm:' + dấu phẩy, tên món viết thường.",
+    "Hook block có tên quán to kiểu logo + câu định vị vui ('như phim Hàn dành cho người lười'); CTA theo mùa ('Noel này lập kèo ghé ... nha'); end card tên + địa chỉ.",
+    "Không dùng emoji trong caption; có watermark kênh 'Đi Đi ngại chi' góc trên phải suốt video."
+   ],
+   "tiktok_id": "7585896742235704596",
+   "stats": {
+    "views": 737900,
+    "likes": 6996,
+    "comments": 130,
+    "shares": 8166,
+    "rate": "2.1%"
+   },
+   "channel_id": "@didingaichi"
+  },
+  {
+   "id": "v04",
+   "channel": "@diuanhlaca",
+   "topic": "pizza & pasta, Thảo Điền",
+   "xung_ho": "tui/tụi tui",
+   "duration_s": 71.5,
+   "style": [
+    "Xưng 'tui' / 'tụi tui' (đi ăn nhóm 4 đứa), gọi người xem là 'mọi người': 'nên là mọi người có thể tham khảo', 'nhất định mọi người phải thử'.",
+    "Hook rất ngắn: 'pizza & pasta' + khu vực 'Thảo Điền' – loại món + địa điểm, không tính từ, trang trí sao lấp lánh.",
+    "Tên món giữ nguyên tên tiếng Anh trên menu (Gamberoni Pasta, Pizza Pesto, Melonetta Salad...), font viết tay; dòng mô tả bên dưới 3-8 chữ, đổi theo nhịp nói.",
+    "Dòng mô tả đầu tiên thường là 'thành phần' dạng 'A + B' (Pasta sốt gạch đầu tôm +  tôm sú biển tươi; xúc xích Chorizo + Sốt phô mai; có lựa chọn cơm + pasta).",
+    "Khen bằng cảm giác cụ thể, từ láy: 'thịt tôm chắc và ngọt', 'dai vừa phải', 'được áo đều', 'đậm đà', 'thơm mùi gạch, không ngấy', 'béo béo', 'mặn mặn', 'siêu cuốn'; từ khen quan trọng tô vàng nghiêng.",
+    "Chê/nghi ngờ nhẹ rất tự nhiên: 'nghe nó khá là lạ' (trước khi khen), 'không ngấy' để chặn điểm trừ.",
+    "Chêm tiếng Anh tự nhiên: 'fall in love ngay lập tức', 'một cái vibe rất là dịu dàng'.",
+    "Văn nói: 'rất là', 'nên là', 'thì chắc là', 'cái món', 'hết' cuối câu; không dấu chấm cuối câu, gần như không emoji trong chữ.",
+    "Kết bài bằng dự định cá nhân ('lần sau thì chắc là tui sẽ thử đi chi nhánh Bến Thành') thay vì CTA kêu gọi, rồi end card tên quán + địa chỉ."
+   ],
+   "tiktok_id": "7712102590305062162",
+   "stats": {
+    "views": 18900,
+    "likes": 1372,
+    "comments": 8,
+    "shares": 269,
+    "rate": "8.7%"
+   },
+   "channel_id": "@diuanhlaca"
+  },
+  {
+   "id": "v05",
+   "channel": "",
+   "topic": "thịt nướng Hàn, Thảo Điền",
+   "xung_ho": "tui",
+   "duration_s": 41,
+   "style": [
+    "Xưng 'tui' (mà tui khá thích, Điểm tui thích nhất, Panchan đỉnh của tui) – giọng cá nhân, Nam Bộ.",
+    "Không gọi người xem trực tiếp; dùng 'nha', 'nè', 'nèee' như đang chỉ cho bạn coi.",
+    "Caption 2 (đôi khi 3) dòng, ~7-15 chữ; chữ trắng đậm, không highlight màu, đặt ~20-22% chiều cao.",
+    "Khen bằng mức độ có giới hạn: 'khá thích', 'đa số là khách Hàn ghé ăn' (bằng chứng xã hội thay vì tự khen), 'lúc nào cũng được đánh giá cao nha'.",
+    "Từ cảm giác cụ thể: ê hề, nóng hổi, ngọt thanh, beo ngon, tươi dày, mềm mọng, giòn nhẹ, đầy ắp, dai mềm, tươi mát.",
+    "Xử lý điểm trừ tiềm năng thay vì chê: 'nướng than có máy hút khói không lo bị mùi'.",
+    "Tên món Viết Hoa Chữ Cái Đầu (Soup Kim Chi, Canh Nghêu, Kim Chi Hàu, Bánh Xèo Hải Sản, Mỳ Lạnh) rồi mô tả ngay sau.",
+    "Kéo dài chữ: 'nèee'; cường điệu nhẹ 'Thật sự ăn quá ngon luôn'.",
+    "Hook block: kicker tiếng Hàn + tên quán cực to + câu định vị 'y như bên Hàn giữa Sài Gòn'; end card địa chỉ với 📍 ⏰."
+   ],
+   "tiktok_id": "7706479829033438484",
+   "stats": {
+    "views": 58700,
+    "likes": 3457,
+    "comments": 8,
+    "shares": 723,
+    "rate": "7.1%"
+   },
+   "channel_id": "@daitiengnoianuong"
+  },
+  {
+   "id": "v06",
+   "channel": "Đi Ăn Thôi",
+   "topic": "hải sản sốt Cajun, Q2",
+   "xung_ho": "tui→mình",
+   "duration_s": 28.5,
+   "style": [
+    "Người nói xưng 'tui' (Món tủ của tui) rồi cuối video chuyển sang 'mình' (mình sẽ quay lại tiếp) — trộn xưng hô rất tự nhiên, không xưng 'chúng tôi' hay 'quán'.",
+    "Không gọi trực tiếp người xem bằng 'bạn/mọi người'; chỉ có 1 câu nhắc khéo cuối: 'Nên đặt ban trước nhé' (particle 'nhé').",
+    "Caption rất ngắn: 2 dòng, mỗi dòng 4–7 từ; tổng mỗi khung ~8–12 từ. Câu cảm thán 2–4 từ: 'Chời ơi xuất sắc!!!', 'no xỉuuu'.",
+    "Khen bằng trải nghiệm & chi tiết cụ thể thay vì từ quảng cáo: 'Ê hề topping, thấm đẫm sốt', '500gr crawfish + 500gr tôm sú', 'béo của gạch, ngậy của sữa', 'Thịt cua nhiều, tươi ngọt', 'xốt thấm đều sợi mì'. Hook duy nhất mang tính so sánh: 'ngon nhất từng ăn ở Sài Gòn' (cảm nhận cá nhân).",
+    "Không có câu chê nào; sự 'thật' đến từ tiếng lóng & cảm xúc: 'Chời ơi', 'over hợp', 'no xỉuuu', kaomoji '>.<', emoji 😙.",
+    "Dish label 2 tầng: kicker trắng nhỏ (Best seller / Món tủ của tui) + tên món vàng kẹp giữa ✨…✨; hoặc tên món viết thường, nhỏ, vàng, uốn cong ('mì ý gạch cua cay') đặt trên mô tả trắng.",
+    "Màu: vàng = tên quán/tên món/điểm nhấn số lượng; trắng = lời bình. Font tròn viết tay, chữ có viền nhẹ.",
+    "Chính tả không chuẩn hoá: 'Cajun' / 'Ca jun' / 'ca jun', 'sốt' và 'xốt' dùng lẫn lộn — đúng kiểu người thật gõ caption.",
+    "Dấu câu: '!!!', '>.<', ngoặc kép cho từ lóng (\"over hợp\"), dấu '*' trước ghi chú nhỏ ('*miễn phí'), kéo dài chữ (xỉuuu).",
+    "Kết video: câu muốn quay lại + emoji, rồi CTA đặt bàn + địa chỉ trong khung xám mờ."
+   ],
+   "tiktok_id": "7455158345448574226",
+   "stats": {
+    "views": 995800,
+    "likes": 17000,
+    "comments": 246,
+    "shares": 11300,
+    "rate": "2.9%"
+   },
+   "channel_id": "@dianthoii_"
+  },
+  {
+   "id": "v07",
+   "channel": "",
+   "topic": "quán ốc Hà Nội (phỏng vấn chủ quán)",
+   "xung_ho": "mình + chủ quán 'chị'",
+   "duration_s": 128.0,
+   "style": [
+    "Giọng Hà Nội, có 2 người nói: creator (nữ) xưng 'mình' ở hook ('tháng vừa rồi mình ăn'), và chủ quán xưng 'chị', gọi creator là 'em' ('Chị khẳng định luôn với em') — subtitle chép nguyên lời nói, không biên tập.",
+    "Không gọi người xem trực tiếp, không CTA; kết thúc bằng end card tên quán + địa chỉ thôi.",
+    "Caption = lời thoại, 5–9 từ/khung, đổi rất nhanh (0.5–1.5 s/khung); câu bị cắt ngang giữa các khung ('Cái nước hấp Thái nó đánh bại' / 'Tất cả các quán ở Hà Nội này').",
+    "Nhiều từ đệm khẩu ngữ: 'Cái quán này nó ngon kiểu…', 'nó đánh bại', 'Nếu mà…', 'là', 'cái tệp khách đấy', 'luôn', particle '~' cuối câu ('Bùng nổ vị giác ~', 'siêu đỉnh ~').",
+    "Khen không dùng từ quảng cáo mà bằng lời người thật/so sánh cụ thể: 'Ngon nhất trong tháng vừa rồi mình ăn', 'Nếu mà không ngon nhất Hà Nội / Thì cũng phải ngon nhì Hà Nội', 'Khách nhà chị đến 90% sẽ là tệp khách gia đình… sành ăn & khó chiều nhất rồi', '100% là không ai chê món đấy cả'.",
+    "Không có câu chê; cảm giác chân thực đến từ reaction: 'TÊ CẢ NGƯỜI @@' (cay tê), và các chữ mô tả kết cấu rơi lơ lửng quanh mặt: 'đặc', 'sánh', 'ngậy, béo'.",
+    "Dish label viết HOA ngắn gọn ('TÔM KEM'), section header viết HOA ('QUÁN ỐC NGON & ĐẦY ĐẶN') dùng '&' thay 'và'; thông tin vị trí mô tả kiểu người địa phương ('Ở ngay trong khu tập thể Bách Khoa', 'Bên cạnh cái sân chơi này').",
+    "Màu: toàn trắng/kem, không highlight màu; chữ to = tiêu đề/hook, chữ nhỏ = lời thoại. Hầu như không emoji, chỉ '~' và kaomoji '@@'.",
+    "Phần giữa video (~32–125 s) gần như không có chữ, để ASMR/mukbang và reaction mặt tự kể."
+   ],
+   "tiktok_id": "7703916723262606613",
+   "stats": {
+    "views": 598000,
+    "likes": 15500,
+    "comments": 205,
+    "shares": 11300,
+    "rate": "4.5%"
+   },
+   "channel_id": "@annievu259"
+  },
+  {
+   "id": "v08",
+   "channel": "",
+   "topic": "lẩu Trùng Khánh, Q10",
+   "xung_ho": "mình",
+   "duration_s": 35,
+   "style": [
+    "Xưng 'mình' (mình gọi Cà Chua và Trùng Khánh vị Việt), không gọi người xem trực tiếp.",
+    "Caption rất ngắn 1-2 dòng, 4-12 chữ, chữ trắng đậm, đặt cao ~16%; không có màu nhấn.",
+    "Văn nói miền Nam: 'Ta nói nó cay tê', 'okela', 'Phờ-ri' (free), 'nha', 'nè', 'nèee', 'luônnn'.",
+    "Khen người & không gian bằng câu đời thường: 'Anh chủ siêu nhiệt tình luôn', 'tưởng ở bên Trung', 'Nhìn đẹp lắm luônnn'.",
+    "Khen món theo cảm giác vị: 'cay tê', 'nhúng bò tươi ăn ngon lắm', 'ăn cái nào cũng okela' – không dùng từ quảng cáo.",
+    "Không có câu chê; dùng chi tiết thật (anh chủ người Trung, gia vị từ Trung, quán mới mở được tặng món) để tạo tin cậy.",
+    "Liệt kê món bằng dấu phẩy và kết bằng ',...'; dùng '/' (trắng/đen).",
+    "Tên nước lẩu Viết Hoa Chữ Cái Đầu (Cà Chua, Trùng Khánh); dùng ngoặc kép cong cho từ lóng.",
+    "Hook block: kicker chữ Hán + tên quán to + câu định vị có 'đang hot tại Quận 10'; end card tên + địa chỉ + giờ mở cửa."
+   ],
+   "tiktok_id": "7662397344964562197",
+   "stats": {
+    "views": 996300,
+    "likes": 15700,
+    "comments": 369,
+    "shares": 19100,
+    "rate": "3.5%"
+   },
+   "channel_id": "@daitiengnoianuong"
+  },
+  {
+   "id": "v09",
+   "channel": "",
+   "topic": "đồ nướng vibe Hàn, Tân Bình",
+   "xung_ho": "ẩn ngôi",
+   "duration_s": 33,
+   "style": [
+    "Không xưng 'tui/mình' trực tiếp; giọng người kể khách quan nhưng thân mật, nói về 'Quán', 'mấy bạn' (nhân viên).",
+    "Không gọi người xem trực tiếp; chỉ một câu hỏi tu từ 'tin được khum' kéo người xem vào.",
+    "Caption ngắn 3-8 chữ mỗi dòng, thường ngắt 2 dòng: ý chính dòng 1, cảm nhận/kết dòng 2 (vd 'Gọi thêm Salad Khô / ăn cùng cho đỡ ngán').",
+    "Teen code nhẹ: 'siu', 'thui', 'khum', 'Dzô dzô', giá viết 'xu' (30xu, 50xu) thay vì k/nghìn.",
+    "Khen không dùng từ quảng cáo: 'ăn đã miệng', 'giòn rụm', 'khá dễ ăn', 'refill thoải mái', 'take care siêu tốt', 'giá siu hạt dẻ'.",
+    "Chê/hạn chế không có; điểm 'nấu theo khẩu vị Việt nên khá dễ ăn' là nhận xét trung tính, dùng 'khá' để giảm độ tâng bốc.",
+    "Nhãn món viết Hoa Mỗi Chữ, đặt nghiêng/uốn cong ngay trên món (Mandu Chiên, Canh Rong Biển, Miến Trộn), đôi khi kèm emoji nhỏ cùng loại món.",
+    "Pha tiếng Anh tự nhiên: vibe Hàn, style Hàn Quốc, Decor, refill, take care, menu.",
+    "Hầu như không dùng dấu chấm cuối câu, không '?' ở câu hỏi; chỉ dấu phẩy trong câu dài; emoji rất ít.",
+    "Kết bằng end card: tên quán đậm to + địa chỉ + giờ mở cửa, không có lời kêu gọi kiểu 'ghé ngay'."
+   ],
+   "tiktok_id": "7422981098684124423",
+   "stats": {
+    "views": 421900,
+    "likes": 10500,
+    "comments": 214,
+    "shares": 6187,
+    "rate": "4.0%"
+   },
+   "channel_id": "@utcungdidau"
+  },
+  {
+   "id": "v10",
+   "channel": "tuhoangdethuong",
+   "topic": "quán Nhật núp hẻm, Q3",
+   "xung_ho": "tui",
+   "duration_s": 25,
+   "style": [
+    "Xưng 'tui' ('tui thấy hot', 'gu tui'), không gọi người xem trực tiếp nhưng dùng tiểu từ hướng tới người xem: 'nè', 'nha', 'luôn'.",
+    "Hook = tên quán + 1 câu định vị siêu cụ thể: 'Quán ăn Nhật núp hẻm giá mềm ở Quận 3' (núp hẻm, giá mềm, quận).",
+    "Câu ngắn 5-9 chữ, ngắt 2 dòng, toàn bộ một font tròn trắng viền đen ở phần trên khung hình, chữ thường đầu câu (thỉnh thoảng viết hoa 'Cá', 'Đi').",
+    "Teen code/giọng mạng rất tự nhiên: 'tốp tốp' (TikTok), 'giá hạt zẻ', 'kkk', 'thiệt sự', '10 điểm luôn'.",
+    "Khen bằng cảm nhận ngắn, không từ quảng cáo: 'ngon mắt thiệt sự', 'cay cuốn lắm', 'cũng chất lượng nha', 'chưa ăn mà đã thấy ngon mắt rồi', 'béo ngậy cực kì'.",
+    "Đưa mẹo thực tế thay cho chê: 'Đi 2 người gọi 1 phần cơm là được rồi để bụng ăn món khác kkk' (ngầm nói phần ăn to).",
+    "Tên món là chữ cong nhỏ ôm theo vành tô ('cơm cá hồi cay', 'cơm lươn'), tiếng Việt thường, không in hoa.",
+    "Không dấu chấm cuối câu, có dấu phẩy ngăn ý; không emoji; số viết bằng chữ số (2 người, 1 phần, 10 điểm).",
+    "Kết bằng địa chỉ đầy đủ (số nhà, đường, phường, quận), không CTA."
+   ],
+   "tiktok_id": "7516418043593985287",
+   "stats": {
+    "views": 607000,
+    "likes": 12800,
+    "comments": 138,
+    "shares": 9419,
+    "rate": "3.7%"
+   },
+   "channel_id": "@tuhoangdethuong"
+  },
+  {
+   "id": "v11",
+   "channel": "Đi Ăn Thôi",
+   "topic": "cafe chay, Thảo Điền",
+   "xung_ho": "ẩn ngôi",
+   "duration_s": 27,
+   "style": [
+    "Không xưng tui/mình; giọng kể thân mật, tự gọi người xem theo nhóm: 'team \"thích ăn chay thèm cafe\"'.",
+    "Caption 2 dòng, mỗi dòng 3-7 chữ; mô tả món ngắn gọn kiểu 'bánh mì giòn thơm, đậm đà / kết hợp rau nấm bắt vị'.",
+    "Tiểu từ/cảm thán: 'lắm', 'Chời ơi', 'siu', kéo dài chữ 'lắmmm', kaomoji '>.<' thay emoji.",
+    "Khen không dùng từ quảng cáo: 'nhẹ nhàng hợp hẹn hò lắm', 'đầy ụ topping', 'thấm xốt đậm đà', 'bắt vị', 'dai ngon', 'Khá ấm cúng'.",
+    "Không có câu chê; chỉ dùng 'Khá' để hạ tông và câu bất ngờ 'thuần chay mà ngon lắm!!!' (ngầm thừa nhận định kiến đồ chay dở).",
+    "Nhãn món: tên tiếng Anh IN HOA màu vàng, có chấm '•' hai bên (• SOURDOUGH ROASTED BAGUETTE •), mô tả tiếng Việt chữ thường bên dưới; đồ uống thì nhãn nhỏ uốn cong '. Matcha Latte .'.",
+    "Viết tắt đời thường: 'Ko', 'mì ý', 'xốt'; trộn tiếng Anh: team, topping, cheese, Vegan.",
+    "Dấu câu: '!!!' khi cảm thán, '...' khi liệt kê dở dang, ít dấu chấm; câu nhấn mạnh tô viền xanh lá hợp chủ đề chay.",
+    "End card: tên quán vàng to + địa chỉ kẹp giữa ✨, watermark kênh nhỏ mờ ở đáy suốt video."
+   ],
+   "tiktok_id": "7481143375014432008",
+   "stats": {
+    "views": 228500,
+    "likes": 24400,
+    "comments": 95,
+    "shares": 1636,
+    "rate": "11.4%"
+   },
+   "channel_id": "@dianthoii_"
+  },
+  {
+   "id": "v12",
+   "channel": "@utcungdidau",
+   "topic": "quán Hàn canh lòng/mì lạnh, Q7",
+   "xung_ho": "Mình",
+   "duration_s": 32,
+   "style": [
+    "Xưng 'Mình' (Mình vừa tìm được..., Mình đi giờ trưa...), gọi người xem là 'mọi người'.",
+    "Mở đầu bằng câu hỏi tình huống gắn thời tiết: 'Trời mưa mọi người sẽ chọn đi ăn mì lạnh hay canh nóng?' rồi trả lời bằng quán.",
+    "Caption 2 dòng, 6-10 chữ/dòng, câu kể bình thản như ghi chú trải nghiệm thật; font sans trắng đơn giản, chỉ highlight vàng 2 cụm từ khóa ở hook.",
+    "Gần như không dùng tiểu từ (nha/nè/á) và không emoji; giọng điềm tĩnh, review 'thật thà'.",
+    "Khen tiết chế: 'Lòng bò mềm, ko hôi', 'ăn ngọt thanh', 'cơm cháy siêu ngon', 'ăn chơi cũng ổn'.",
+    "Chê rõ nhưng nhẹ: 'Canh nêm nhạt, có thể thêm muối/tiêu/ớt cho đậm đà hơn', 'sợi nhỏ dai mà nước chưa ngon lắm', 'Panchan đơn giản', ghi nhận quán đông mà ít người phục vụ.",
+    "Không có nhãn món riêng; tên món nằm trong câu ('Gọi canh lòng bò', 'Gọi thêm soup mandu bánh gạo').",
+    "Viết tắt 'ko', dùng số '1', '2', ký hiệu '&' và '/' để liệt kê; dấu phẩy, dấu ngoặc giải thích '(nhà hàng canh lòng dồi nổi tiếng)'.",
+    "End card: tên quán IN HOA + địa chỉ + giờ mở cửa, không kêu gọi."
+   ]
+  },
+  {
+   "id": "v13",
+   "channel": "@utcungdidau",
+   "topic": "thịt nướng Hàn mở khuya, Q7",
+   "xung_ho": "mình",
+   "duration_s": 39.5,
+   "style": [
+    "Xưng 'mình' (Mình chọn combo..., nướng cho mình, Việc của mình chỉ việc ăn thoi), gọi nhân viên là 'Các bạn nhân viên' / 'mấy bạn'; không gọi người xem trực tiếp.",
+    "Caption 2 dòng, 5-8 chữ/dòng, câu kể trải nghiệm theo trình tự: không gian -> menu -> combo -> panchan -> tip -> món -> phục vụ -> địa chỉ.",
+    "Tiểu từ miền Nam: 'nhen', 'luôn á', 'luôn', 'thoi'; giá viết '590xu'.",
+    "Khen bằng cảm giác ăn thật: 'siêu cuốn', 'đều đỉnh', 'bao phê', 'nóng hổi', '10 điểm luôn á', 'siêu nhiệt tình'; không dùng từ quảng cáo.",
+    "Không có câu chê; điểm 'Càng về tối càng đông' được dùng làm nền để khen nhân viên ('mà ... vẫn').",
+    "Nhiều tip thực tế: khung giờ được tặng bánh hẹ, nên gọi set, must try mỳ lạnh, chấm với bột đậu nành & tương đậu.",
+    "Trộn tiếng Anh tự nhiên: Must try, Recommend, set, combo, Menu, từ a-z.",
+    "Dấu câu: dấu phẩy liệt kê, '...' và '..' cuối danh sách, '&' thay 'và', 1 emoji ✨ duy nhất; không có dấu chấm cuối câu.",
+    "Không có nhãn món riêng; tên món nằm trong câu. Hook có tên quán tiếng Hàn làm kicker + tiêu đề vàng uốn cong + 2 dòng phụ.",
+    "End card: tên quán + địa chỉ chi tiết + giờ 11:00 - 3:00 trên nền hộp đen."
+   ]
+  },
+  {
+   "id": "v14",
+   "channel": "@toiladansaigon",
+   "topic": "thịt nướng Hàn BBQ Ông Mập, Q1",
+   "xung_ho": "ẩn ngôi",
+   "duration_s": 36.5,
+   "style": [
+    "Không xưng ngôi; câu kiểu ghi chú nhanh, chủ ngữ ẩn ('Kêu thêm lòng bò', 'chỉ việc ăn thôi'), hook nhắm người xem đang yêu: 'Hẹn hò người iu'.",
+    "Caption 2 dòng, 3-7 chữ/dòng, rất ngắn và nhịp nhanh; 1 câu 4 dòng liệt kê món.",
+    "Teen code miền Nam: 'iu', 'siu', 'lun', 'nè', 'Phờ ri' (free), 'dùm', 'Kêu' (gọi món), 'ngon xỉu'.",
+    "Khen bằng cảm giác cụ thể: 'giòn rụm, dai nhẹ', 'thơm lắm', 'ngon xỉu', 'hợp vị', 'nướng kĩ ép hết mỡ ra', 'chill chill'; giá thì 'Menu giá mềm' thay vì 'rẻ nhất'.",
+    "Không có câu chê; hơi tâng 'món nào cũng ngon' nhưng vẫn giọng bạn bè.",
+    "Không có nhãn món riêng; tên món đặt đầu câu rồi mô tả cách ăn ('Sườn bò không xương / chấm muối hợp vị').",
+    "Emoji tiết chế, chỉ cuối câu: 😚, 😋, 📍 ở địa chỉ; không dấu chấm cuối, dấu phẩy ngăn ý.",
+    "Font sans đậm trắng đơn giản, không màu highlight; tiêu đề IN HOA.",
+    "End card: tên quán IN HOA to + 📍 địa chỉ, không giờ mở cửa, không CTA."
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "v": "v01",
+   "role": "hook_block",
+   "text": "hủ tíu mì gà cá\nngon ngon          quận 3",
+   "parts": {
+    "title": "hủ tíu mì gà cá",
+    "kicker_left": "ngon ngon",
+    "kicker_right": "quận 3"
+   },
+   "hl": [
+    "ngon ngon",
+    "quận 3"
+   ]
+  },
+  {
+   "v": "v01",
+   "role": "label",
+   "text": "📍Hảo Phát"
+  },
+  {
+   "v": "v01",
+   "role": "subtitle",
+   "text": "Tuii không phải là\nngười lớn lên ở Sài Gòn"
+  },
+  {
+   "v": "v01",
+   "role": "subtitle",
+   "text": "nên thật sự cái hương vị\nhủ tiếu ở đây"
+  },
+  {
+   "v": "v01",
+   "role": "subtitle",
+   "text": "rất là lạ với tui"
+  },
+  {
+   "v": "v01",
+   "role": "caption",
+   "text": "(1) mì cá cay\n(1) hủ tiếu cá cật khô\n(1) sủi cảo Hảo Phát"
+  },
+  {
+   "v": "v01",
+   "role": "dish_label",
+   "text": "hủ tiếu khô"
+  },
+  {
+   "v": "v01",
+   "role": "dish_desc",
+   "text": "có sốt trộn + tóp mỡ ăn chung rất là cuốn"
+  },
+  {
+   "v": "v01",
+   "role": "dish_desc",
+   "text": "nước dùng thì ngọt thanh"
+  },
+  {
+   "v": "v01",
+   "role": "dish_desc",
+   "text": "cá ngọt và tươi"
+  },
+  {
+   "v": "v01",
+   "role": "dish_label",
+   "text": "mì cá cay"
+  },
+  {
+   "v": "v01",
+   "role": "dish_desc",
+   "text": "có phần nước dùng"
+  },
+  {
+   "v": "v01",
+   "role": "dish_desc",
+   "text": "nhìn sặc sỡ và bắt mắt hơn"
+  },
+  {
+   "v": "v01",
+   "role": "dish_desc",
+   "text": "kiểu nó là vị cay cay tê tê"
+  },
+  {
+   "v": "v01",
+   "role": "dish_desc",
+   "text": "nên là ăn vừa lạ vừa kích thích vị giác"
+  },
+  {
+   "v": "v01",
+   "role": "minus",
+   "text": "mỗi tội nếu ăn hơi nhanh"
+  },
+  {
+   "v": "v01",
+   "role": "minus",
+   "text": "thì sẽ dễ bị sặc vì vị nồng của ớt nhen"
+  },
+  {
+   "v": "v01",
+   "role": "dish_label",
+   "text": "sủi cảo Hảo Phát"
+  },
+  {
+   "v": "v01",
+   "role": "dish_desc",
+   "text": "must try must try"
+  },
+  {
+   "v": "v01",
+   "role": "dish_desc",
+   "text": "miếng sủi cảo được gói nhân đầy đặn"
+  },
+  {
+   "v": "v01",
+   "role": "dish_desc",
+   "text": "ăn kèm với phần sốt đặc trưng riêng của quán"
+  },
+  {
+   "v": "v01",
+   "role": "dish_desc",
+   "text": "tui không thể nào ăn 1 cái"
+  },
+  {
+   "v": "v01",
+   "role": "dish_desc",
+   "text": "mà không thèm ăn thêm 1 cái nữa"
+  },
+  {
+   "v": "v01",
+   "role": "subtitle",
+   "text": "không gian ở quán\ncũng được bài trí rất là chỉn chu"
+  },
+  {
+   "v": "v01",
+   "role": "subtitle",
+   "text": "gần gũi trông giống như\nlà một cái hình ảnh"
+  },
+  {
+   "v": "v01",
+   "role": "label",
+   "text": "Sài Gòn xưa"
+  },
+  {
+   "v": "v01",
+   "role": "subtitle",
+   "text": "và dù cho quán có đông khách"
+  },
+  {
+   "v": "v01",
+   "role": "subtitle",
+   "text": "thì tốc độ ra món của\ncô chú vẫn rất nhanh"
+  },
+  {
+   "v": "v01",
+   "role": "end_card",
+   "text": "Hủ Tiếu Mì Gà Cá Hảo Phát\n287/35 Nguyễn Đình Chiểu, Bàn Cờ, HCM"
+  },
+  {
+   "v": "v02",
+   "role": "hook_block",
+   "text": "THẤT LÝ TƯƠNG\nQuán ăn Tứ Xuyên - Hồ Nam cực ngon\nngay khu dân cư Quận 7"
+  },
+  {
+   "v": "v02",
+   "role": "caption",
+   "text": "Bước vào đây tưởng đâu đang\nở bên Trung thiệt vậy á :))"
+  },
+  {
+   "v": "v02",
+   "role": "caption",
+   "text": "Quán có không gian bên ngoài\nthoáng mát, thoải mái"
+  },
+  {
+   "v": "v02",
+   "role": "caption",
+   "text": "Không gian bên trong decor như\nmột ngôi nhà quê Trung"
+  },
+  {
+   "v": "v02",
+   "role": "caption",
+   "text": "Menu đa dạng, toàn các món\nchuẩn Trung với nguyên liệu nhập\ntrực tiếp từ Trung nè"
+  },
+  {
+   "v": "v02",
+   "role": "dish_desc",
+   "text": "CÁ NẤU CẢI CHUA chuẩn vị Hồ Nam,\nmột tô cực to, có miến bên trong"
+  },
+  {
+   "v": "v02",
+   "role": "dish_desc",
+   "text": "Thịt cá mềm beo, thấm gia vị,\nchua chua ăn ngon lắm"
+  },
+  {
+   "v": "v02",
+   "role": "caption",
+   "text": "Tui còn gọi thêm chén cơm nóng\ncoi vậy mà bao hợp luôn"
+  },
+  {
+   "v": "v02",
+   "role": "dish_desc",
+   "text": "CƠM CHÁY RANG TÔM giòn rụm,\nthấm vị cay tê, cơm cháy lấy trực tiếp\ntừ bên Trung luôn nha"
+  },
+  {
+   "v": "v02",
+   "role": "dish_desc",
+   "text": "ĐẬU HŨ THỐI tưởng không ngon\nnhưng mà ngon không tưởng"
+  },
+  {
+   "v": "v02",
+   "role": "dish_desc",
+   "text": "KHOAI TÂY xào chua cay\nvẫn giữ được độ tươi ngọt tự nhiên"
+  },
+  {
+   "v": "v02",
+   "role": "caption",
+   "text": "Quán có nhiều phòng VIP riêng tư,\nhợp cho gia đình, đồng nghiệp"
+  },
+  {
+   "v": "v02",
+   "role": "end_card",
+   "text": "THẤT LÝ TƯƠNG\n[emoji 📍] qilixiang 02, Đường số 6, Tân Hưng, Q7\n[emoji 📍] 18 Phan Kế Bính, Tân Định , Q1\n[emoji ⏰] 10h-2h sáng"
+  },
+  {
+   "v": "v03",
+   "role": "hook_block",
+   "text": "호치민 2군 타오디엔직영점\n[icon 📍] Quận 2\nMOGGUMEONG\nTiệm thịt nướng như phim Hàn\ndành cho người lười"
+  },
+  {
+   "v": "v03",
+   "role": "caption",
+   "text": "Chi nhánh này không gian rộng rãi"
+  },
+  {
+   "v": "v03",
+   "role": "caption",
+   "text": "Đi nhóm ngồi rất thoải mái"
+  },
+  {
+   "v": "v03",
+   "role": "caption",
+   "text": "Mình gọi set 2 chẹo 7"
+  },
+  {
+   "v": "v03",
+   "role": "dish_label",
+   "text": "Set gồm: ba chỉ, thịt cổ, nọng heo\nđặc biệt.."
+  },
+  {
+   "v": "v03",
+   "role": "dish_label",
+   "text": "..sườn bò không xương,\nsườn non bò"
+  },
+  {
+   "v": "v03",
+   "role": "dish_desc",
+   "text": "Nước cùng rau cần nước\nthấy lạ hen.."
+  },
+  {
+   "v": "v03",
+   "role": "dish_desc",
+   "text": "Bò mềm, béo, mọng nước\nnướng lên thơm lắm"
+  },
+  {
+   "v": "v03",
+   "role": "caption",
+   "text": "Đặc biệt là có nhân viên\n\"chăm sóc\" từ A tới Z"
+  },
+  {
+   "v": "v03",
+   "role": "caption",
+   "text": "Mình chỉ việc ngồi ăn và\ntám chuyện với bạn bè thôi"
+  },
+  {
+   "v": "v03",
+   "role": "caption",
+   "text": "Thịt nhập tươi mới\nchất lượng rõ ràng"
+  },
+  {
+   "v": "v03",
+   "role": "dish_desc",
+   "text": "Có panchan Hàn đầy đủ như\nkimchi, giá đậu nành.."
+  },
+  {
+   "v": "v03",
+   "role": "dish_desc",
+   "text": "Cần nước có vị hơi the mát\năn chung thịt béo sẽ cân vị lại"
+  },
+  {
+   "v": "v03",
+   "role": "caption",
+   "text": "1 điểm cộng lớn đó là.."
+  },
+  {
+   "v": "v03",
+   "role": "tip",
+   "text": "Rau sống, nước suối, khăn ướt\npanchan.. refill mĩn pí"
+  },
+  {
+   "v": "v03",
+   "role": "caption",
+   "text": "Đa dạng nước chấm\ncho bạn lựa chọn"
+  },
+  {
+   "v": "v03",
+   "role": "caption",
+   "text": "Chấm loại nào cũng cuốn"
+  },
+  {
+   "v": "v03",
+   "role": "caption",
+   "text": "Quả là ngonnnnn"
+  },
+  {
+   "v": "v03",
+   "role": "cta",
+   "text": "Noel này lập kèo ghé\nMoggumeong nha"
+  },
+  {
+   "v": "v03",
+   "role": "end_card",
+   "text": "MOGGUMEONG\n27 Thảo Điền, Quận 2"
+  },
+  {
+   "v": "v04",
+   "role": "hook_block",
+   "text": "pizza & pasta\nThảo Điền",
+   "parts": {
+    "title": "pizza & pasta",
+    "subtitle": "Thảo Điền"
+   },
+   "hl": [
+    "pizza & pasta",
+    "Thảo Điền"
+   ]
+  },
+  {
+   "v": "v04",
+   "role": "subtitle",
+   "text": "fall in love ngay lập tức"
+  },
+  {
+   "v": "v04",
+   "role": "dish_label",
+   "text": "Gamberoni Pasta"
+  },
+  {
+   "v": "v04",
+   "role": "dish_desc",
+   "text": "Pasta sốt gạch đầu tôm +  tôm sú biển tươi"
+  },
+  {
+   "v": "v04",
+   "role": "subtitle",
+   "text": "và những cái món\nhôm nay tụi tui gọi"
+  },
+  {
+   "v": "v04",
+   "role": "subtitle",
+   "text": "thì món nào cũng hợp gu\ncả 4 đứa hết"
+  },
+  {
+   "v": "v04",
+   "role": "subtitle",
+   "text": "nên là mọi người có thể tham khảo"
+  },
+  {
+   "v": "v04",
+   "role": "dish_desc",
+   "text": "tôm sú siêu to, thịt tôm chắc và ngọt"
+  },
+  {
+   "v": "v04",
+   "role": "dish_desc",
+   "text": "sợi mỳ dai vừa phải"
+  },
+  {
+   "v": "v04",
+   "role": "dish_desc",
+   "text": "được áo đều bởi lớp sốt gạch đầu tôm",
+   "hl": [
+    "sốt gạch đầu tôm"
+   ]
+  },
+  {
+   "v": "v04",
+   "role": "dish_desc",
+   "text": "ăn rất là đậm đà",
+   "hl": [
+    "đậm đà"
+   ]
+  },
+  {
+   "v": "v04",
+   "role": "dish_desc",
+   "text": "thơm mùi gạch, không ngấy",
+   "hl": [
+    "thơm mùi gạch"
+   ]
+  },
+  {
+   "v": "v04",
+   "role": "dish_label",
+   "text": "Pizza Pesto"
+  },
+  {
+   "v": "v04",
+   "role": "dish_desc",
+   "text": "nhất định mọi người phải thử"
+  },
+  {
+   "v": "v04",
+   "role": "dish_desc",
+   "text": "pizza phô mai",
+   "hl": [
+    "pizza phô mai"
+   ]
+  },
+  {
+   "v": "v04",
+   "role": "dish_desc",
+   "text": "lớp phô mai rất là dày"
+  },
+  {
+   "v": "v04",
+   "role": "dish_desc",
+   "text": "ăn cùng với mật ong"
+  },
+  {
+   "v": "v04",
+   "role": "dish_desc",
+   "text": "nó béo mà siêu cuốn"
+  },
+  {
+   "v": "v04",
+   "role": "dish_label",
+   "text": "Melonetta Salad"
+  },
+  {
+   "v": "v04",
+   "role": "dish_desc",
+   "text": "sự kết hợp từ"
+  },
+  {
+   "v": "v04",
+   "role": "dish_desc",
+   "text": "vị thanh mát của dưa lưới"
+  },
+  {
+   "v": "v04",
+   "role": "dish_desc",
+   "text": "vị hơi mặn mặn của thịt nguội"
+  },
+  {
+   "v": "v04",
+   "role": "dish_desc",
+   "text": "béo béo của phô mai"
+  },
+  {
+   "v": "v04",
+   "role": "dish_desc",
+   "text": "nghe nó khá là lạ"
+  },
+  {
+   "v": "v04",
+   "role": "dish_label",
+   "text": "Chorizo Cracker"
+  },
+  {
+   "v": "v04",
+   "role": "dish_desc",
+   "text": "vẫn còn thèm phô mai nữa"
+  },
+  {
+   "v": "v04",
+   "role": "dish_desc",
+   "text": "xúc xích Chorizo + Sốt phô mai"
+  },
+  {
+   "v": "v04",
+   "role": "dish_label",
+   "text": "Ragu Risotto"
+  },
+  {
+   "v": "v04",
+   "role": "dish_desc",
+   "text": "có lựa chọn cơm + pasta"
+  },
+  {
+   "v": "v04",
+   "role": "subtitle",
+   "text": "một cái vibe rất là dịu dàng"
+  },
+  {
+   "v": "v04",
+   "role": "subtitle",
+   "text": "ấm cúng lạ thường"
+  },
+  {
+   "v": "v04",
+   "role": "subtitle",
+   "text": "lần sau thì chắc là"
+  },
+  {
+   "v": "v04",
+   "role": "subtitle",
+   "text": "tui sẽ thử đi chi nhánh\nBến Thành"
+  },
+  {
+   "v": "v04",
+   "role": "end_card",
+   "text": "Today, with you\n99 Thảo Điền, An Khánh",
+   "hl": [
+    "Today, with you"
+   ]
+  },
+  {
+   "v": "v05",
+   "role": "hook_block",
+   "text": "뚜막 타오디엔\nBUTOOMAC\nTiệm thịt nướng Hàn Quốc y như bên Hàn\ngiữa Sài Gòn"
+  },
+  {
+   "v": "v05",
+   "role": "caption",
+   "text": "Một tiệm thịt nướng mà tui khá thích\nvới thịt siêu chất lượng"
+  },
+  {
+   "v": "v05",
+   "role": "caption",
+   "text": "Không gian rộng thoáng, đa số\nlà khách Hàn ghé ăn"
+  },
+  {
+   "v": "v05",
+   "role": "caption",
+   "text": "Điểm tui thích nhất là panchan ê hề\nnhiều cỡ này nèee"
+  },
+  {
+   "v": "v05",
+   "role": "dish_desc",
+   "text": "Panchan loại nào cũng ngon,\ncũng chuẩn vị Hàn"
+  },
+  {
+   "v": "v05",
+   "role": "dish_desc",
+   "text": "Soup Kim Chi nóng hổi,\nCanh Nghêu ngọt thanh"
+  },
+  {
+   "v": "v05",
+   "role": "dish_desc",
+   "text": "Panchan đỉnh của tui là\nKim Chi Hàu beo ngon này nè"
+  },
+  {
+   "v": "v05",
+   "role": "caption",
+   "text": "Thịt bò ở quán lúc nào cũng được\nđánh giá cao nha"
+  },
+  {
+   "v": "v05",
+   "role": "dish_desc",
+   "text": "Từng thớ thịt tươi dày,\ncảm nhận rõ độ mềm mọng"
+  },
+  {
+   "v": "v05",
+   "role": "caption",
+   "text": "Thật sự ăn quá ngon luôn,\nnướng than có máy hút khói\nkhông lo bị mùi"
+  },
+  {
+   "v": "v05",
+   "role": "tip",
+   "text": "Chấm sốt hay cuộn rau đều ngon"
+  },
+  {
+   "v": "v05",
+   "role": "dish_desc",
+   "text": "Bánh Xèo Hải Sản giòn nhẹ bên ngoài,\nđầy ắp tôm, bạch tuộc thơm ngon"
+  },
+  {
+   "v": "v05",
+   "role": "dish_desc",
+   "text": "Mỳ Lạnh dai mềm trong nước\ndùng lạnh tươi mát"
+  },
+  {
+   "v": "v05",
+   "role": "end_card",
+   "text": "BUTOOMAC\n[emoji 📍] 22 Đường số 10, Phường An Khánh\n[emoji ⏰] 11h30-23h30"
+  },
+  {
+   "v": "v06",
+   "role": "hook_block",
+   "text": "~The Crab Shack~\nHải sản sốt Cajun\nngon nhất từng ăn ở Sài Gòn",
+   "parts": [
+    {
+     "role": "title",
+     "text": "~The Crab Shack~",
+     "style": "big yellow rounded serif, arched, with small stars/sparkle doodles under it"
+    },
+    {
+     "role": "subtitle",
+     "text": "Hải sản sốt Cajun\nngon nhất từng ăn ở Sài Gòn",
+     "style": "white handwritten-rounded font, 2 lines"
+    }
+   ],
+   "hl": [
+    "The Crab Shack"
+   ]
+  },
+  {
+   "v": "v06",
+   "role": "caption",
+   "text": "Nhà hàng hải sản hơn 10 năm\nnổi tiếng ở Sài Gòn",
+   "hl": [
+    "Nhà hàng hải sản hơn 10 năm"
+   ]
+  },
+  {
+   "v": "v06",
+   "role": "label",
+   "text": "*miễn phí"
+  },
+  {
+   "v": "v06",
+   "role": "dish_label",
+   "text": "Best seller\n✨Hải sản sốt Ca jun✨",
+   "parts": [
+    {
+     "role": "kicker",
+     "text": "Best seller",
+     "style": "white"
+    },
+    {
+     "role": "dish_label",
+     "text": "✨Hải sản sốt Ca jun✨",
+     "style": "yellow, sparkle emoji both sides"
+    }
+   ],
+   "hl": [
+    "Hải sản sốt Ca jun"
+   ]
+  },
+  {
+   "v": "v06",
+   "role": "dish_desc",
+   "text": "Ê hề topping, thấm đẫm sốt\n500gr crawfish + 500gr tôm sú",
+   "hl": [
+    "500gr crawfish + 500gr tôm sú"
+   ]
+  },
+  {
+   "v": "v06",
+   "role": "dish_desc",
+   "text": "Mì xào bơ tỏi ăn với\nxốt ca jun \"over hợp\" >.<"
+  },
+  {
+   "v": "v06",
+   "role": "dish_label",
+   "text": "Món tủ của tui\n✨Cua hấp sữa sốt Thái✨",
+   "parts": [
+    {
+     "role": "kicker",
+     "text": "Món tủ của tui",
+     "style": "white"
+    },
+    {
+     "role": "dish_label",
+     "text": "✨Cua hấp sữa sốt Thái✨",
+     "style": "yellow, sparkles both sides"
+    }
+   ],
+   "hl": [
+    "Cua hấp sữa sốt Thái"
+   ]
+  },
+  {
+   "v": "v06",
+   "role": "dish_desc",
+   "text": "Chời ơi xuất sắc!!!\nbéo của gạch, ngậy của sữa",
+   "hl": [
+    "béo của gạch, ngậy của sữa"
+   ]
+  },
+  {
+   "v": "v06",
+   "role": "caption",
+   "text": "Thêm miếng cơm\nno xỉuuu"
+  },
+  {
+   "v": "v06",
+   "role": "dish_label",
+   "text": "mì ý gạch cua cay",
+   "hl": [
+    "mì ý gạch cua cay"
+   ]
+  },
+  {
+   "v": "v06",
+   "role": "dish_desc",
+   "text": "Thịt cua nhiều, tươi ngọt\nxốt thấm đều sợi mì"
+  },
+  {
+   "v": "v06",
+   "role": "end_card",
+   "text": "Thèm hải sản xốt ca jun\nmình sẽ quay lại tiếp 😙"
+  },
+  {
+   "v": "v06",
+   "role": "cta",
+   "text": "Nên đặt ban trước nhé",
+   "hl": [
+    "Nên đặt ban trước nhé"
+   ]
+  },
+  {
+   "v": "v06",
+   "role": "label",
+   "text": "14 Lê Văn Miến, Thảo Điền, Q.2"
+  },
+  {
+   "v": "v07",
+   "role": "hook_block",
+   "text": "Đây là bữa ốc\nNgon nhất trong tháng vừa rồi mình ăn",
+   "parts": [
+    {
+     "role": "title",
+     "text": "Đây là bữa ốc",
+     "style": "big bold white, word-by-word reveal ('Đây' alone at 0.0s, full line from 0.5s)"
+    },
+    {
+     "role": "subtitle",
+     "text": "Ngon nhất trong tháng vừa rồi mình ăn",
+     "style": "small white, types in from 0.5s"
+    }
+   ]
+  },
+  {
+   "v": "v07",
+   "role": "hook_block",
+   "text": "Cái quán này nó ngon kiểu\nBùng nổ vị giác ~",
+   "parts": [
+    {
+     "role": "title",
+     "text": "Cái quán này nó ngon kiểu",
+     "style": "big bold white"
+    },
+    {
+     "role": "subtitle",
+     "text": "Bùng nổ vị giác ~",
+     "style": "small white, appears at 3.0s"
+    }
+   ]
+  },
+  {
+   "v": "v07",
+   "role": "subtitle",
+   "text": "Em phải chắc chắn là",
+   "speech": true
+  },
+  {
+   "v": "v07",
+   "role": "subtitle",
+   "text": "Cái nước hấp Thái nó đánh bại",
+   "speech": true
+  },
+  {
+   "v": "v07",
+   "role": "subtitle",
+   "text": "Tất cả các quán ở Hà Nội này",
+   "speech": true
+  },
+  {
+   "v": "v07",
+   "role": "subtitle",
+   "text": "Khách nhà chị đến 90%",
+   "speech": true
+  },
+  {
+   "v": "v07",
+   "role": "subtitle",
+   "text": "Sẽ là tệp khách gia đình",
+   "speech": true
+  },
+  {
+   "v": "v07",
+   "role": "subtitle",
+   "text": "Tệp khách mà sành ăn & khó chiều nhất rồi",
+   "speech": true
+  },
+  {
+   "v": "v07",
+   "role": "subtitle",
+   "text": "Nhà chị là chiều được cái tệp khách đấy",
+   "speech": true
+  },
+  {
+   "v": "v07",
+   "role": "subtitle",
+   "text": "Chị khẳng định luôn với em",
+   "speech": true
+  },
+  {
+   "v": "v07",
+   "role": "dish_label",
+   "text": "TÔM KEM"
+  },
+  {
+   "v": "v07",
+   "role": "subtitle",
+   "text": "Nếu mà không ngon nhất Hà Nội",
+   "speech": true
+  },
+  {
+   "v": "v07",
+   "role": "subtitle",
+   "text": "Thì cũng phải ngon nhì Hà Nội",
+   "speech": true
+  },
+  {
+   "v": "v07",
+   "role": "subtitle",
+   "text": "100% là không ai chê món đấy cả",
+   "speech": true
+  },
+  {
+   "v": "v07",
+   "role": "hook_block",
+   "text": "QUÁN ỐC NGON & ĐẦY ĐẶN"
+  },
+  {
+   "v": "v07",
+   "role": "subtitle",
+   "text": "Ở ngay trong khu tập thể Bách Khoa",
+   "speech": true
+  },
+  {
+   "v": "v07",
+   "role": "subtitle",
+   "text": "Bên cạnh cái sân chơi này",
+   "speech": true
+  },
+  {
+   "v": "v07",
+   "role": "subtitle",
+   "text": "Các món sốt ở đây siêu đỉnh ~",
+   "speech": true
+  },
+  {
+   "v": "v07",
+   "role": "caption",
+   "text": "TÊ CẢ NGƯỜI @@"
+  },
+  {
+   "v": "v07",
+   "role": "sticker",
+   "text": "đặc"
+  },
+  {
+   "v": "v07",
+   "role": "sticker",
+   "text": "sánh"
+  },
+  {
+   "v": "v07",
+   "role": "sticker",
+   "text": "ngậy, béo"
+  },
+  {
+   "v": "v07",
+   "role": "end_card",
+   "text": "NÀNG ỐC\nPI02 - K16 Nguyễn Hiền\nKhu tập thể Bách Khoa, Bạch Mai"
+  },
+  {
+   "v": "v08",
+   "role": "hook_block",
+   "text": "小哥火锅\nXIAO GE HOTPOT\nTiệm lẩu Trùng Khánh của anh chủ người Trung\nđang hot tại Quận 10"
+  },
+  {
+   "v": "v08",
+   "role": "caption",
+   "text": "Anh chủ siêu nhiệt tình luôn"
+  },
+  {
+   "v": "v08",
+   "role": "caption",
+   "text": "Không gian cực đẹp, tưởng ở bên Trung"
+  },
+  {
+   "v": "v08",
+   "role": "caption",
+   "text": "Nhìn đẹp lắm luônnn"
+  },
+  {
+   "v": "v08",
+   "role": "tip",
+   "text": "Nước chấm có rất nhiều loại\ncùng nhiều gia vị từ Trung"
+  },
+  {
+   "v": "v08",
+   "role": "dish_label",
+   "text": "Menu đa dạng, có thịt bò tươi,\nlá sách trắng/đen, tôm phi thuý,..."
+  },
+  {
+   "v": "v08",
+   "role": "dish_label",
+   "text": "Bò viên rồi thả lẩu đầy đủ"
+  },
+  {
+   "v": "v08",
+   "role": "caption",
+   "text": "Nước lẩu cũng nhiều loại nha,\nmình gọi Cà Chua và Trùng Khánh vị Việt"
+  },
+  {
+   "v": "v08",
+   "role": "dish_desc",
+   "text": "Ta nói nó cay tê, nhúng bò tươi ăn ngon lắm\năn cái nào cũng okela"
+  },
+  {
+   "v": "v08",
+   "role": "dish_desc",
+   "text": "Bò viên ngon nèee"
+  },
+  {
+   "v": "v08",
+   "role": "caption",
+   "text": "“Phờ-ri” do quán mới mở nè"
+  },
+  {
+   "v": "v08",
+   "role": "end_card",
+   "text": "XIAO GE HOTPOT\n424 Nguyễn Tri Phương, Phường Vườn Lài\n10h-22h"
+  },
+  {
+   "v": "v09",
+   "role": "hook_block",
+   "text": "앞마당 바베큐 가게\nTiệm đồ nướng vibe Hàn\ngiá siu hạt dẻ",
+   "parts": {
+    "kicker": "앞마당 바베큐 가게",
+    "title": "Tiệm đồ nướng vibe Hàn\ngiá siu hạt dẻ"
+   },
+   "hl": [
+    "앞마당 바베큐 가게"
+   ]
+  },
+  {
+   "v": "v09",
+   "role": "caption",
+   "text": "Quán mới mở\nnằm bên hông CMT8"
+  },
+  {
+   "v": "v09",
+   "role": "caption",
+   "text": "Không gian sân vườn\nthoáng mát"
+  },
+  {
+   "v": "v09",
+   "role": "caption",
+   "text": "Decor theo style Hàn Quốc"
+  },
+  {
+   "v": "v09",
+   "role": "price",
+   "text": "menu đa dạng, từ 30xu thui"
+  },
+  {
+   "v": "v09",
+   "role": "caption",
+   "text": "Có mấy loại soda trái cây\nhợp với đồ Hàn cực"
+  },
+  {
+   "v": "v09",
+   "role": "caption",
+   "text": "Dzô dzô"
+  },
+  {
+   "v": "v09",
+   "role": "caption",
+   "text": "Nhâm nhi mấy món đồ chiên\ngiòn rụm"
+  },
+  {
+   "v": "v09",
+   "role": "dish_label",
+   "text": "Mandu Chiên 🥟"
+  },
+  {
+   "v": "v09",
+   "role": "dish_label",
+   "text": "Tôm Chiên 🍤"
+  },
+  {
+   "v": "v09",
+   "role": "dish_label",
+   "text": "Cơm Trộn"
+  },
+  {
+   "v": "v09",
+   "role": "price",
+   "text": "chất lượng vậy mà có 50xu\ntin được khum"
+  },
+  {
+   "v": "v09",
+   "role": "dish_label",
+   "text": "Canh Rong Biển"
+  },
+  {
+   "v": "v09",
+   "role": "dish_label",
+   "text": "Canh Sườn Bò"
+  },
+  {
+   "v": "v09",
+   "role": "dish_label",
+   "text": "Miến Trộn"
+  },
+  {
+   "v": "v09",
+   "role": "dish_label",
+   "text": "Bánh Xèo"
+  },
+  {
+   "v": "v09",
+   "role": "caption",
+   "text": "Quán nấu theo khẩu vị Việt\nnên khá dễ ăn"
+  },
+  {
+   "v": "v09",
+   "role": "caption",
+   "text": "Và không thể thiếu\nthịt nướng được"
+  },
+  {
+   "v": "v09",
+   "role": "caption",
+   "text": "Thịt ba chỉ, dẻ sườn bò\năn đã miệng"
+  },
+  {
+   "v": "v09",
+   "role": "caption",
+   "text": "Rau sống và panchan\nrefill thoải mái"
+  },
+  {
+   "v": "v09",
+   "role": "caption",
+   "text": "Gọi thêm Salad Khô\năn cùng cho đỡ ngán"
+  },
+  {
+   "v": "v09",
+   "role": "caption",
+   "text": "Buổi tối đông vui nhộn nhịp,\nmấy bạn take care siêu tốt"
+  },
+  {
+   "v": "v09",
+   "role": "end_card",
+   "text": "Tiệm Nướng Trước Sân\n15 Sao Mai Quận Tân Bình\n16:30 - 22:30",
+   "hl": [
+    "Tiệm Nướng Trước Sân"
+   ]
+  },
+  {
+   "v": "v10",
+   "role": "hook_block",
+   "text": "Tròn Kitchen\nQuán ăn Nhật núp hẻm\ngiá mềm ở Quận 3",
+   "parts": {
+    "title": "Tròn Kitchen",
+    "subtitle": "Quán ăn Nhật núp hẻm\ngiá mềm ở Quận 3"
+   },
+   "hl": [
+    "Tròn Kitchen"
+   ]
+  },
+  {
+   "v": "v10",
+   "role": "subtitle",
+   "text": "cái quán này tui thấy hot trên\ntốp tốp, giá hạt zẻ"
+  },
+  {
+   "v": "v10",
+   "role": "subtitle",
+   "text": "chủ yếu nay qua ăn mấy tô\ncơm này nè"
+  },
+  {
+   "v": "v10",
+   "role": "dish_label",
+   "text": "cơm cá hồi cay"
+  },
+  {
+   "v": "v10",
+   "role": "dish_label",
+   "text": "cơm lươn"
+  },
+  {
+   "v": "v10",
+   "role": "caption",
+   "text": "trình bày là 10 điểm luôn\nngon mắt thiệt sự"
+  },
+  {
+   "v": "v10",
+   "role": "caption",
+   "text": "Cá hồi béo ăn cùng với sốt\ncay cuốn lắm"
+  },
+  {
+   "v": "v10",
+   "role": "caption",
+   "text": "cơm lươn cũng chất lượng nha"
+  },
+  {
+   "v": "v10",
+   "role": "tip",
+   "text": "Đi 2 người gọi 1 phần cơm là được rồi\nđể bụng ăn món khác kkk"
+  },
+  {
+   "v": "v10",
+   "role": "dish_desc",
+   "text": "món này là cá hồi cuộn cơm\nphô mai"
+  },
+  {
+   "v": "v10",
+   "role": "caption",
+   "text": "chưa ăn mà đã thấy ngon mắt rồi"
+  },
+  {
+   "v": "v10",
+   "role": "caption",
+   "text": "mấy món ở đây nhiều sốt gu\ntui luôn béo ngậy cực kì"
+  },
+  {
+   "v": "v10",
+   "role": "caption",
+   "text": "sashimi cũng chất lượng luôn"
+  },
+  {
+   "v": "v10",
+   "role": "end_card",
+   "text": "262C đường Lê Văn Sỹ\nPhường 14 Quận 3"
+  },
+  {
+   "v": "v11",
+   "role": "hook_block",
+   "text": "zeroism vegan\n🌿 TIỆM CAFE CHAY 🌿\nnhẹ nhàng hợp hẹn hò lắm\n˚⋆🎀⋆˚ ✧",
+   "parts": {
+    "kicker": "zeroism vegan",
+    "title": "TIỆM CAFE CHAY",
+    "subtitle": "nhẹ nhàng hợp hẹn hò lắm",
+    "sticker": "small kaomoji-like bow/sparkle decoration '˚⋆🎀⋆˚ ✧' under subtitle"
+   }
+  },
+  {
+   "v": "v11",
+   "role": "caption",
+   "text": "Chân ái của team\n\"thích ăn chay thèm cafe\"",
+   "hl": [
+    "\"thích ăn chay thèm cafe\""
+   ]
+  },
+  {
+   "v": "v11",
+   "role": "caption",
+   "text": "Nguyên liệu chế biến\nhoàn toàn thuần chay"
+  },
+  {
+   "v": "v11",
+   "role": "caption",
+   "text": "Ko dùng sữa bò, trứng, mật ong\ncheese làm từ hạt..."
+  },
+  {
+   "v": "v11",
+   "role": "caption",
+   "text": "Chời ơi thuần chay mà\nngon lắm!!!",
+   "hl": [
+    "Chời ơi thuần chay mà\nngon lắm!!!"
+   ]
+  },
+  {
+   "v": "v11",
+   "role": "dish_label",
+   "text": "• SOURDOUGH ROASTED BAGUETTE •",
+   "hl": [
+    "• SOURDOUGH ROASTED BAGUETTE •"
+   ]
+  },
+  {
+   "v": "v11",
+   "role": "dish_desc",
+   "text": "bánh mì giòn thơm, đậm đà\nkết hợp rau nấm bắt vị"
+  },
+  {
+   "v": "v11",
+   "role": "dish_label",
+   "text": "• SOURDOUGH BURGER MUSHROOM •",
+   "hl": [
+    "• SOURDOUGH BURGER MUSHROOM •"
+   ]
+  },
+  {
+   "v": "v11",
+   "role": "dish_desc",
+   "text": "burger đầy ụ topping\nthuần chay hoàn toàn"
+  },
+  {
+   "v": "v11",
+   "role": "caption",
+   "text": "Ngon lắmmm\n>.<"
+  },
+  {
+   "v": "v11",
+   "role": "dish_desc",
+   "text": "Vegan Gyoza nhân chay\nchấm sốt siu ngon >.<"
+  },
+  {
+   "v": "v11",
+   "role": "dish_label",
+   "text": "• GOCHUJANG •",
+   "hl": [
+    "• GOCHUJANG •"
+   ]
+  },
+  {
+   "v": "v11",
+   "role": "dish_desc",
+   "text": "sợi mì ý dai ngon\nnấm mối thấm xốt đậm đà"
+  },
+  {
+   "v": "v11",
+   "role": "dish_label",
+   "text": ". Café ."
+  },
+  {
+   "v": "v11",
+   "role": "dish_label",
+   "text": ". Matcha Latte .",
+   "hl": [
+    "Matcha Latte"
+   ]
+  },
+  {
+   "v": "v11",
+   "role": "caption",
+   "text": "Khá ấm cúng hợp\nhẹn hò làm việc lắm!!!",
+   "hl": [
+    "hẹn hò làm việc lắm!!!"
+   ]
+  },
+  {
+   "v": "v11",
+   "role": "end_card",
+   "text": "ZEROISM\n✨50 Nguyễn Cừ, Thảo Điền, Q.2✨",
+   "hl": [
+    "ZEROISM"
+   ]
+  },
+  {
+   "v": "v12",
+   "role": "hook_block",
+   "text": "Trời mưa\nmọi người sẽ chọn\nđi ăn mì lạnh hay canh nóng?",
+   "parts": {
+    "kicker": "Trời mưa",
+    "title": "mọi người sẽ chọn\nđi ăn mì lạnh hay canh nóng?"
+   },
+   "hl": [
+    "mì lạnh",
+    "canh nóng"
+   ]
+  },
+  {
+   "v": "v12",
+   "role": "caption",
+   "text": "Mình vừa tìm được một quán Hàn này\nở Quận 7"
+  },
+  {
+   "v": "v12",
+   "role": "caption",
+   "text": "Đáp ứng được cả 2 nhu cầu trên\nvới menu nhiều lựa chọn"
+  },
+  {
+   "v": "v12",
+   "role": "caption",
+   "text": "Đây cũng là 1 brand mới của Jin Sundae\n(nhà hàng canh lòng dồi\nnổi tiếng)"
+  },
+  {
+   "v": "v12",
+   "role": "caption",
+   "text": "Mình đi giờ trưa khá đông khách,\nquán chỉ có 1 cô đứng bếp & 1 bạn nhân viên"
+  },
+  {
+   "v": "v12",
+   "role": "caption",
+   "text": "Gọi canh lòng bò\nđược kèm một thố cơm to"
+  },
+  {
+   "v": "v12",
+   "role": "minus",
+   "text": "Canh nêm nhạt,\ncó thể thêm muối/tiêu/ớt\ncho đậm đà hơn"
+  },
+  {
+   "v": "v12",
+   "role": "dish_desc",
+   "text": "Lòng bò mềm, ko hôi\ncó trứng và miến ăn ngọt thanh"
+  },
+  {
+   "v": "v12",
+   "role": "caption",
+   "text": "Vét nồi được cơm cháy\nsiêu ngon"
+  },
+  {
+   "v": "v12",
+   "role": "minus",
+   "text": "Mì lạnh ở đây dùng sợi nhỏ dai\nmà nước chưa ngon lắm"
+  },
+  {
+   "v": "v12",
+   "role": "caption",
+   "text": "Gọi thêm soup mandu bánh gạo\năn chơi cũng ổn"
+  },
+  {
+   "v": "v12",
+   "role": "caption",
+   "text": "Panchan đơn giản"
+  },
+  {
+   "v": "v12",
+   "role": "end_card",
+   "text": "JINJI\n19 Đường số 10, khu StarHill Quận 7\n9:00 - 21:00"
+  },
+  {
+   "v": "v13",
+   "role": "hook_block",
+   "text": "일산 장군집\nQUÁN THỊT NƯỚNG\nmở đến 3h sáng\nmang đậm phong cách đường phố Hàn Quốc",
+   "parts": {
+    "kicker": "일산 장군집",
+    "title": "QUÁN THỊT NƯỚNG",
+    "subtitle": "mở đến 3h sáng\nmang đậm phong cách đường phố Hàn Quốc"
+   },
+   "hl": [
+    "일산 장군집",
+    "QUÁN THỊT NƯỚNG"
+   ]
+  },
+  {
+   "v": "v13",
+   "role": "caption",
+   "text": "Không gian giống hệt\nnhư trong phim Hàn hay xem"
+  },
+  {
+   "v": "v13",
+   "role": "caption",
+   "text": "Menu đa dạng từ thịt,\nlòng nướng đến các món kèm"
+  },
+  {
+   "v": "v13",
+   "role": "price",
+   "text": "Mình chọn combo 590xu gồm,\n600g thịt và tất cả loại lòng"
+  },
+  {
+   "v": "v13",
+   "role": "caption",
+   "text": "Kèm theo trứng hấp và\ncanh kimchi"
+  },
+  {
+   "v": "v13",
+   "role": "caption",
+   "text": "Panchan với hơn 10 loại,\ndồi, da heo, đậu kimchi..."
+  },
+  {
+   "v": "v13",
+   "role": "tip",
+   "text": "Đi từ 17h-18h\ncòn được tặng bánh hẹ"
+  },
+  {
+   "v": "v13",
+   "role": "tip",
+   "text": "Must try thêm mỳ lạnh\nđể buổi nướng ngon hơn nhen"
+  },
+  {
+   "v": "v13",
+   "role": "caption",
+   "text": "Từ hình thức đến phục vụ\n10 điểm luôn á"
+  },
+  {
+   "v": "v13",
+   "role": "caption",
+   "text": "Các bạn nhân viên sẽ nướng\ncho mình từ a-z luôn"
+  },
+  {
+   "v": "v13",
+   "role": "caption",
+   "text": "Việc của mình chỉ việc ăn thoi"
+  },
+  {
+   "v": "v13",
+   "role": "caption",
+   "text": "Quán có hành baro sốt\năn với thịt siêu cuốn"
+  },
+  {
+   "v": "v13",
+   "role": "tip",
+   "text": "Recommend gọi set để thử:\nthịt, nọng, thú linh, nấm.. đủ cả"
+  },
+  {
+   "v": "v13",
+   "role": "dish_desc",
+   "text": "Da heo chấm với\nbột đậu nành & tương đậu ✨"
+  },
+  {
+   "v": "v13",
+   "role": "caption",
+   "text": "Cuốn với rau hay ăn kèm mì lạnh\nđều đỉnh"
+  },
+  {
+   "v": "v13",
+   "role": "caption",
+   "text": "Húp miếng canh nóng hổi\nbao phê"
+  },
+  {
+   "v": "v13",
+   "role": "caption",
+   "text": "Càng về tối càng đông\nmà mấy bạn vẫn siêu nhiệt tình"
+  },
+  {
+   "v": "v13",
+   "role": "end_card",
+   "text": "JANG GUN BBQ\nS4-1 chung cư Hưng Vượng 2,\nđường số 6, p.Tân Phong Q7\n11:00 - 3:00",
+   "hl": [
+    "JANG GUN BBQ"
+   ]
+  },
+  {
+   "v": "v14",
+   "role": "hook_block",
+   "text": "Hẹn hò người iu\nTHỊT NƯỚNG HÀN QUỐC\nNổi tiếng da heo nướng siu ngon\nkhông gian ấm cúng hệt phim Hàn",
+   "parts": {
+    "kicker": "Hẹn hò người iu",
+    "title": "THỊT NƯỚNG HÀN QUỐC",
+    "subtitle": "Nổi tiếng da heo nướng siu ngon\nkhông gian ấm cúng hệt phim Hàn"
+   }
+  },
+  {
+   "v": "v14",
+   "role": "caption",
+   "text": "Menu giá mềm\ntới phải gọi da heo nướng"
+  },
+  {
+   "v": "v14",
+   "role": "caption",
+   "text": "Panchan đa dạng\nPhờ ri lun nè 😚"
+  },
+  {
+   "v": "v14",
+   "role": "caption",
+   "text": "Nhân viên nướng kĩ\nép hết mỡ ra"
+  },
+  {
+   "v": "v14",
+   "role": "dish_desc",
+   "text": "Da heo giòn rụm, dai nhẹ\nchấm bột đậu nành thơm lắm"
+  },
+  {
+   "v": "v14",
+   "role": "caption",
+   "text": "Kêu thêm lòng bò\nnhâm nhi chill chill"
+  },
+  {
+   "v": "v14",
+   "role": "caption",
+   "text": "Nhân viên nướng dùm\nchỉ việc ăn thôi"
+  },
+  {
+   "v": "v14",
+   "role": "caption",
+   "text": "Kêu thử\nThịt ba chỉ 1mm"
+  },
+  {
+   "v": "v14",
+   "role": "dish_desc",
+   "text": "Mềm thơm cuốn kèm rau\nchấm sốt ngon xỉu"
+  },
+  {
+   "v": "v14",
+   "role": "dish_desc",
+   "text": "Sườn bò không xương\nchấm muối hợp vị 😋"
+  },
+  {
+   "v": "v14",
+   "role": "caption",
+   "text": "Còn nhiều món ăn khác\nPhô mai viên, mì lạnh\nsúp đậu hũ non\nmón nào cũng ngon"
+  },
+  {
+   "v": "v14",
+   "role": "caption",
+   "text": "Phờ ri nước suối, khăn\ncho khách tới quán"
+  },
+  {
+   "v": "v14",
+   "role": "caption",
+   "text": "Không gian 3 tầng\nấm cúng hợp hẹn hò"
+  },
+  {
+   "v": "v14",
+   "role": "end_card",
+   "text": "BBQ ÔNG MẬP\n📍372 Võ Văn Kiệt, Cô Giang, Q.1",
+   "hl": [
+    "BBQ ÔNG MẬP"
+   ]
+  }
+ ],
+ "_stats_note": "Số liệu lấy 2026-12-25 bằng yt-dlp (lượt xem, tim, bình luận, chia sẻ; rate=(tim+bl+share)/xem). v12-v14 chưa có mã video."
+}

@@ -6,3 +6,5 @@ sqlite3.dll
 sqlite3.def
 *.db
 .env
+__pycache__/
+deliver/

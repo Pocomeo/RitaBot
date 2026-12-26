@@ -1,0 +1,209 @@
+{
+ "output": "vlog_quan.mp4",
+ "style": "vlog_diary",
+ "grade": "appetite_warm",
+ "grade_strength": 0.8,
+ "beat_sync": true,
+ "music": {
+  "src": "audio/music.mp3",
+  "start": 0,
+  "gain_db": -6,
+  "mix": false
+ },
+ "voiceover": {
+  "src": "audio/vo.wav",
+  "at": 0.4,
+  "gain_db": 0
+ },
+ "clip_audio_db": -14,
+ "watermark": "@cyhub.food",
+ "clips": [
+  {
+   "src": "footage/hero_pour.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/hero_pour2.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/table_overview.mp4",
+   "in": 0.0,
+   "beats": 2,
+   "section": true
+  },
+  {
+   "src": "footage/me_eating.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/storefront.mp4",
+   "in": 0.0,
+   "beats": 4,
+   "section": true
+  },
+  {
+   "src": "footage/kitchen.mp4",
+   "in": 0.0,
+   "beats": 4,
+   "section": true
+  },
+  {
+   "src": "footage/dish1_close.mp4",
+   "in": 0.0,
+   "beats": 2,
+   "section": true
+  },
+  {
+   "src": "footage/dish1_lift.mp4",
+   "in": 0.0,
+   "beats": 2,
+   "speed": 0.7,
+   "food_sfx": "slurp_noodles",
+   "food_sfx_at": 0.1
+  },
+  {
+   "src": "footage/me_bite1.mp4",
+   "in": 0.0,
+   "beats": 3,
+   "food_sfx": "chew",
+   "food_sfx_at": 0.2
+  },
+  {
+   "src": "footage/dish2_close.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/dish2_lift.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/me_bite2.mp4",
+   "in": 0.0,
+   "beats": 3
+  },
+  {
+   "src": "footage/dish3_close.mp4",
+   "in": 0.0,
+   "beats": 2
+  },
+  {
+   "src": "footage/me_reaction.mp4",
+   "in": 0.0,
+   "beats": 3
+  },
+  {
+   "src": "footage/space.mp4",
+   "in": 0.0,
+   "beats": 4,
+   "section": true
+  },
+  {
+   "src": "footage/sign.mp4",
+   "in": 0.0,
+   "beats": 4,
+   "fade_out": true,
+   "section": true
+  }
+ ],
+ "texts": [
+  {
+   "block": [
+    {
+     "role": "title",
+     "text": "hủ tíu mì gà cá"
+    },
+    {
+     "role": "subtitle",
+     "text": "ngon ngon · quận 3"
+    }
+   ],
+   "start": 0,
+   "end": "c3e",
+   "y": 0.16,
+   "anim": "fade"
+  },
+  {
+   "role": "caption",
+   "text": "tui không lớn lên ở Sài Gòn",
+   "start": "c4",
+   "end": "c4e"
+  },
+  {
+   "role": "caption",
+   "text": "nên vị hủ tiếu ở đây lạ lắm",
+   "start": "c5",
+   "end": "c5e"
+  },
+  {
+   "role": "dish",
+   "text": "hủ tiếu khô",
+   "start": "c6",
+   "end": "c8e"
+  },
+  {
+   "role": "dish_desc",
+   "text": "có sốt trộn + {tóp mỡ} ăn chung rất là cuốn",
+   "start": "c6",
+   "end": "c7e"
+  },
+  {
+   "role": "dish_desc",
+   "text": "cá ngọt và tươi, không tanh",
+   "start": "c8",
+   "end": "c8e"
+  },
+  {
+   "role": "dish",
+   "text": "mì cá cay",
+   "start": "c9",
+   "end": "c11e"
+  },
+  {
+   "role": "dish_desc",
+   "text": "cay kiểu {cay tê tê}, ăn xong tê cả môi",
+   "start": "c9",
+   "end": "c10e"
+  },
+  {
+   "role": "dish_desc",
+   "text": "người không ăn cay vẫn ăn được",
+   "start": "c11",
+   "end": "c11e"
+  },
+  {
+   "role": "minus",
+   "text": "nói thiệt là giờ trưa {hơi chật},\nđi nhóm đông hơi khó ngồi",
+   "start": "c12",
+   "end": "c13e"
+  },
+  {
+   "role": "caption",
+   "text": "mà dù quán đông, món vẫn ra đều",
+   "start": "c14",
+   "end": "c14e"
+  },
+  {
+   "block": [
+    {
+     "role": "end_title",
+     "text": "Tên Quán"
+    },
+    {
+     "role": "end_line",
+     "text": ":pin: Địa chỉ, Quận, HCM\n:clock: 6h - 21h"
+    }
+   ],
+   "start": "c15",
+   "end": "end"
+  }
+ ],
+ "_note": "House rule: no background music in the export (user adds the sound in TikTok). music.src is only used for the beat grid; set music.mix true if the user asks for music baked in.",
+ "auto_sfx": "cyhub",
+ "intro_sfx": "intro_trend"
+}
