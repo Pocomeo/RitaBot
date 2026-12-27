@@ -228,6 +228,11 @@ def lint(plan, styles, cards, clips_info=None):
             if miss:
                 F(f"karaoke: font không có ký tự {''.join(miss)!r} trong lời thuyết minh")
     joined = "\n".join(strip_markup(t) for _, t in all_text).lower()
+    try:
+        import emotion
+        emotion.lint(plan, joined, Wn, F)
+    except ImportError:
+        pass
     if client_rules:
         for pat, hint in BANNED:
             for m in re.finditer(pat, joined, flags=re.I):

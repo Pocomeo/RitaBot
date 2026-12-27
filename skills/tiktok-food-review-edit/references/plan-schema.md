@@ -214,3 +214,11 @@ Clip có `meme_fx: "shake"` không bao giờ bị chống rung. Kết quả ch�
 - `word_pop`: 1 từ (≤ 2 tiếng) mỗi lần, IN HOA vàng viền đen, bật nảy 118%→100%, y 0,6. Hợp video nấu có giọng đọc, chủ quán nói nhanh.
 - `genz_lower`: cụm 3–5 chữ thường, trắng nhỏ, bóng mờ, y 0,72. Hợp vlog, GRWM, day in my life, người nói vào camera.
 - `words`, `y`, `style` vẫn ghi đè được.
+
+## Cảm xúc (emotion / moment), chi tiết ở `emotion.md`
+```jsonc
+"emotion": {"arc": "am_ap"},      // am_ap | bat_ngo | hoai_niem | hao_huc | cam_dong ; false = tắt nhắc nhở
+// trong clip:
+"moment": "slow"                  // slow | breath | react | true  (1–2 clip/video)
+"audio_fade_out": 0.3             // hạ âm cuối clip (engine tự đặt cho clip trước khoảnh khắc)
+```

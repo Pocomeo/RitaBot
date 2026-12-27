@@ -1,6 +1,6 @@
 ---
 name: tiktok-food-review-edit
-description: LUÔN dùng skill này cho MỌI yêu cầu edit/dựng/cắt ghép video của sếp (TikTok, Reels, Shorts, video review quán ăn, đồ ăn, nhà hàng, cafe, spa, beauty, F&B cho CY HUB và khách), kể cả khi sếp chỉ nói ngắn 'edit video này', 'dựng video', 'làm video', 'chỉnh video', 'ghép meme', 'chèn chữ', 'chỉnh màu', 'làm hàng loạt video trend'. Phong cách reviewer Sài Gòn (Đi Ăn Thôi, Đi Đi Ngại Chi, diuanhlaca). Có engine render, cắt theo beat, 32 preset chữ tiếng Việt (có trend Gen Z/vlog 2026), chống rung, chỉnh màu ngon mắt, SFX đồ ăn + âm cute, thư viện meme, lời văn tự nhiên có chê nhẹ, và hệ thống tự kiểm lỗi bắt buộc (font, dấu, màu chưa chỉnh, chữ lệch, từ cấm, giọng quảng cáo) trước khi gửi.
+description: LUÔN dùng skill này cho MỌI yêu cầu edit/dựng/cắt ghép video của sếp (TikTok, Reels, Shorts, video review quán ăn, đồ ăn, nhà hàng, cafe, spa, beauty, F&B cho CY HUB và khách), kể cả khi sếp chỉ nói ngắn 'edit video này', 'dựng video', 'làm video', 'chỉnh video', 'ghép meme', 'chèn chữ', 'chỉnh màu', 'làm hàng loạt video trend'. Phong cách reviewer Sài Gòn (Đi Ăn Thôi, Đi Đi Ngại Chi, diuanhlaca). Có engine render, cắt theo beat, 32 preset chữ tiếng Việt (có trend Gen Z/vlog 2026), chống rung, chỉnh màu ngon mắt, SFX đồ ăn + âm cute, thư viện meme, lời văn tự nhiên có chê nhẹ, dựng có cảm xúc (khoảnh khắc chính, nhịp lặng, kể chuyện), và hệ thống tự kiểm lỗi bắt buộc (font, dấu, màu chưa chỉnh, chữ lệch, từ cấm, giọng quảng cáo) trước khi gửi.
 ---
 
 # TikTok food & spa review edit — engine + kiểm soát chất lượng
@@ -40,6 +40,7 @@ và **không bao giờ gửi video lỗi**: render.py tự chặn lỗi trước
 2. **Xem footage**: `analyze_clips.py` + `stabilize.py folder footage/` (clip nào rung, chế độ gợi ý; render tự chống rung
    clip rung > 1,2% — `"stabilize": "auto"` mặc định, ép `"tripod"`/`"smooth"`/`false` theo clip), mở từng `*_sheet.jpg`. Ghi: nội dung, khoảnh khắc đắt (rưới, kéo phô mai,
    gắp, cắn, khói), chỗ có chữ/biển/số điện thoại, mặt người.
+2b. **Cảm xúc trước, món sau** (`references/emotion.md`): chọn mạch `"emotion": {"arc": ...}` (am_ap · bat_ngo · hoai_niem · hao_huc · cam_dong), dàn 5 nhịp (lý do, mong đợi, khoảnh khắc, cảm nhận, lắng), đánh dấu 1–2 clip đẹp nhất bằng `"moment": "slow" | "breath" | "react"`, viết đúng 1 câu cảm giác thật lòng ngôi thứ nhất, để im chữ ở khoảnh khắc chính.
 3. **Chọn preset + grade** (bảng §Preset). Khách Gen Z, vlog, ASMR, quán sang thì xem `references/trend-2026.md` §5 để chọn preset trend. Làm nhiều video: mỗi video preset khác, footage không lặp, mở/kết khác nhau.
    Xác định mô hình quán -> `lang_lib.py suggest "<mô tả quán>"` chọn 1–2 câu ngoại ngữ (nếu quán nước ngoài).
 4. **Viết chữ GIỐNG MẪU THẬT** — đọc `references/text-corpus.md` trước tiên: chọn 1–2 video mẫu gần quán nhất
@@ -153,7 +154,7 @@ câu sáo rỗng kiểu quảng cáo · khen tuyệt đối không có ý chê n
 chuyển cảnh xoay/lật · màu cam lè, da đỏ, phô mai cháy sáng · chữ dưới y 1450 hoặc sát cột nút phải · tự convert HDR trước.
 
 ## Tài liệu
-`references/text-corpus.md` (CHỮ THẬT 14 video mẫu + khuôn câu — đọc trước khi viết) · `references/layout.md` (bố cục cân đối đo từ video top) · `references/trend-2026.md` (trend Gen Z/vlog/food 2026: 6 kiểu chữ, format, nhịp, âm thanh) · `references/style-bible.md` (10 video mẫu + 10 bố cục chữ–món–người) · `references/caption-copywriting.md` ·
+`references/text-corpus.md` (CHỮ THẬT 14 video mẫu + khuôn câu — đọc trước khi viết) · `references/layout.md` (bố cục cân đối đo từ video top) · `references/trend-2026.md` (trend Gen Z/vlog/food 2026: 6 kiểu chữ, format, nhịp, âm thanh) · `references/emotion.md` (**cảm xúc**: kể chuyện 5 nhịp, khoảnh khắc chính, nhịp lặng, viết chữ thật lòng) · `references/style-bible.md` (10 video mẫu + 10 bố cục chữ–món–người) · `references/caption-copywriting.md` ·
 `references/voice-script-writing.md` · `references/qc-checklist.md` · `references/multilang.md` · `references/cute-chars.md` · `references/sfx-catalog.md` · `references/meme-catalog.md` · `references/spa.md` · `references/plan-schema.md`.
 
 - Emoji màu (😋✨📍…) tự được đổi sang kaomoji/biểu tượng vẽ để không lỗi ô vuông.

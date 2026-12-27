@@ -185,6 +185,8 @@ def run_qc(v, quiet=False):
             med = sorted(gaps)[len(gaps) // 2]
             if str(man.get("style", "")).startswith("spa"):
                 lo, hi, ref = 1.3, 2.9, "spa: 1.6–2.5s"
+            elif man.get("emotion") in ("am_ap", "hoai_niem", "cam_dong"):
+                lo, hi, ref = 1.2, 4.5, "video cảm xúc (phóng sự/kể chuyện): 2–3.5s, cho khoảnh khắc thở"
             elif man.get("style") in ("genz_box", "genz_minimal", "aesthetic_serif", "rank_mukbang", "vlog_diary"):
                 lo, hi, ref = 1.2, 4.2, "trend vlog/food 2026: 2.7–3.4s"
             elif man.get("voice") == "thuyet_minh":

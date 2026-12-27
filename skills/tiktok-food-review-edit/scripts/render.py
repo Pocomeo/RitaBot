@@ -339,6 +339,8 @@ def make_segment(c, i, plan, tmpdir, crf=16):
         vf.append(m.rstrip(","))
     if exp:
         vf.append(f"eq=brightness={exp}")
+    if plan.get("_emotion_grade_add") and not c.get("meme"):
+        vf.append(plan["_emotion_grade_add"])
     strength = float(c.get("grade_strength", plan.get("grade_strength", 1.0)))
     if strength >= 0.99 or grade == "null":
         vf.append(grade)
@@ -381,7 +383,11 @@ def make_segment(c, i, plan, tmpdir, crf=16):
         at.append(f"atempo={s}")
         gain = c.get("audio_db")
         a_chain = f"[0:a]aresample=48000,aformat=channel_layouts=stereo,{','.join(at)}" + (f",volume={db(gain)}" if gain is not None else "")
-        a_chain += f",apad,atrim=duration={dur},asetpts=PTS-STARTPTS[a]"
+        afo = float(c.get("audio_fade_out") or 0)
+        if afo > 0:   # nhịp lặng trước khoảnh khắc chính
+            a_chain += f",apad,atrim=duration={dur},afade=t=out:st={max(0, dur - afo):.3f}:d={afo:.3f},asetpts=PTS-STARTPTS[a]"
+        else:
+            a_chain += f",apad,atrim=duration={dur},asetpts=PTS-STARTPTS[a]"
     else:
         a_chain = f"[1:a]atrim=duration={dur}[a]"
     fc = f"[0:v]{','.join(vf)}[v];{a_chain}"
@@ -961,7 +967,7 @@ def pro_sfx(plan, events):
                 if any(abs(at - m) < 6 for m in memes):
                     continue
                 memes.append(at)
-            if pr == 1 and (any(abs(at - k["at"]) < 2.2 for k in kept if k["_prio"] == 1) or any(abs(at - m) < 4 for m in memes)):
+            if pr == 1 and (any(abs(at - k["at"]) < float(plan.get("_ui_gap", 2.2)) for k in kept if k["_prio"] == 1) or any(abs(at - m) < 4 for m in memes)):
                 continue
             if pr <= 2 and len(kept) >= max(4, total / 1.4):
                 continue
@@ -1007,6 +1013,8 @@ def main():
         out = os.path.splitext(out)[0] + "_nomusic.mp4"
     music = plan.get("music")
     grid = beat_grid(music, 240) if music and (plan.get("beat_sync") or any("beats" in c for c in plan["clips"])) else []
+    import emotion
+    emotion.apply(plan)   # khoảnh khắc chính, nhịp lặng, mạch cảm xúc (không đổi thời lượng clip)
     total = schedule(plan, grid)
     if plan.get("max_duration"):
         total = min(total, plan["max_duration"])
@@ -1155,6 +1163,7 @@ def main():
         plan["_total"] = total
         events = pro_sfx(plan, auto_sfx(plan, cards) + food_and_intro_sfx(plan) + auto_food_foley(plan, cards)
                          + [dict(e, _explicit=True) for e in plan.get("sfx", [])])
+        events = emotion.quiet_sfx(plan, events)
         plan["_sfx_events"] = [{k: e.get(k) for k in ("name", "src", "at", "gain_db", "_rate")} for e in events]
         for k, e in enumerate(events):
             p = sfx_path(e.get("src") or e["name"])
@@ -1211,6 +1220,7 @@ def main():
 
 def write_manifest(plan, cards, total, out):
     man = {"duration": total, "style": plan.get("style"), "grade": plan.get("grade"),
+           "emotion": (plan.get("emotion") or {}).get("arc") if isinstance(plan.get("emotion"), dict) else None,
            "cuts": [c["_start"] for c in plan["clips"]],
            "clips": [{k: c.get(k) for k in ("src", "in", "speed", "focus", "_start", "_dur", "layout", "meme", "meme_fx", "_stab")}
                      for c in plan["clips"]],
