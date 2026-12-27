@@ -541,7 +541,9 @@ def quiet_anchors(plan):
 def build_cards(plan, styles, tmpdir, total):
     preset = plan.get("style", "review_bold")
     cards = []
-    auto_layout = plan.get("layout", "auto") == "auto" and not str(preset).startswith("spa_")
+    # preset đặt phụ đề ở nửa dưới có chủ ý (trend phụ đề 1/4 dưới: genz_box, aesthetic_serif…) -> giữ nguyên
+    low_caps = float(styles.get(preset, {}).get("caption", {}).get("y", 0.3)) > 0.5
+    auto_layout = plan.get("layout", "auto") == "auto" and not str(preset).startswith("spa_") and not low_caps
     g_y, per_clip = quiet_anchors(plan) if auto_layout else (None, {})
     if g_y is not None:
         plan["_layout"] = {"caption_y": g_y, "moved": per_clip}

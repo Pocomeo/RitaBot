@@ -40,7 +40,7 @@ và **không bao giờ gửi video lỗi**: render.py tự chặn lỗi trước
 2. **Xem footage**: `analyze_clips.py` + `stabilize.py folder footage/` (clip nào rung, chế độ gợi ý; render tự chống rung
    clip rung > 1,2% — `"stabilize": "auto"` mặc định, ép `"tripod"`/`"smooth"`/`false` theo clip), mở từng `*_sheet.jpg`. Ghi: nội dung, khoảnh khắc đắt (rưới, kéo phô mai,
    gắp, cắn, khói), chỗ có chữ/biển/số điện thoại, mặt người.
-3. **Chọn preset + grade** (bảng §Preset). Làm nhiều video: mỗi video preset khác, footage không lặp, mở/kết khác nhau.
+3. **Chọn preset + grade** (bảng §Preset). Khách Gen Z, vlog, ASMR, quán sang thì xem `references/trend-2026.md` §5 để chọn preset trend. Làm nhiều video: mỗi video preset khác, footage không lặp, mở/kết khác nhau.
    Xác định mô hình quán -> `lang_lib.py suggest "<mô tả quán>"` chọn 1–2 câu ngoại ngữ (nếu quán nước ngoài).
 4. **Viết chữ GIỐNG MẪU THẬT** — đọc `references/text-corpus.md` trước tiên: chọn 1–2 video mẫu gần quán nhất
    (`text_corpus.py style vNN`), viết từng câu theo khuôn câu thật cùng vai trò (`text_corpus.py show dish_desc`…),
@@ -82,6 +82,8 @@ Food (học từ video mẫu + preset cũ của CY HUB): `A_condensed` (Xiao Ge)
 `H_kol_fast` (KOL nhanh) · `I_doodle` · `review_bold` · `brand_script` · `cute_hand` · `vlog_diary` (diuanhlaca) ·
 `pastel_pop` · `street_night` · `cafe_chill` (cafe chay/healthy/hẹn hò — Đi Ăn Thôi Zeroism) · `korean_pop` (quán Hàn/chủ nước ngoài: logo chữ Hàn trong oval vẽ tay, tên quán chữ tròn dày vàng kem, dòng 2 có sao trong lòng chữ — dùng role `title2`) · `story_dark` (@utcungdidau: hook câu hỏi lựa chọn có chữ gõ từng ký tự, caption nhỏ, nhận xét thật, màu cine_dark) ·
 `bbq_night` (quán nướng đêm: tên quán vàng viền nâu uốn cong, end card từng dòng trên hộp đen) · `brand_bold` (nhà hàng sang: hàng ngang [:pin: Quận 2] [Korean BBQ] [감동] + tên quán chữ siêu đậm trắng + 2 dòng chữ hoa hẹp) · `korean_yellow` (khối chữ ở 1/3 dưới đè vỉ nướng: tên Hàn chữ khối vàng rất to + tên Latin vàng + 2 dòng mô tả trắng) · `sparkle_float` (Đi Ăn Thôi: chữ Hàn viết tay ~ ~, QUÁN NƯỚNG HÀN trắng có sao viền nhấp nháy, cả khối lơ lửng/thở nhẹ) · `date_night` (hẹn hò quán nướng: kicker viết tay nghiêng đung đưa `"idle": ["swing"]` + tiêu đề trắng siêu đậm + 2 dòng mô tả; end card tên quán + địa chỉ ở trên) · `question_hook` (hook câu hỏi theo địa điểm: kaomoji ฅ^•ﻌ•^ฅ + "SÀI GÒN" chữ tròn dày kem + "Quán ăn healthy ở đâu ngon ?").
+**Trend Gen Z / vlog 2026** (đo từ 2.729 video trend + xem 91 video đồ ăn/vlog hot, chi tiết `references/trend-2026.md`): `genz_box` (hook chữ trắng trong hộp đỏ bo góc, nhãn món hộp trắng, phụ đề nhỏ 1/4 dưới) · `genz_minimal` (1 nhãn chữ thường siêu nhỏ giữa khung, ASMR/cozy) · `aesthetic_serif` (serif nghiêng sang, nhãn giá "Món: 45k" mỗi cảnh) · `rank_mukbang` (tiêu đề tròn đậm, từ nhấn vàng, chấm điểm 7/10 theo series).
+Phụ đề theo giọng: `"karaoke": {"mode": "karaoke" | "word_pop" | "genz_lower"}` (thuyết minh 2–3 chữ tô vàng / 1 từ IN HOA bật nảy / cụm chữ thường nhỏ kiểu vlog).
 Spa: `spa_luxe` · `spa_soft` · `spa_clean` · `spa_vintage` (chi tiết `references/spa.md`).
 Mỗi preset có role: kicker, title, subtitle, caption, dish, dish_desc, minus, note, end_title, end_line, watermark,
 bubble (chat POV), label, pov, stamp, meme_top, meme_bottom. Markup: `{keyword}` tô màu · `\n` · `:pin: :clock: :star: :heart: :spark:`.
@@ -151,7 +153,7 @@ câu sáo rỗng kiểu quảng cáo · khen tuyệt đối không có ý chê n
 chuyển cảnh xoay/lật · màu cam lè, da đỏ, phô mai cháy sáng · chữ dưới y 1450 hoặc sát cột nút phải · tự convert HDR trước.
 
 ## Tài liệu
-`references/text-corpus.md` (CHỮ THẬT 14 video mẫu + khuôn câu — đọc trước khi viết) · `references/layout.md` (bố cục cân đối đo từ video top) · `references/style-bible.md` (10 video mẫu + 10 bố cục chữ–món–người) · `references/caption-copywriting.md` ·
+`references/text-corpus.md` (CHỮ THẬT 14 video mẫu + khuôn câu — đọc trước khi viết) · `references/layout.md` (bố cục cân đối đo từ video top) · `references/trend-2026.md` (trend Gen Z/vlog/food 2026: 6 kiểu chữ, format, nhịp, âm thanh) · `references/style-bible.md` (10 video mẫu + 10 bố cục chữ–món–người) · `references/caption-copywriting.md` ·
 `references/voice-script-writing.md` · `references/qc-checklist.md` · `references/multilang.md` · `references/cute-chars.md` · `references/sfx-catalog.md` · `references/meme-catalog.md` · `references/spa.md` · `references/plan-schema.md`.
 
 - Emoji màu (😋✨📍…) tự được đổi sang kaomoji/biểu tượng vẽ để không lỗi ô vuông.

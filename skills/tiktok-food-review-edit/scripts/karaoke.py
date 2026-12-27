@@ -7,7 +7,9 @@ plan.json:
     "srt": "audio/vo.srt",               // phụ đề VoiceStudio xuất ra (khuyên dùng: đúng thời gian nhất)
     // hoặc "script": "Ở Seoul, mười một nghìn won...",  + "start": 0.3, "end": 95  (chia theo số tiếng + dấu câu)
     // hoặc "lines": [{"text": "...", "start": 0.0, "end": 3.2}, ...]
-    "words": 3,                         // số tiếng mỗi cụm (2–3)
+    "mode": "karaoke",                  // "karaoke" (2–3 chữ IN HOA tô vàng) | "word_pop" (1 chữ/lần bật nảy, food voice-over)
+                                        // | "genz_lower" (cụm 3–5 chữ thường nhỏ ở 1/4 dưới: vlog, GRWM, day in my life)
+    "words": 3,                         // số tiếng mỗi cụm (ghi đè mode)
     "y": 0.655,                         // tâm dòng phụ đề (ngay dưới khung video ngang khi dùng letterbox_blur)
     "style": {"size": 62, "hl": "#FFE600"}   // ghi đè style mặc định (tuỳ chọn)
   }
@@ -23,6 +25,19 @@ W, H, FPS = 1080, 1920, 30
 BAND = 200  # px height of the subtitle band
 DEFAULT_STYLE = {"font": "BeVietnamPro-Black.ttf", "size": 62, "color": "#FFFFFF", "hl": "#FFE600", "upper": True,
                  "stroke": [6, "#000000"], "shadow": [0, 5, 6, 0.9, "#000000"], "max_w": 1000, "fit": True}
+# kiểu phụ đề trend 2026 (đo từ video hot: food voice-over, GRWM/vlog, ASMR)
+MODES = {
+    # 1 từ (≤2 tiếng)/lần IN HOA, bật nảy (food voice-over kiểu "STICKY · SUN-DRIED · SEASONED"), giữa khung hơi thấp
+    "word_pop": {"words": 2, "y": 0.6, "pop": True,
+                 "style": {"font": "BeVietnamPro-Black.ttf", "size": 58, "color": "#FFE600", "hl": "#FFE600", "upper": True,
+                           "stroke": [5, "#000000"], "shadow": [0, 4, 6, 0.85, "#000000"], "max_w": 900, "fit": True}},
+    # cụm 3–5 chữ thường, nhỏ, sạch, không viền dày, 1/4 dưới (vlog / GRWM / day in my life)
+    "genz_lower": {"words": 4, "y": 0.72, "pop": False, "no_hl": True,
+                   "style": {"font": "BeVietnamPro-Bold.ttf", "size": 38, "color": "#FFFFFF", "hl": "#FFFFFF", "upper": False,
+                             "shadow": [0, 2, 6, 0.85, "#000000"], "max_w": 880, "fit": True}},
+    # mặc định cũ: 2–3 chữ IN HOA, chữ đang đọc tô vàng (thuyết minh)
+    "karaoke": {"words": 3, "y": 0.655, "pop": False, "style": {}},
+}
 PAUSE = {",": 1.0, ";": 1.2, ":": 1.0, ".": 1.8, "!": 1.8, "?": 1.8, "…": 2.0}
 
 
@@ -158,7 +173,8 @@ def items(plan):
     k = plan.get("karaoke") or {}
     ws = word_times(plan_lines(k, plan))
     res = []
-    for ch in chunks(ws, int(k.get("words", 3))):
+    md = MODES.get(k.get("mode", "karaoke"), MODES["karaoke"])
+    for ch in chunks(ws, int(k.get("words", md["words"]))):
         res.append({"words": [_clean(w[0]) for w in ch], "times": [(w[1], w[2]) for w in ch],
                     "start": ch[0][1], "end": ch[-1][2]})
     # keep each chunk on screen until the next one starts (no flicker in short pauses)
@@ -173,7 +189,11 @@ def build_track(plan, tmpdir, total, run):
     k = plan.get("karaoke")
     if not k:
         return None, []
+    md = MODES.get(k.get("mode", "karaoke"), MODES["karaoke"])
     st = dict(DEFAULT_STYLE)
+    if md["style"]:
+        st = {kk: vv for kk, vv in st.items() if kk != "stroke"} if "stroke" not in md["style"] else st
+        st.update(md["style"])
     st.update(k.get("style") or {})
     its = items(plan)
     if not its:
@@ -190,7 +210,13 @@ def build_track(plan, tmpdir, total, run):
             e = it["times"][wi + 1][0] if wi + 1 < len(it["times"]) else it["end"]
             if s > t + 0.01:
                 seq.append((blank, s - t))
-            txt = " ".join(("{" + w + "}") if j == wi else w for j, w in enumerate(it["words"]))
+            if md.get("no_hl"):
+                if wi:          # whole phrase at once, no per-word highlight
+                    continue
+                e = it["end"]
+                txt = " ".join(it["words"])
+            else:
+                txt = " ".join(("{" + w + "}") if j == wi else w for j, w in enumerate(it["words"]))
             img = textcard.render(txt, st)
             vb = textcard.visual_box(img)
             maxw = int(k.get("max_w", 760))  # stay clear of TikTok's right-hand buttons
@@ -204,10 +230,19 @@ def build_track(plan, tmpdir, total, run):
             band.alpha_composite(img.crop((max(0, int(cx - W / 2)), max(0, int(cy - BAND / 2)),
                                            min(img.width, int(cx + W / 2)), min(img.height, int(cy + BAND / 2)))),
                                  (max(0, int(W / 2 - cx)), max(0, int(BAND / 2 - cy))))
+            dur_ = max(1.0 / FPS, e - s)
+            if md.get("pop") and dur_ > 4 / FPS:   # pop-in: 118% -> 106% -> 100% over 3 frames
+                for sc in (1.18, 1.06):
+                    big = band.resize((int(W * sc), int(BAND * sc)))
+                    fr_ = Image.new("RGBA", (W, BAND), (0, 0, 0, 0))
+                    fr_.alpha_composite(big.crop((int((big.width - W) / 2), int((big.height - BAND) / 2),
+                                                  int((big.width - W) / 2) + W, int((big.height - BAND) / 2) + BAND)))
+                    pp = os.path.join(d, f"k{n:05d}.png"); n += 1
+                    fr_.save(pp); seq.append((pp, 1.0 / FPS)); dur_ -= 1.0 / FPS
             p = os.path.join(d, f"k{n:05d}.png"); n += 1
             band.save(p)
-            seq.append((p, max(1.0 / FPS, e - s)))
-            t = s + max(1.0 / FPS, e - s)
+            seq.append((p, dur_))
+            t = s + max(1.0 / FPS, e - s) if not md.get("no_hl") else e
     if total > t:
         seq.append((blank, total - t))
     lst = os.path.join(d, "list.txt")
@@ -218,7 +253,7 @@ def build_track(plan, tmpdir, total, run):
     mov = os.path.join(d, "karaoke.mov")
     run(["ffmpeg", "-nostdin", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst,
          "-vf", f"fps={FPS},format=rgba", "-c:v", "qtrle", "-t", f"{total:.3f}", mov])
-    y = float(k.get("y", 0.655))
+    y = float(k.get("y", md["y"]))
     card = {"png": mov, "video": True, "start": 0.0, "end": total, "cx": W / 2, "cy": y * H, "w": W, "h": BAND,
             "anim": "none", "role": "karaoke", "box": (W / 2 - widest / 2, y * H - 40, W / 2 + widest / 2, y * H + 40), "k": 9999,
             "text": "(karaoke)"}

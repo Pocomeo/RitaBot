@@ -181,12 +181,14 @@ def run_qc(v, quiet=False):
             med = sorted(gaps)[len(gaps) // 2]
             if str(man.get("style", "")).startswith("spa"):
                 lo, hi, ref = 1.3, 2.9, "spa: 1.6–2.5s"
+            elif man.get("style") in ("genz_box", "genz_minimal", "aesthetic_serif", "rank_mukbang", "vlog_diary"):
+                lo, hi, ref = 1.2, 4.2, "trend vlog/food 2026: 2.7–3.4s"
             elif man.get("voice") == "thuyet_minh":
                 lo, hi, ref = 1.0, 3.6, "thuyết minh: 1.5–3s, cắt theo câu"
             else:
                 lo, hi, ref = 0.8, 1.8, "mẫu viral: 1.0–1.4s"
             (ok if lo <= med <= hi else warn)(f"cảnh trung bình {med:.2f}s ({ref})")
-            (ok if max(gaps) <= 3.3 else warn)(f"cảnh dài nhất {max(gaps):.2f}s")
+            (ok if max(gaps) <= (8.0 if hi > 4 else 3.3) else warn)(f"cảnh dài nhất {max(gaps):.2f}s")
 
     # ---------- text placement (from the manifest boxes = solid glyph pixels)
     if man:

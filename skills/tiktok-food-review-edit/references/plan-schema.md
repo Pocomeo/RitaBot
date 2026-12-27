@@ -206,3 +206,11 @@ Emoji màu trong `text` được tự đổi (bảng `EMOJI_MAP` trong `textcard
 }
 ```
 Clip có `meme_fx: "shake"` không bao giờ bị chống rung. Kết quả chống rung (rung %, chế độ) và danh sách SFX cuối cùng đều ghi trong manifest.
+
+## Phụ đề trend (karaoke.mode)
+```jsonc
+"karaoke": {"srt": "audio/vo.srt", "mode": "genz_lower"}   // "karaoke" (mặc định) | "word_pop" | "genz_lower"
+```
+- `word_pop`: 1 từ (≤ 2 tiếng) mỗi lần, IN HOA vàng viền đen, bật nảy 118%→100%, y 0,6. Hợp video nấu có giọng đọc, chủ quán nói nhanh.
+- `genz_lower`: cụm 3–5 chữ thường, trắng nhỏ, bóng mờ, y 0,72. Hợp vlog, GRWM, day in my life, người nói vào camera.
+- `words`, `y`, `style` vẫn ghi đè được.
