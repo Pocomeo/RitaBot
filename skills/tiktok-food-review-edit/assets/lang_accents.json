@@ -1,0 +1,165 @@
+{
+ "_note": "Câu ngoại ngữ ĐÃ KIỂM NGHĨA để điểm xuyết video theo mô hình quán. Mỗi câu: text gốc, đọc gần đúng, nghĩa tiếng Việt. Không tự dịch câu mới khi chưa chắc nghĩa; câu ngoài thư viện lint sẽ cảnh báo để kiểm lại. Cấm từ rượu/bia mạnh/soju ở mọi ngôn ngữ.",
+ "cuisines": {
+  "korean": {
+   "label": "Hàn Quốc", "lang": "ko",
+   "keywords": ["hàn", "korean", "bbq hàn", "nướng hàn", "kimchi", "tokbokki", "tteokbokki", "kimbap", "gà rán hàn", "mì cay", "lẩu bộ đội", "samgyeopsal", "ba chỉ", "panchan", "seoul", "k-food"],
+   "phrases": [
+    {"text": "맛있다!", "say": "ma-si-ta", "vi": "ngon quá!", "use": "hook, cảnh cắn miếng đầu"},
+    {"text": "대박!", "say": "tê-bác", "vi": "đỉnh thật sự", "use": "phản ứng, sticker"},
+    {"text": "존맛탱", "say": "chôn-mát-teng", "vi": "ngon bá cháy (tiếng lóng)", "use": "kicker vui, khách trẻ"},
+    {"text": "잘 먹겠습니다", "say": "chal mốc-kết-sưm-ni-đa", "vi": "mời mọi người ăn ạ", "use": "mở đầu bữa ăn"},
+    {"text": "배불러", "say": "pe-bu-lo", "vi": "no căng bụng", "use": "cảnh cuối, bụng no"},
+    {"text": "또 올게요", "say": "tô ôl-kê-yô", "vi": "sẽ quay lại nữa", "use": "end card"},
+    {"text": "삼겹살", "say": "xam-ghiop-xal", "vi": "ba chỉ nướng", "use": "nhãn món"},
+    {"text": "한우", "say": "han-u", "vi": "bò Hàn", "use": "nhãn món"},
+    {"text": "떡볶이", "say": "tốc-bốc-ki", "vi": "bánh gạo cay", "use": "nhãn món"},
+    {"text": "치킨", "say": "chi-khin", "vi": "gà rán", "use": "nhãn món"},
+    {"text": "반찬", "say": "ban-chan", "vi": "món ăn kèm (panchan)", "use": "nhãn món"},
+    {"text": "고기", "say": "kô-ki", "vi": "thịt", "use": "nhãn ngắn"},
+    {"text": "오늘 뭐 먹지?", "say": "ô-nưl muơ mốc-chi", "vi": "hôm nay ăn gì?", "use": "hook câu hỏi"},
+    {"text": "힐링", "say": "hi-ling", "vi": "chữa lành, thư giãn", "use": "spa Hàn, cafe chill"}
+   ]
+  },
+  "chinese": {
+   "label": "Trung Hoa / Hồng Kông / Đài Loan", "lang": "zh",
+   "keywords": ["trung", "tứ xuyên", "mala", "lẩu cay", "dimsum", "dim sum", "há cảo", "xíu mại", "tiểu long bao", "hồng kông", "hongkong", "hk", "đài loan", "vịt quay", "mì kéo", "lan châu", "trà sữa", "chè hồng kông", "quảng đông", "sủi cảo", "hoành thánh"],
+   "phrases": [
+    {"text": "好吃!", "say": "hảo chư", "vi": "ngon!", "use": "hook, phản ứng"},
+    {"text": "太好吃了", "say": "thai hảo chư lơ", "vi": "ngon quá trời", "use": "phản ứng"},
+    {"text": "麻辣", "say": "ma la", "vi": "cay tê (mala)", "use": "nhãn món, kicker"},
+    {"text": "火锅", "say": "hủa cua", "vi": "lẩu", "use": "kicker trên tiêu đề"},
+    {"text": "点心", "say": "tiển xin", "vi": "dimsum", "use": "kicker"},
+    {"text": "小笼包", "say": "xiảo lúng bao", "vi": "tiểu long bao", "use": "nhãn món"},
+    {"text": "烤鸭", "say": "khảo ya", "vi": "vịt quay", "use": "nhãn món"},
+    {"text": "奶茶", "say": "nải chá", "vi": "trà sữa", "use": "nhãn món"},
+    {"text": "开吃!", "say": "khai chư", "vi": "vào ăn thôi!", "use": "mở đầu"},
+    {"text": "吃货", "say": "chư hua", "vi": "tín đồ ăn uống", "use": "kicker vui"},
+    {"text": "正宗", "say": "châng chung", "vi": "chuẩn vị", "use": "nhãn khen"},
+    {"text": "港式", "say": "cảng sư", "vi": "kiểu Hồng Kông", "use": "kicker quán HK"},
+    {"text": "辣", "say": "la", "vi": "cay", "use": "sticker 1 chữ"},
+    {"text": "养生", "say": "dảng sâng", "vi": "dưỡng sinh", "use": "spa dưỡng sinh, trà"}
+   ]
+  },
+  "japanese": {
+   "label": "Nhật Bản", "lang": "ja",
+   "keywords": ["nhật", "japan", "sushi", "sashimi", "ramen", "udon", "wagyu", "takoyaki", "matcha", "omakase", "katsu", "donburi", "onsen", "tokyo", "osaka", "mochi"],
+   "phrases": [
+    {"text": "いただきます", "say": "i-ta-đa-ki-mát", "vi": "mời cả nhà ăn", "use": "mở đầu bữa ăn"},
+    {"text": "おいしい!", "say": "ô-i-si", "vi": "ngon!", "use": "hook, phản ứng"},
+    {"text": "うまい!", "say": "u-mai", "vi": "ngon (giọng mạnh)", "use": "phản ứng"},
+    {"text": "ごちそうさま", "say": "gô-chi-xô-xa-ma", "vi": "cảm ơn vì bữa ăn", "use": "end card"},
+    {"text": "最高!", "say": "xai-kô", "vi": "đỉnh nhất", "use": "sticker"},
+    {"text": "かわいい", "say": "ka-oai-i", "vi": "dễ thương quá", "use": "món/ly xinh"},
+    {"text": "ラーメン", "say": "ra-men", "vi": "ramen", "use": "nhãn món"},
+    {"text": "寿司", "say": "su-si", "vi": "sushi", "use": "nhãn món"},
+    {"text": "抹茶", "say": "mát-cha", "vi": "matcha", "use": "nhãn món"},
+    {"text": "和牛", "say": "oa-gyu", "vi": "bò Wagyu", "use": "nhãn món"},
+    {"text": "おまかせ", "say": "ô-ma-ka-xê", "vi": "đầu bếp chọn món (omakase)", "use": "kicker"},
+    {"text": "定食", "say": "tê-sô-ku", "vi": "cơm phần (set)", "use": "nhãn món"},
+    {"text": "癒し", "say": "i-ia-si", "vi": "thư giãn, chữa lành", "use": "spa, onsen"}
+   ]
+  },
+  "russian": {
+   "label": "Nga / Đông Âu", "lang": "ru",
+   "keywords": ["nga", "russia", "russian", "borscht", "borsch", "pelmeni", "blini", "medovik", "bánh mật ong", "shashlik", "pirozhki", "đông âu", "ukraine", "bánh mì nga"],
+   "phrases": [
+    {"text": "Вкусно!", "say": "fkú-sna", "vi": "ngon!", "use": "hook, phản ứng"},
+    {"text": "Очень вкусно", "say": "ô-chin fkú-sna", "vi": "rất ngon", "use": "phản ứng"},
+    {"text": "Приятного аппетита", "say": "pri-i-át-nơ-vơ áp-pi-ti-ta", "vi": "chúc ngon miệng", "use": "mở đầu, end card"},
+    {"text": "Спасибо", "say": "xpa-xi-bơ", "vi": "cảm ơn", "use": "end card"},
+    {"text": "Добро пожаловать", "say": "đa-brô pa-gia-lơ-vát", "vi": "chào mừng", "use": "mở đầu, cảnh cửa quán"},
+    {"text": "Как дома", "say": "các đô-ma", "vi": "như ở nhà", "use": "không gian ấm"},
+    {"text": "Ням-ням", "say": "nyam-nyam", "vi": "măm măm", "use": "sticker dễ thương"},
+    {"text": "Борщ", "say": "borsh", "vi": "súp củ dền (borscht)", "use": "nhãn món"},
+    {"text": "Пельмени", "say": "pi-li-mê-ni", "vi": "bánh pelmeni", "use": "nhãn món"},
+    {"text": "Блины", "say": "bli-nư", "vi": "bánh crepe Nga", "use": "nhãn món"},
+    {"text": "Медовик", "say": "mi-đa-vích", "vi": "bánh mật ong", "use": "nhãn món"},
+    {"text": "Пирожки", "say": "pi-ra-skí", "vi": "bánh nướng nhân", "use": "nhãn món"},
+    {"text": "Шашлык", "say": "sa-sơ-lức", "vi": "thịt xiên nướng", "use": "nhãn món"}
+   ]
+  },
+  "thai": {
+   "label": "Thái Lan", "lang": "th",
+   "keywords": ["thái", "thai", "tomyum", "tom yum", "lẩu thái", "pad thai", "som tam", "gỏi đu đủ", "trà thái", "xôi xoài", "massage thái"],
+   "phrases": [
+    {"text": "อร่อย!", "say": "a-ròi", "vi": "ngon!", "use": "hook, phản ứng"},
+    {"text": "อร่อยมาก", "say": "a-ròi mák", "vi": "ngon lắm", "use": "phản ứng"},
+    {"text": "แซ่บ", "say": "xẹp", "vi": "đậm đà cay xé", "use": "món cay"},
+    {"text": "เผ็ด", "say": "phết", "vi": "cay", "use": "sticker"},
+    {"text": "สวัสดีค่ะ", "say": "xa-oát-đi khá", "vi": "xin chào", "use": "mở đầu"},
+    {"text": "ขอบคุณค่ะ", "say": "khọp-khun khá", "vi": "cảm ơn", "use": "end card"},
+    {"text": "ต้มยำ", "say": "tôm-yăm", "vi": "tom yum", "use": "nhãn món"},
+    {"text": "ผัดไทย", "say": "phát thai", "vi": "pad thai", "use": "nhãn món"},
+    {"text": "ส้มตำ", "say": "xôm-tăm", "vi": "gỏi đu đủ", "use": "nhãn món"},
+    {"text": "ชาไทย", "say": "cha thai", "vi": "trà Thái", "use": "nhãn món"},
+    {"text": "นวดไทย", "say": "nuột thai", "vi": "massage Thái", "use": "spa Thái"}
+   ]
+  },
+  "italian": {
+   "label": "Ý", "lang": "it",
+   "keywords": ["ý", "italy", "italian", "pizza", "pasta", "mì ý", "spaghetti", "carbonara", "tiramisu", "gelato", "lasagna", "risotto"],
+   "phrases": [
+    {"text": "Buonissimo!", "vi": "ngon tuyệt!", "use": "phản ứng"},
+    {"text": "Mamma mia!", "vi": "trời ơi (ngon quá)!", "use": "hook vui"},
+    {"text": "Buon appetito", "vi": "chúc ngon miệng", "use": "mở đầu"},
+    {"text": "Pasta fresca", "vi": "mì Ý tươi", "use": "nhãn món"},
+    {"text": "La dolce vita", "vi": "cuộc sống ngọt ngào", "use": "kicker chill, tráng miệng"},
+    {"text": "Grazie!", "vi": "cảm ơn", "use": "end card"}
+   ]
+  },
+  "french": {
+   "label": "Pháp / tiệm bánh", "lang": "fr",
+   "keywords": ["pháp", "france", "french", "croissant", "bánh sừng bò", "patisserie", "bakery", "tiệm bánh", "macaron", "bistro", "crepe"],
+   "phrases": [
+    {"text": "Bon appétit!", "vi": "chúc ngon miệng", "use": "mở đầu"},
+    {"text": "C'est bon", "vi": "ngon đó", "use": "phản ứng"},
+    {"text": "Délicieux", "vi": "tuyệt ngon", "use": "kicker"},
+    {"text": "Boulangerie", "vi": "tiệm bánh mì", "use": "kicker"},
+    {"text": "Pâtisserie", "vi": "tiệm bánh ngọt", "use": "kicker"},
+    {"text": "Merci!", "vi": "cảm ơn", "use": "end card"}
+   ]
+  },
+  "spanish": {
+   "label": "Mexico / Tây Ban Nha", "lang": "es",
+   "keywords": ["mexico", "mexican", "taco", "tacos", "burrito", "nachos", "tây ban nha", "spain", "paella", "churros", "tapas"],
+   "phrases": [
+    {"text": "¡Qué rico!", "vi": "ngon quá!", "use": "phản ứng"},
+    {"text": "¡Buen provecho!", "vi": "chúc ngon miệng", "use": "mở đầu"},
+    {"text": "¡Olé!", "vi": "tuyệt!", "use": "sticker"},
+    {"text": "¡Gracias!", "vi": "cảm ơn", "use": "end card"}
+   ]
+  },
+  "western": {
+   "label": "Âu Mỹ / cafe / brunch / steak / burger", "lang": "en",
+   "keywords": ["steak", "bít tết", "burger", "brunch", "cafe", "coffee", "bakery", "bar", "western", "âu", "mỹ", "bbq mỹ", "sandwich"],
+   "phrases": [
+    {"text": "So good!", "vi": "ngon xỉu", "use": "phản ứng"},
+    {"text": "Must try", "vi": "phải thử", "use": "nhãn khen"},
+    {"text": "Hidden gem", "vi": "quán ẩn ngon", "use": "hook"},
+    {"text": "Comfort food", "vi": "món ăn chữa lành", "use": "kicker"},
+    {"text": "Coffee break", "vi": "giờ cà phê", "use": "kicker cafe"},
+    {"text": "Treat yourself", "vi": "tự thưởng cho mình", "use": "kicker, spa"},
+    {"text": "Chef's kiss", "vi": "hoàn hảo", "use": "sticker"}
+   ]
+  },
+  "indian": {
+   "label": "Ấn Độ", "lang": "en",
+   "keywords": ["ấn", "india", "indian", "cà ri", "curry", "masala", "tandoori", "naan", "biryani"],
+   "phrases": [
+    {"text": "Namaste", "vi": "xin chào", "use": "mở đầu"},
+    {"text": "Masala", "vi": "gia vị trộn Ấn", "use": "kicker"},
+    {"text": "Tandoori", "vi": "nướng lò đất", "use": "nhãn món"}
+   ]
+  }
+ },
+ "banned_foreign": ["술", "소주", "막걸리", "맥주", "酒", "啤酒", "白酒", "焼酎", "ビール", "водка", "вино", "пиво", "коньяк", "เหล้า", "เบียร์", "vino", "birra", "vin", "bière", "cerveza", "tequila", "beer", "wine", "soju", "sake", "whisky", "vodka"],
+ "rules": [
+  "Chỉ dùng ngoại ngữ khi quán đúng mô hình đó (quán Hàn mới dùng tiếng Hàn...). Quán Việt thì không cần.",
+  "1–2 câu ngoại ngữ mỗi video, là ĐIỂM NHẤN (kicker, sticker, nhãn món, end card), không thay câu tiếng Việt.",
+  "Luôn có nghĩa tiếng Việt ngay gần (dòng dưới, hoặc câu caption cùng lúc) để người xem hiểu.",
+  "Ưu tiên câu trong thư viện. Câu mới phải chắc nghĩa; lint cảnh báo câu ngoài thư viện để kiểm lại.",
+  "Không để câu ngoại ngữ dài quá 3 giây chiếm màn hình một mình; không dùng từ rượu/bia ở bất kỳ ngôn ngữ nào.",
+  "Mỗi video đổi câu khác nhau, không lặp một câu ở mọi video của cùng một khách."
+ ]
+}

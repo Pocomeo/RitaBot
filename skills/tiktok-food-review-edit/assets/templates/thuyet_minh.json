@@ -1,0 +1,79 @@
+{
+ "_note": "Giọng THUYẾT MINH kể chuyện (caption-copywriting.md §14). Thay lời bằng chuyện thật của quán; số liệu phải thật. Lời thu bằng VieNeu, SRT từ VoiceStudio -> karaoke.srt (khi có SRT thì bỏ 'script').",
+ "output": "thuyet_minh.mp4",
+ "style": "story_dark",
+ "grade": "appetite_warm",
+ "voice": "thuyet_minh",
+ "fit": "letterbox_blur",
+ "frame_y": 0.4,
+ "no_end_card": false,
+ "auto_sfx": "light",
+ "intro_sfx": "intro_trend",
+ "voiceover": {
+  "src": "audio/vo.wav",
+  "at": 0.3,
+  "gain_db": 0
+ },
+ "clips": [
+  {
+   "src": "footage/hook_mon.mp4",
+   "in": 0,
+   "dur": 3.0
+  },
+  {
+   "src": "footage/mon_can.mp4",
+   "in": 0,
+   "dur": 3.0
+  },
+  {
+   "src": "footage/so_che_1.mp4",
+   "in": 0,
+   "dur": 2.5
+  },
+  {
+   "src": "footage/so_che_2.mp4",
+   "in": 0,
+   "dur": 2.5
+  },
+  {
+   "src": "footage/nau.mp4",
+   "in": 0,
+   "dur": 3.0
+  },
+  {
+   "src": "footage/mat_tien.mp4",
+   "in": 0,
+   "dur": 3.0
+  }
+ ],
+ "texts": [
+  {
+   "role": "kicker",
+   "text": "@kenh.cua.khach",
+   "start": 0,
+   "end": 3.0,
+   "y": 0.17
+  },
+  {
+   "block": [
+    {
+     "role": "end_title",
+     "text": "<TÊN QUÁN>"
+    },
+    {
+     "role": "end_line",
+     "text": ":pin: <địa chỉ ngắn>  :clock: <giờ mở cửa>"
+    }
+   ],
+   "start": "c5",
+   "end": "end",
+   "y": 0.24
+  }
+ ],
+ "karaoke": {
+  "srt": "audio/vo.srt",
+  "words": 3,
+  "y": 0.655,
+  "_script_mau": "Ở <khu đắt đỏ>, <vật đối chiếu đời thường> đôi khi đã tốn bằng <cái gì>. Nhưng vô <hẻm/quán này>, với số tiền ấy, bạn lại có <món> đầy ắp <thứ nổi bật>, nhiều đến mức <hình ảnh kiểm được>. Nơi khác <làm kiểu thường>, còn quán này thì làm ngược lại: <cách riêng>. Mỗi ngày quán <con số quy mô thật>. Chẳng trách <bằng chứng: khách xếp hàng / hết sớm>. Nhưng điểm đặc biệt không chỉ nằm ở <điểm 1>. Muốn <kết quả>, trước hết phải <công đoạn>. Thao tác tưởng chừng đơn giản này thực ra lại <ảnh hưởng gì>, giống như <so sánh đời thường>. Chẳng mấy chốc, <kết quả công đoạn>. Điểm trừ nhỏ: <nói giảm + mẹo>."
+ }
+}

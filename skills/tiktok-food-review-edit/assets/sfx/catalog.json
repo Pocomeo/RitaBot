@@ -1,0 +1,101 @@
+[
+ {
+  "name": "intro_trend",
+  "title": "Âm mở đầu đang trend",
+  "cat": "mở đầu",
+  "use": "3 giây đầu video: đặt ở 0s dưới khối tiêu đề (tự chèn khi plan có \"intro_sfx\")",
+  "gain_db": -6,
+  "dur": 3.16,
+  "source_note": "video tổng hợp 'hiệu ứng âm thanh review đồ ăn' (@kieneditcuong) - âm thanh gốc từ thư viện TikTok/CapCut. Dùng trong video edit; tài khoản doanh nghiệp nên ưu tiên chọn lại đúng âm đó trong thư viện CapCut/TikTok Commercial nếu cần chắc chắn bản quyền"
+ },
+ {
+  "name": "intro_pop",
+  "title": "Pop chuyển cảnh sau intro",
+  "cat": "chuyển cảnh",
+  "use": "ngay lúc hết intro / chuyển sang món đầu tiên, hoặc khi nhãn món bật ra",
+  "gain_db": -8,
+  "dur": 0.3,
+  "source_note": "video tổng hợp 'hiệu ứng âm thanh review đồ ăn' (@kieneditcuong) - âm thanh gốc từ thư viện TikTok/CapCut. Dùng trong video edit; tài khoản doanh nghiệp nên ưu tiên chọn lại đúng âm đó trong thư viện CapCut/TikTok Commercial nếu cần chắc chắn bản quyền"
+ },
+ {
+  "name": "bite_crunch_1",
+  "title": "Cắn giòn (ngắn)",
+  "cat": "ăn",
+  "use": "cảnh cắn miếng giòn: gà rán, bánh tráng, snack, da heo quay - đặt đúng frame răng chạm",
+  "gain_db": -6,
+  "dur": 0.34,
+  "source_note": "video tổng hợp 'hiệu ứng âm thanh review đồ ăn' (@kieneditcuong) - âm thanh gốc từ thư viện TikTok/CapCut. Dùng trong video edit; tài khoản doanh nghiệp nên ưu tiên chọn lại đúng âm đó trong thư viện CapCut/TikTok Commercial nếu cần chắc chắn bản quyền"
+ },
+ {
+  "name": "bite_crunch_2",
+  "title": "Cắn giòn rụm (dài)",
+  "cat": "ăn",
+  "use": "cắn + nhai 1 nhịp: bánh mì, chả giò, tempura",
+  "gain_db": -6,
+  "dur": 0.78,
+  "source_note": "video tổng hợp 'hiệu ứng âm thanh review đồ ăn' (@kieneditcuong) - âm thanh gốc từ thư viện TikTok/CapCut. Dùng trong video edit; tài khoản doanh nghiệp nên ưu tiên chọn lại đúng âm đó trong thư viện CapCut/TikTok Commercial nếu cần chắc chắn bản quyền"
+ },
+ {
+  "name": "slurp_noodles",
+  "title": "Húp mì / sợi",
+  "cat": "ăn",
+  "use": "gắp sợi mì, húp phở, hủ tiếu, ramen, mì cay",
+  "gain_db": -3,
+  "dur": 1.69,
+  "source_note": "video tổng hợp 'hiệu ứng âm thanh review đồ ăn' (@kieneditcuong) - âm thanh gốc từ thư viện TikTok/CapCut. Dùng trong video edit; tài khoản doanh nghiệp nên ưu tiên chọn lại đúng âm đó trong thư viện CapCut/TikTok Commercial nếu cần chắc chắn bản quyền"
+ },
+ {
+  "name": "chew",
+  "title": "Nhai",
+  "cat": "ăn",
+  "use": "reaction đang nhai, cận miệng (để dưới, không lấn VO)",
+  "gain_db": -3,
+  "dur": 2.34,
+  "source_note": "video tổng hợp 'hiệu ứng âm thanh review đồ ăn' (@kieneditcuong) - âm thanh gốc từ thư viện TikTok/CapCut. Dùng trong video edit; tài khoản doanh nghiệp nên ưu tiên chọn lại đúng âm đó trong thư viện CapCut/TikTok Commercial nếu cần chắc chắn bản quyền"
+ },
+ {
+  "name": "drink_straw",
+  "title": "Hút nước ống hút",
+  "cat": "uống",
+  "use": "trà sữa, nước ép, cà phê đá - cảnh hút ống hút",
+  "gain_db": -4,
+  "dur": 1.66,
+  "source_note": "video tổng hợp 'hiệu ứng âm thanh review đồ ăn' (@kieneditcuong) - âm thanh gốc từ thư viện TikTok/CapCut. Dùng trong video edit; tài khoản doanh nghiệp nên ưu tiên chọn lại đúng âm đó trong thư viện CapCut/TikTok Commercial nếu cần chắc chắn bản quyền"
+ },
+ {
+  "name": "drink_slurp_straw",
+  "title": "Hút cạn ly (rột rột)",
+  "cat": "uống",
+  "use": "cuối ly, hút trân châu, hài hài",
+  "gain_db": -8,
+  "dur": 1.76,
+  "source_note": "video tổng hợp 'hiệu ứng âm thanh review đồ ăn' (@kieneditcuong) - âm thanh gốc từ thư viện TikTok/CapCut. Dùng trong video edit; tài khoản doanh nghiệp nên ưu tiên chọn lại đúng âm đó trong thư viện CapCut/TikTok Commercial nếu cần chắc chắn bản quyền"
+ },
+ {
+  "name": "deep_fry",
+  "title": "Chiên rán xèo xèo",
+  "cat": "nấu",
+  "use": "cảnh chiên, nướng, áp chảo, lẩu sôi; cảnh dài thì đặt nối 2 lần",
+  "gain_db": -4,
+  "dur": 2.74,
+  "source_note": "video tổng hợp 'hiệu ứng âm thanh review đồ ăn' (@kieneditcuong) - âm thanh gốc từ thư viện TikTok/CapCut. Dùng trong video edit; tài khoản doanh nghiệp nên ưu tiên chọn lại đúng âm đó trong thư viện CapCut/TikTok Commercial nếu cần chắc chắn bản quyền"
+ },
+ {
+  "name": "snack_bag_open",
+  "title": "Xé mở gói snack",
+  "cat": "mở",
+  "use": "xé gói, mở hộp, mở túi giấy giao hàng",
+  "gain_db": -4,
+  "dur": 2.3,
+  "source_note": "video tổng hợp 'hiệu ứng âm thanh review đồ ăn' (@kieneditcuong) - âm thanh gốc từ thư viện TikTok/CapCut. Dùng trong video edit; tài khoản doanh nghiệp nên ưu tiên chọn lại đúng âm đó trong thư viện CapCut/TikTok Commercial nếu cần chắc chắn bản quyền"
+ },
+ {
+  "name": "snack_bag_crinkle",
+  "title": "Sột soạt túi snack",
+  "cat": "mở",
+  "use": "lục túi, bốc snack, khui hộp",
+  "gain_db": -6,
+  "dur": 2.13,
+  "source_note": "video tổng hợp 'hiệu ứng âm thanh review đồ ăn' (@kieneditcuong) - âm thanh gốc từ thư viện TikTok/CapCut. Dùng trong video edit; tài khoản doanh nghiệp nên ưu tiên chọn lại đúng âm đó trong thư viện CapCut/TikTok Commercial nếu cần chắc chắn bản quyền"
+ }
+]
