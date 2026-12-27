@@ -92,8 +92,12 @@ def run(cmd, quiet=True):
 
 
 def probe(path):
+    if not os.path.isfile(path):
+        raise SystemExit(f"Lỗi: không thấy file: {path}")
     out = run(["ffprobe", "-v", "error", "-print_format", "json", "-show_streams", "-show_format", path])
-    j = json.loads(out)
+    j = json.loads(out or "{}")
+    if not j.get("streams"):
+        raise SystemExit(f"Lỗi: file không đọc được (hỏng hoặc không phải video/ảnh): {path}")
     v = next((s for s in j["streams"] if s["codec_type"] == "video"), None)
     a = next((s for s in j["streams"] if s["codec_type"] == "audio"), None)
     info = {"dur": float(j["format"].get("duration", 0) or 0), "has_audio": a is not None, "is_image": False}
@@ -474,6 +478,30 @@ def place_card(img, t, role, y_def, info, k, tmpdir, start, end, x_def=0.5):
     vcx, vcy = (vb[0] + vb[2]) / 2, (vb[1] + vb[3]) / 2
     cx = x * W + (img.width / 2 - vcx)
     cy = y * H + (img.height / 2 - vcy)
+    if not t.get("allow_offsafe") and role not in ("watermark", "decor"):
+        # tự vừa vùng an toàn: khối chữ quá to/lệch -> thu nhỏ đều rồi dời vào trong (y 200–1450, x 60–1020,
+        # nửa dưới tránh cột nút phải x > 0.88W). Không bắt sếp sửa tay những lỗi máy tự sửa được.
+        vw, vh = vb[2] - vb[0], vb[3] - vb[1]
+        top_y = cy - img.height / 2 + vb[1]
+        low = top_y + vh > H * 0.48
+        maxw = (W * 0.88 - 66) if low else 948
+        sc = min(1.0, maxw / max(vw, 1), 1230 / max(vh, 1))
+        if sc < 0.995:
+            img = img.resize((max(1, int(img.width * sc)), max(1, int(img.height * sc))))
+            vb = textcard.visual_box(img) if "image" not in t else (0, 0, img.width, img.height)
+            vcx, vcy = (vb[0] + vb[2]) / 2, (vb[1] + vb[3]) / 2
+            cx = x * W + (img.width / 2 - vcx)
+            cy = y * H + (img.height / 2 - vcy)
+            print(f"  tự thu nhỏ chữ x{sc:.2f} cho vừa vùng an toàn: '{str(t.get('text') or role)[:30]}'")
+        x0 = cx - img.width / 2 + vb[0]; x1 = cx - img.width / 2 + vb[2]
+        y0 = cy - img.height / 2 + vb[1]; y1 = cy - img.height / 2 + vb[3]
+        dy = (210 - y0) if y0 < 210 else ((1440 - y1) if y1 > 1440 else 0)
+        right = (W * 0.88 - 6) if (y1 + dy) > H * 0.48 else 1014
+        dx = (66 - x0) if x0 < 66 else ((right - x1) if x1 > right else 0)
+        if dx or dy:
+            cx += dx; cy += dy
+            if abs(dy) > 4 or abs(dx) > 4:
+                print(f"  tự dời chữ ({dx:+.0f},{dy:+.0f}) px vào vùng an toàn: '{str(t.get('text') or role)[:30]}'")
     p = os.path.join(tmpdir, f"txt_{k:03d}.png")
     img.save(p)
     box = (cx - img.width / 2 + vb[0], cy - img.height / 2 + vb[1], cx - img.width / 2 + vb[2], cy - img.height / 2 + vb[3])

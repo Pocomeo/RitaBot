@@ -450,6 +450,18 @@ def render(text, st, scale=1.0, seed=7):
         text = re.sub(r"(:[a-z]+:)|([^:]+)", lambda m: m.group(1) or m.group(2).upper(), text)
     st = dict(st)
     st["size"] = st.get("size", 48) * scale
+    # chữ Việt/Latin mà font chính thiếu dấu (font Hàn/Nhật/script...) -> cả khối dùng font fallback của preset,
+    # không chắp vá từng chữ cái khác font (vd "Bách" có chữ á lệch font)
+    _mp, _ = resolve_font(st)
+    _mc = _cmap(_mp)
+    if _mc and st.get("fallback"):
+        latin = [c for c in text if c.isalpha() and script_of(c) is None]
+        if any(ord(c) not in _mc for c in latin):
+            _fp = find_font(st["fallback"])
+            _fc = _cmap(_fp) if _fp else None
+            if _fc and all(ord(c) in _fc for c in latin):
+                st["font"] = st["fallback"]
+                st.pop("weight", None) if not str(st["fallback"]).endswith("-VF.ttf") else st.setdefault("weight", 800)
     font = load_font(st)
     hl_col = hex2rgb(st.get("hl", st.get("color", "#FFFFFF")))
     col = hex2rgb(st.get("color", "#FFFFFF"))
@@ -494,6 +506,16 @@ def render(text, st, scale=1.0, seed=7):
             st["size"] = base
             font = load_font(st)
             lines, adv = layout(tokens, font, st)
+    # chữ siêu lớn (role dành cho tên ngắn, vd chữ Hàn 3–4 âm) mà gặp câu dài -> thu nhỏ tới khi còn ≤ 2 dòng
+    # (tối đa -50 %), không để 1 chữ một dòng phủ kín món
+    if st.get("size", 0) >= 110 and len(lines) >= 3 and "\n" not in text:
+        base = st["size"]
+        for k in range(1, 26):
+            st["size"] = base * (1 - 0.02 * k)
+            font = load_font(st)
+            lines, adv = layout(tokens, font, st)
+            if len(lines) <= 2:
+                break
     # the writer broke the lines by hand (\n) but a line still wraps -> orphan word ("nồi").
     # Shrink (max -28 %) so every hand-made line stays one line, instead of adding a stray line.
     paras = text.count("\n") + 1

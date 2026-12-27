@@ -1,6 +1,6 @@
 ---
 name: tiktok-food-review-edit
-description: LUÔN dùng skill này cho MỌI yêu cầu edit/dựng/cắt ghép video của sếp (TikTok, Reels, Shorts, video review quán ăn, đồ ăn, nhà hàng, cafe, spa, beauty, F&B cho CY HUB và khách), kể cả khi sếp chỉ nói ngắn 'edit video này', 'dựng video', 'làm video', 'chỉnh video', 'ghép meme', 'chèn chữ', 'chỉnh màu', 'làm hàng loạt video trend'. Phong cách reviewer Sài Gòn (Đi Ăn Thôi, Đi Đi Ngại Chi, diuanhlaca). Có engine render, cắt theo beat, 19 preset chữ tiếng Việt, chỉnh màu ngon mắt, SFX, thư viện meme, lời văn tự nhiên có chê nhẹ, và hệ thống tự kiểm lỗi bắt buộc (font, dấu, màu chưa chỉnh, chữ lệch, từ cấm, giọng quảng cáo) trước khi gửi.
+description: LUÔN dùng skill này cho MỌI yêu cầu edit/dựng/cắt ghép video của sếp (TikTok, Reels, Shorts, video review quán ăn, đồ ăn, nhà hàng, cafe, spa, beauty, F&B cho CY HUB và khách), kể cả khi sếp chỉ nói ngắn 'edit video này', 'dựng video', 'làm video', 'chỉnh video', 'ghép meme', 'chèn chữ', 'chỉnh màu', 'làm hàng loạt video trend'. Phong cách reviewer Sài Gòn (Đi Ăn Thôi, Đi Đi Ngại Chi, diuanhlaca). Có engine render, cắt theo beat, 32 preset chữ tiếng Việt (có trend Gen Z/vlog 2026), chống rung, chỉnh màu ngon mắt, SFX đồ ăn + âm cute, thư viện meme, lời văn tự nhiên có chê nhẹ, và hệ thống tự kiểm lỗi bắt buộc (font, dấu, màu chưa chỉnh, chữ lệch, từ cấm, giọng quảng cáo) trước khi gửi.
 ---
 
 # TikTok food & spa review edit — engine + kiểm soát chất lượng

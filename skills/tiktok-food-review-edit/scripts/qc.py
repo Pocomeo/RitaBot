@@ -55,7 +55,11 @@ def run_qc(v, quiet=False):
     warn = lambda m: res.append(("WARN", m))
     ok = lambda m: res.append(("PASS", m))
 
-    j = json.loads(sh(["ffprobe", "-v", "error", "-print_format", "json", "-show_streams", "-show_format", v]).stdout)
+    if not os.path.isfile(v):
+        raise SystemExit(f"Lỗi: không thấy file video: {v}")
+    j = json.loads(sh(["ffprobe", "-v", "error", "-print_format", "json", "-show_streams", "-show_format", v]).stdout or "{}")
+    if not any(s.get("codec_type") == "video" for s in j.get("streams", [])):
+        raise SystemExit(f"Lỗi: file không đọc được hoặc không có hình (hỏng / chưa render xong?): {v}")
     vs = next(s for s in j["streams"] if s["codec_type"] == "video")
     au = next((s for s in j["streams"] if s["codec_type"] == "audio"), None)
     dur = float(j["format"]["duration"])
