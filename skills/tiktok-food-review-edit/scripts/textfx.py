@@ -9,6 +9,9 @@ Khoá style (styles.json hoặc override):
   "glow":    ["#FF3EA5", 18, 0.9]                  # neon: màu, độ toả, độ đậm
   "paper":   {"color": "#F3EAD3", "pad": [34, 18], "edge": 5, "pin": true, "tilt": -1.5}   # nhãn giấy xé
   "sticker": [10, "#FFFFFF"]                       # viền trắng dày kiểu sticker (cắt dán)
+  "card":    {"bg": "#FFF7E6", "border": "#F26B1D", "bw": 6, "radius": 30, "pad": [44, 26],
+              "tab": "#F26B1D", "dots": false, "search": false}   # thẻ tạp kỹ (2 Ngày 1 Đêm), cửa sổ chat (dots), ô tìm kiếm (search)
+  "glitch":  [7, "#00E5FF", "#FF2D55"]             # chữ tách màu giật hình (RGB split)
 Kết hợp thoải mái: halftone + strokes + extrude = chữ "CHỈ TỪ 155K" kiểu CapCut.
 """
 import math
@@ -164,6 +167,60 @@ def _paper(size, bbox, p, seed=3):
     return out
 
 
+def _card(size, bbox, c, seed=5):
+    """thẻ bo góc nằm dưới chữ: nền + viền + (tuỳ chọn) tab trên đầu / 3 chấm cửa sổ / kính lúp tìm kiếm"""
+    w, h = size
+    padx, pady = c.get("pad", [44, 26])
+    x0, y0, x1, y1 = bbox[0] - padx, bbox[1] - pady, bbox[2] + padx, bbox[3] + pady
+    if c.get("dots"):
+        y0 -= 34
+    r = c.get("radius", 30); bw = c.get("bw", 6)
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    if c.get("tab"):
+        tw = (x1 - x0) * 0.42
+        d.rounded_rectangle([x0 + 8, y0 - 26, x0 + 8 + tw, y0 + r], radius=16, fill=_rgb(c["tab"]))
+    d.rounded_rectangle([x0, y0, x1, y1], radius=r, fill=_rgb(c.get("bg", "#FFF7E6")),
+                        outline=_rgb(c.get("border", "#F26B1D")) if bw else None, width=int(bw))
+    if c.get("dots"):
+        for k, col in enumerate(("#3BC45A", "#F5C518", "#F0524A")):
+            cx = x1 - 30 - k * 26
+            d.ellipse([cx - 8, y0 + 12, cx + 8, y0 + 28], fill=_rgb(col))
+    if c.get("search"):
+        cx, cy, rr = x0 + 6, y0 + 6, max(16, (y1 - y0) * 0.22)
+        d.line([(cx + rr * 0.6, cy + rr * 0.6), (cx + rr * 1.5, cy + rr * 1.5)], fill=_rgb("#C8102E"), width=int(rr * 0.45))
+        d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=_rgb("#FFFFFF"), outline=_rgb("#1A1A1A"), width=int(rr * 0.28))
+    mask = img.split()[3]
+    sh = Image.new("RGBA", (w, h), (0, 0, 0, 255))
+    sh.putalpha(mask.point(lambda v: int(v * 0.35)))
+    sh = sh.filter(ImageFilter.GaussianBlur(7))
+    out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    out.alpha_composite(sh, (0, 5))
+    out.alpha_composite(img)
+    return out
+
+
+def _glitch(txt, g, scale):
+    """2 bản sao lệch màu xanh/đỏ + vài lát cắt trượt ngang"""
+    off = int(g[0] * scale)
+    size = txt.size
+    alpha = txt.split()[3]
+    out = Image.new("RGBA", size, (0, 0, 0, 0))
+    for dx, col in ((-off, g[1] if len(g) > 1 else "#00E5FF"), (off, g[2] if len(g) > 2 else "#FF2D55")):
+        c = Image.new("RGBA", size, _rgb(col)); c.putalpha(alpha.point(lambda v: int(v * 0.85)))
+        out.alpha_composite(c, (dx, 0))
+    out.alpha_composite(txt)
+    rnd = random.Random(11)
+    bb = alpha.getbbox()
+    if bb:
+        for _ in range(3):
+            y = rnd.randint(bb[1], max(bb[1], bb[3] - 6)); hh = rnd.randint(4, max(5, (bb[3] - bb[1]) // 7))
+            strip = out.crop((0, y, size[0], y + hh))
+            out.paste((0, 0, 0, 0), (0, y, size[0], y + hh))
+            out.alpha_composite(strip, (rnd.choice((-1, 1)) * rnd.randint(off, off * 3), y))
+    return out
+
+
 def extra_pad(st, size):
     p = 0
     for w, _c in st.get("strokes") or []:
@@ -176,12 +233,16 @@ def extra_pad(st, size):
         p += st["glow"][1] * 2
     if st.get("paper"):
         p += max(st["paper"].get("pad", [34, 18])) + 10
+    if st.get("card"):
+        p += max(st["card"].get("pad", [44, 26])) + 44
+    if st.get("glitch"):
+        p += st["glitch"][0] * 3
     return int(p * (size / max(1, st.get("_base_size", size))) + 4) if p else 0
 
 
 def apply(layer, st, scale=1.0):
     """layer: RGBA chỉ có chữ. Trả về (layer_mới, under) - under là lớp nằm dưới (giấy)"""
-    keys = ("fill", "strokes", "extrude", "glow", "paper", "sticker")
+    keys = ("fill", "strokes", "extrude", "glow", "paper", "sticker", "card", "glitch")
     if not any(st.get(k) for k in keys):
         return layer, None
     size = layer.size
@@ -227,5 +288,7 @@ def apply(layer, st, scale=1.0):
         ring.putalpha(dilate(alpha, r))
         out.alpha_composite(ring)
     out.alpha_composite(txt)
-    under = _paper(size, bbox, st["paper"]) if st.get("paper") else None
+    if st.get("glitch"):
+        out = _glitch(out, st["glitch"], scale)
+    under = _paper(size, bbox, st["paper"]) if st.get("paper") else (_card(size, bbox, st["card"]) if st.get("card") else None)
     return out, under

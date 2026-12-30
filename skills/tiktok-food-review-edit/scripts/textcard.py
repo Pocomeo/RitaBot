@@ -542,7 +542,7 @@ def render(text, st, scale=1.0, seed=7):
     # HOUSE RULE: white / light text ALWAYS gets a dark shadow behind it (soft halo + tight contact shadow)
     # so it stands out on any footage. Only skipped when the text sits on its own box (bg / line_bg).
     light = _luma(st.get("color", "#FFFFFF")) > 0.6
-    boxed = bool(st.get("bg") or st.get("line_bg") or st.get("glow") or st.get("paper"))
+    boxed = bool(st.get("bg") or st.get("line_bg") or st.get("glow") or st.get("paper") or st.get("card"))
     contact = None
     if light and not boxed and not st.get("no_shadow"):
         if not sh or sh[3] < 0.85 or _luma(sh[4]) > 0.35:
