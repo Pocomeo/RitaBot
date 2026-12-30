@@ -473,6 +473,27 @@ def make_card(t, sp, styles, fix=None):
     return img, t["role"], st.get("y", 0.3), info
 
 
+# chuyển động chữ đa dạng kiểu CapCut: mỗi role có một bộ, chọn xoay vòng theo nội dung -> không video nào "một màu"
+ROLE_ANIMS = {
+    "title": ["stamp", "bounce", "zoom_in", "pop"], "end_title": ["bounce", "zoom_in", "stamp"],
+    "dish": ["slide_left", "pop", "slide_right", "stamp"], "label": ["stamp", "pop", "shake"], "stamp": ["stamp", "shake"],
+    "kicker": ["wipe", "slide_right", "rise"], "caption": ["rise", "fade", "wipe", "rise"], "dish_desc": ["rise", "fade"],
+    "subtitle": ["rise", "wipe", "fade"], "minus": ["shake", "rise"], "note": ["pop", "spin_in"], "pov": ["wipe", "rise"],
+}
+_ANIM_STATE = {"mix": True, "seed": ""}
+
+
+def _auto_anim(role, t, k):
+    if not _ANIM_STATE["mix"]:
+        return "pop" if role in ("title", "dish", "end_title", "stamp", "label") else "fade"
+    opts = ROLE_ANIMS.get(role)
+    if not opts:
+        return "fade"
+    import zlib
+    h = zlib.crc32(f"{_ANIM_STATE['seed']}|{role}|{k}".encode())
+    return opts[h % len(opts)]
+
+
 def place_card(img, t, role, y_def, info, k, tmpdir, start, end, x_def=0.5):
     if img.width > W - 40:  # keep inside frame
         r = (W - 40) / img.width
@@ -512,7 +533,7 @@ def place_card(img, t, role, y_def, info, k, tmpdir, start, end, x_def=0.5):
     img.save(p)
     box = (cx - img.width / 2 + vb[0], cy - img.height / 2 + vb[1], cx - img.width / 2 + vb[2], cy - img.height / 2 + vb[3])
     return {"png": p, "start": start, "end": end, "cx": cx, "cy": cy, "w": img.width, "h": img.height, "box": box,
-            "anim": t.get("anim", info.get("anim") or ("pop" if role in ("title", "dish", "end_title", "stamp", "label") else "fade")),
+            "anim": t.get("anim", info.get("anim") or _auto_anim(role, t, k)),
             "role": role, "image": "image" in t, "custom_y": "y" in t, "allow_offsafe": t.get("allow_offsafe", False),
             "lines": info.get("lines", 1), "part_lines": info.get("part_lines"), "item": t,
             "text_color": info.get("text_color"), "has_bg": info.get("has_bg"),
@@ -751,6 +772,14 @@ def overlay_graph(cards, first_input):
         i = first_input + n
         d = c["end"] - c["start"]
         chain = f"[{i}:v]format=rgba"
+        an = c["anim"]
+        if an == "wipe":      # quét lộ chữ trái -> phải (CapCut "Wipe")
+            chain += ",geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='if(lt(X,W*min(1,T/0.38)),alpha(X,Y),0)'"
+        if an == "flicker":   # nhấp nháy như đèn neon bật
+            chain += ",geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='alpha(X,Y)*if(lt(T,0.42),lt(mod(T*1000,140),70)+0.15,1)'"
+        if an == "spin_in":   # xoay vào -20° -> 0
+            chain += (",pad=iw*1.3:ih*1.6:(ow-iw)/2:(oh-ih)/2:color=black@0,"
+                      "rotate=a='-0.35*pow(max(0,1-t/0.32),2)':c=none")
         # idle motion = small continuous movement that keeps the eye on the text (Đi Ăn Thôi style)
         idle = c.get("idle") or []
         idle = [idle] if isinstance(idle, str) else list(idle)
@@ -765,27 +794,52 @@ def overlay_graph(cards, first_input):
         if c["anim"] == "pop":
             p = "min(1,t/0.24)"
             factors.append(f"(0.55+0.45*(1+2.70158*pow({p}-1,3)+1.70158*pow({p}-1,2)))")
+        if c["anim"] == "stamp":     # đóng dấu: từ 190% đập xuống 100% (hơi nảy)
+            p = "min(1,t/0.2)"
+            factors.append(f"(1+0.9*pow(1-{p},3)-0.06*sin(PI*{p})*lt(t,0.2))")
+        if c["anim"] in ("zoom_in", "spin_in"):   # phóng to từ 20 %
+            p = "min(1,t/0.3)"
+            factors.append(f"(0.2+0.8*(1-pow(1-{p},3)))")
+        if "pulse" in idle:   # nhịp tim: phồng 6 % mỗi 0,8 s (giá, sale, deal)
+            factors.append(f"(1+0.06*pow(max(0,sin(2*PI*(t+{c['start']:.3f})/0.8)),8))")
         if "breathe" in idle:  # 'breathing' +-2.8 %
             factors.append(f"(1+0.028*sin(2*PI*(t+{c['start']:.3f}+{ph})/2.2))")
         if "twinkle" in idle:  # sparkles: shrink/grow like a blinking star
             factors.append(f"(0.62+0.45*abs(sin(PI*(t+{ph})/1.25)))")
         if factors:
             chain += f",scale=w='trunc(iw*{'*'.join(factors)}/2)*2':h=-2:eval=frame"
-        if c["anim"] == "pop":
+        if c["anim"] in ("pop", "stamp", "zoom_in", "spin_in", "bounce", "shake"):
             chain += ",fade=in:st=0:d=0.06:alpha=1"
-        elif c["anim"] in ("fade", "slide"):
+        elif c["anim"] in ("slide_left", "slide_right"):
+            chain += ",fade=in:st=0:d=0.12:alpha=1"
+        elif c["anim"] in ("fade", "slide", "rise"):
             chain += ",fade=in:st=0:d=0.18:alpha=1"
         if c["anim"] != "none" and d > 0.5:
             chain += f",fade=out:st={d-0.14:.3f}:d=0.14:alpha=1"
         chain += f",setpts=PTS-STARTPTS+{c['start']:.3f}/TB[t{n}]"
         parts.append(chain)
         ys = f"{c['cy']:.1f}-h/2"
+        xs = f"{c['cx']:.1f}-w/2"
+        T0 = f"(t-{c['start']:.3f})"
+        if c["anim"] == "bounce":   # rơi từ trên xuống, nảy 2 lần
+            ys += f"-150*pow(max(0,1-{T0}/0.6),2)*abs(cos(2.5*PI*min(1,{T0}/0.6)))"
+        if c["anim"] == "rise":
+            ys += f"+70*pow(max(0,1-{T0}/0.32),3)"
+        if c["anim"] == "slide_left":   # trượt vào từ phải
+            xs += f"+380*pow(max(0,1-{T0}/0.3),3)"
+        if c["anim"] == "slide_right":  # trượt vào từ trái
+            xs += f"-380*pow(max(0,1-{T0}/0.3),3)"
+        if c["anim"] == "shake":    # rung mạnh rồi tắt dần (câu sốc, giá rẻ)
+            xs += f"+14*sin({T0}*90)*max(0,1-{T0}/0.45)"
+        if "jiggle" in idle:        # rung nhẹ liên tục kiểu sticker
+            xs += "+2.5*sin(t*31)"
+            ys += "+2*sin(t*23)"
         if c["anim"] == "slide":
             ys += f"+46*pow(max(0,1-(t-{c['start']:.3f})/0.28),2)"
         if "float" in idle:  # gentle up/down drift, same phase for every typing step -> no jumps
             ys += f"+7*sin(2*PI*t/2.4+{ph * 6.283:.3f})"
         out = f"[o{n}]"
-        parts.append(f"{last}[t{n}]overlay=x='{c['cx']:.1f}-w/2':y='{ys}':eval=frame:eof_action=pass:"
+        parts.append(f"{last}[t{n}]overlay=x='{xs}':y='{ys}':eval=frame:eof_action=pass:"
                      f"enable='between(t,{c['start']:.3f},{c['end']:.3f})'{out}")
         last = out
     return parts, last
@@ -1014,7 +1068,9 @@ def main():
     music = plan.get("music")
     grid = beat_grid(music, 240) if music and (plan.get("beat_sync") or any("beats" in c for c in plan["clips"])) else []
     import emotion
-    emotion.apply(plan)   # khoảnh khắc chính, nhịp lặng, mạch cảm xúc (không đổi thời lượng clip)
+    emotion.apply(plan)
+    _ANIM_STATE["mix"] = plan.get("anim_mix", True)
+    _ANIM_STATE["seed"] = str(plan.get("_variant") or plan.get("variant") or plan.get("output", ""))   # khoảnh khắc chính, nhịp lặng, mạch cảm xúc (không đổi thời lượng clip)
     total = schedule(plan, grid)
     if plan.get("max_duration"):
         total = min(total, plan["max_duration"])

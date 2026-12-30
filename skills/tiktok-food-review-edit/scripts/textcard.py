@@ -550,6 +550,8 @@ def render(text, st, scale=1.0, seed=7):
         if not stroke_w and st.get("weight") and st["weight"] <= 400:  # thin fonts: hairline dark outline
             stroke_w, stroke_c = max(1, int(size * 0.025)), hex2rgb("#1A1410")
     pad = int(size * 0.9 + (sh[2] * 3 if sh else 0) + stroke_w * 2)
+    import textfx
+    pad += textfx.extra_pad(st, size)
     if st.get("badge"):
         pad += int(size * 0.8)
     line_ws = [sum(adv(t) for t in ln) for ln in lines]
@@ -689,7 +691,12 @@ def render(text, st, scale=1.0, seed=7):
                 pts.append((px + rr * math.cos(a), py + rr * math.sin(a)))
             d.polygon(pts, outline=(255, 255, 255, 255), width=max(2, int(size * 0.04)))
 
+    layer, _under = textfx.apply(layer, st, scale)   # CapCut FX: fill/strokes/extrude/glow/paper/sticker
+    if _under is not None:
+        boxed = True
     out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    if _under is not None:
+        out.alpha_composite(_under)
     if line_rects:
         od = ImageDraw.Draw(out)
         for rect, fill, rad in line_rects:
