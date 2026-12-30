@@ -8543,7 +8543,7 @@
   },
   "title": {
    "font": "BeVietnamPro-Bold.ttf",
-   "size": 56,
+   "size": 64,
    "color": "#111111",
    "line_bg": [
     "#FFFFFF",
@@ -8792,7 +8792,7 @@
   },
   "title": {
    "font": "BeVietnamPro-Bold.ttf",
-   "size": 46,
+   "size": 56,
    "color": "#FFFFFF",
    "shadow": [
     0,
@@ -9047,7 +9047,7 @@
   },
   "title": {
    "font": "Anton-Regular.ttf",
-   "size": 92,
+   "size": 124,
    "color": "#FFFFFF",
    "hl": "#FFE600",
    "upper": true,
@@ -9307,7 +9307,7 @@
   },
   "title": {
    "font": "GreatVibes-Regular.ttf",
-   "size": 118,
+   "size": 140,
    "color": "#FFFFFF",
    "shadow": [
     0,
