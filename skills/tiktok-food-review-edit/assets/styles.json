@@ -15129,7 +15129,7 @@
  "vn_star_caps": {
   "_desc": "Tên món/quán chữ hoa đứng trắng có bóng + 3 ngôi sao vàng ★★★ phía trên + dòng nhỏ dưới ('BÚN BÒ CAY CAY / ngon độc lạ đầu tiên ở Sài Gòn'); món mới, quán mới mở, độc lạ.",
   "kicker": {
-   "font": "DejaVuSans-Bold.ttf",
+   "font": "BeVietnamPro-ExtraBold.ttf",
    "size": 44,
    "color": "#FFD60A",
    "shadow": [
@@ -15143,8 +15143,8 @@
    "tracking": 8
   },
   "title": {
-   "font": "RobotoCondensed-VF.ttf",
-   "weight": 800,
+   "font": "Oswald-VF.ttf",
+   "weight": 700,
    "size": 104,
    "color": "#FFFFFF",
    "upper": true,
@@ -15201,8 +15201,8 @@
    "max_w": 860
   },
   "dish": {
-   "font": "RobotoCondensed-VF.ttf",
-   "weight": 800,
+   "font": "Oswald-VF.ttf",
+   "weight": 700,
    "size": 76,
    "color": "#FFFFFF",
    "upper": true,
@@ -15235,8 +15235,8 @@
    "y": 0.665
   },
   "end_title": {
-   "font": "RobotoCondensed-VF.ttf",
-   "weight": 800,
+   "font": "Oswald-VF.ttf",
+   "weight": 700,
    "size": 96,
    "color": "#FFFFFF",
    "upper": true,

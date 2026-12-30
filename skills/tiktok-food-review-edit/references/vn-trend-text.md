@@ -10,7 +10,7 @@
   - đo điểm cắt cảnh;
   - xem bằng mắt khoảng 500 khung.
 
-Số liệu đo nằm ở §6.
+
 
 ## 1. Kiểu chữ food review Việt → preset
 
@@ -54,7 +54,7 @@ Số liệu đo nằm ở §6.
 ```
 
 Font mới hỗ trợ tiếng Việt:
-- chữ đứng hẹp: Kanit ExtraBold / Black Italic, Barlow Semi Condensed Black, Roboto Condensed, Big Shoulders;
+- chữ đứng hẹp: Kanit ExtraBold / Black Italic, Barlow Semi Condensed Black, Big Shoulders;
 - chữ tròn: Baloo Bhai 2, Dosis, Playpen Sans (viết tay);
 - serif: Judson, Noto Serif Display;
 - mono: Space Mono, IBM Plex Mono;
@@ -91,4 +91,22 @@ Font mới hỗ trợ tiếng Việt:
 
 ## 6. Số liệu chữ trên 1.809 video (OCR)
 
-(xem bảng do `tools` tạo, chép dưới đây)
+| | Food review | Tạp kỹ / hài | Vlog |
+|---|---|---|---|
+| Số video đọc chữ | 950 | 533 | 326 |
+| **Có chữ ngay ở 0,7 s** | **93%** | 83% | 42% |
+| Có chữ trong 8 s đầu | 96% | 89% | 48% |
+| Chữ to nhất nằm ở 1/3 trên | 42% | 32% | 23% |
+| Tâm chữ to nhất (trung vị, theo chiều cao) | y 0,38 | y 0,58 | y 0,56 |
+| Canh giữa | 80% | 55% | 63% |
+| Cao chữ to nhất (px ở khung 1920) | ~74 (cỡ font ~60–64) | ~64 | ~90 |
+| IN HOA | 41% | **67%** | 39% |
+| Có chữ ở nửa dưới (phụ đề) | 34% | **55%** | 48% |
+| Màu chữ chính | trắng 74%, **vàng 12%**, cam 5% | trắng 78%, **cam 12%** | trắng 56%, **vàng 20%** |
+| Có viền/bóng/nền tối | 83% | 81% | 93% |
+
+**Đọc số liệu:**
+- **Food review Việt gần như luôn có chữ ngay khung đầu** (93%), chữ trắng hoặc vàng có viền tối. Tên quán/tỉnh to hơn quốc tế (~74 px so với ~66 px).
+- **Tạp kỹ** dùng chữ IN HOA nhiều nhất (67%) và phụ đề nửa dưới nhiều nhất. Màu nhấn **cam**.
+- **Vlog** ít chữ hơn (chỉ ~½ video có chữ). Khi có thì chữ to, giữa khung, hay dùng **vàng**.
+- Màu chữ chính là trắng, nhưng hơn 80% có viền/bóng tối, đúng luật "chữ trắng phải có bóng" của CY HUB.
