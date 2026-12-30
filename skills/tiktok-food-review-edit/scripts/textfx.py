@@ -213,11 +213,11 @@ def _glitch(txt, g, scale):
     rnd = random.Random(11)
     bb = alpha.getbbox()
     if bb:
-        for _ in range(3):
-            y = rnd.randint(bb[1], max(bb[1], bb[3] - 6)); hh = rnd.randint(4, max(5, (bb[3] - bb[1]) // 7))
+        for _ in range(2):
+            y = rnd.randint(bb[1] + (bb[3] - bb[1]) // 4, max(bb[1] + 1, bb[3] - (bb[3] - bb[1]) // 4)); hh = rnd.randint(3, max(4, (bb[3] - bb[1]) // 12))
             strip = out.crop((0, y, size[0], y + hh))
             out.paste((0, 0, 0, 0), (0, y, size[0], y + hh))
-            out.alpha_composite(strip, (rnd.choice((-1, 1)) * rnd.randint(off, off * 3), y))
+            out.alpha_composite(strip, (rnd.choice((-1, 1)) * rnd.randint(off, off * 2), y))
     return out
 
 
