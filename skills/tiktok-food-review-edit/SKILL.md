@@ -1,6 +1,6 @@
 ---
 name: tiktok-food-review-edit
-description: LUÔN dùng skill này cho MỌI yêu cầu edit/dựng/cắt ghép video của sếp (TikTok, Reels, Shorts, video review quán ăn, đồ ăn, nhà hàng, cafe, spa, beauty, F&B cho CY HUB và khách), kể cả khi sếp chỉ nói ngắn 'edit video này', 'dựng video', 'làm video', 'chỉnh video', 'ghép meme', 'chèn chữ', 'chỉnh màu', 'làm hàng loạt video trend'. Phong cách reviewer Sài Gòn (Đi Ăn Thôi, Đi Đi Ngại Chi, diuanhlaca). Có engine render, cắt theo beat, 40 preset chữ tiếng Việt (có kiểu CapCut: chữ chấm bi, viền nhiều lớp, 3D, neon, giấy xé, và trend Gen Z/vlog 2026) + 15 chuyển động chữ, chống rung, chỉnh màu ngon mắt, SFX đồ ăn + âm cute, thư viện meme, lời văn tự nhiên có chê nhẹ, dựng có cảm xúc (khoảnh khắc chính, nhịp lặng, kể chuyện), và hệ thống tự kiểm lỗi bắt buộc (font, dấu, màu chưa chỉnh, chữ lệch, từ cấm, giọng quảng cáo) trước khi gửi.
+description: LUÔN dùng skill này cho MỌI yêu cầu edit/dựng/cắt ghép video của sếp (TikTok, Reels, Shorts, video review quán ăn, đồ ăn, nhà hàng, cafe, spa, beauty, F&B cho CY HUB và khách), kể cả khi sếp chỉ nói ngắn 'edit video này', 'dựng video', 'làm video', 'chỉnh video', 'ghép meme', 'chèn chữ', 'chỉnh màu', 'làm hàng loạt video trend'. Phong cách reviewer Sài Gòn (Đi Ăn Thôi, Đi Đi Ngại Chi, diuanhlaca). Có engine render, cắt theo beat, 58 preset chữ tiếng Việt (18 kiểu học từ 1.809 video TikTok Việt: food tour, tạp kỹ, vlog; CapCut chấm bi, 3D, neon, giấy xé, thẻ tạp kỹ, glitch) + 15 chuyển động chữ, chống rung, chỉnh màu ngon mắt, SFX đồ ăn + âm cute, thư viện meme, lời văn tự nhiên có chê nhẹ, dựng có cảm xúc (khoảnh khắc chính, nhịp lặng, kể chuyện), và hệ thống tự kiểm lỗi bắt buộc (font, dấu, màu chưa chỉnh, chữ lệch, từ cấm, giọng quảng cáo) trước khi gửi.
 ---
 
 # TikTok food & spa review edit — engine + kiểm soát chất lượng
@@ -40,7 +40,7 @@ và **không bao giờ gửi video lỗi**: render.py tự chặn lỗi trước
 2. **Xem footage**: `analyze_clips.py` + `stabilize.py folder footage/` (clip nào rung, chế độ gợi ý; render tự chống rung
    clip rung > 1,2% — `"stabilize": "auto"` mặc định, ép `"tripod"`/`"smooth"`/`false` theo clip), mở từng `*_sheet.jpg`. Ghi: nội dung, khoảnh khắc đắt (rưới, kéo phô mai,
    gắp, cắn, khói), chỗ có chữ/biển/số điện thoại, mặt người.
-2a. **Chọn kiểu chữ theo ngành** (`references/text-styles.md` §5): buffet/giá → `capcut_deal`/`capcut_3d`; review quốc tế → `tiktok_box`; ăn vặt/hẹn hò cute → `capcut_sticker`; vlog/hẹn hò → `tiktok_classic`/`travel_script`; quán đêm → `capcut_neon`; người nói → `bold_caps`. Không dùng mãi một preset cho mọi khách.
+2a. **Chọn kiểu chữ theo ngành**: ưu tiên preset `vn_*` (`references/vn-trend-text.md`). Food tour/top quán → `vn_foodtour`; review quán → `vn_yellow_stack`/`vn_star_caps`/`vn_arc_gradient`; bạn nữ, ăn vặt → `vn_scatter_note`/`vn_pink_bubble`/`vn_sparkle_blue`; vui, hài, nhóm bạn → `vn_tapky`/`vn_glitch`/`vn_chat_card`; series nhiều phần → `vn_series`; vlog → `vn_daily_vlog`. Kiểu cũ (`references/text-styles.md` §5): buffet/giá → `capcut_deal`/`capcut_3d`; review quốc tế → `tiktok_box`; ăn vặt/hẹn hò cute → `capcut_sticker`; vlog/hẹn hò → `tiktok_classic`/`travel_script`; quán đêm → `capcut_neon`; người nói → `bold_caps`. Không dùng mãi một preset cho mọi khách.
 2b. **Cảm xúc trước, món sau** (`references/emotion.md`): chọn mạch `"emotion": {"arc": ...}` (am_ap · bat_ngo · hoai_niem · hao_huc · cam_dong), dàn 5 nhịp (lý do, mong đợi, khoảnh khắc, cảm nhận, lắng), đánh dấu 1–2 clip đẹp nhất bằng `"moment": "slow" | "breath" | "react"`, viết đúng 1 câu cảm giác thật lòng ngôi thứ nhất, để im chữ ở khoảnh khắc chính.
 3. **Chọn preset + grade** (bảng §Preset). Khách Gen Z, vlog, ASMR, quán sang thì xem `references/trend-2026.md` §5 để chọn preset trend. Làm nhiều video: mỗi video preset khác, footage không lặp, mở/kết khác nhau.
    Xác định mô hình quán -> `lang_lib.py suggest "<mô tả quán>"` chọn 1–2 câu ngoại ngữ (nếu quán nước ngoài).
@@ -84,6 +84,28 @@ Food (học từ video mẫu + preset cũ của CY HUB): `A_condensed` (Xiao Ge)
 `H_kol_fast` (KOL nhanh) · `I_doodle` · `review_bold` · `brand_script` · `cute_hand` · `vlog_diary` (diuanhlaca) ·
 `pastel_pop` · `street_night` · `cafe_chill` (cafe chay/healthy/hẹn hò — Đi Ăn Thôi Zeroism) · `korean_pop` (quán Hàn/chủ nước ngoài: logo chữ Hàn trong oval vẽ tay, tên quán chữ tròn dày vàng kem, dòng 2 có sao trong lòng chữ — dùng role `title2`) · `story_dark` (@utcungdidau: hook câu hỏi lựa chọn có chữ gõ từng ký tự, caption nhỏ, nhận xét thật, màu cine_dark) ·
 `bbq_night` (quán nướng đêm: tên quán vàng viền nâu uốn cong, end card từng dòng trên hộp đen) · `brand_bold` (nhà hàng sang: hàng ngang [:pin: Quận 2] [Korean BBQ] [감동] + tên quán chữ siêu đậm trắng + 2 dòng chữ hoa hẹp) · `korean_yellow` (khối chữ ở 1/3 dưới đè vỉ nướng: tên Hàn chữ khối vàng rất to + tên Latin vàng + 2 dòng mô tả trắng) · `sparkle_float` (Đi Ăn Thôi: chữ Hàn viết tay ~ ~, QUÁN NƯỚNG HÀN trắng có sao viền nhấp nháy, cả khối lơ lửng/thở nhẹ) · `date_night` (hẹn hò quán nướng: kicker viết tay nghiêng đung đưa `"idle": ["swing"]` + tiêu đề trắng siêu đậm + 2 dòng mô tả; end card tên quán + địa chỉ ở trên) · `question_hook` (hook câu hỏi theo địa điểm: kaomoji ฅ^•ﻌ•^ฅ + "SÀI GÒN" chữ tròn dày kem + "Quán ăn healthy ở đâu ngon ?").
+**TikTok VIỆT 2026: ưu tiên dùng** (học từ 1.809 video food review, tạp kỹ, vlog Việt; chi tiết `references/vn-trend-text.md`):
+- **Food review:**
+  - `vn_foodtour`: nhãn trắng nghiêng "24H FOOD TOUR" + TÊN TỈNH to, kiểu ninhtito;
+  - `vn_yellow_stack`: dòng nhỏ / TÊN QUÁN VÀNG / dòng phụ, phổ biến nhất;
+  - `vn_arc_gradient`: chữ uốn vòng cung cam vàng;
+  - `vn_pink_bubble`: viền hồng dày;
+  - `vn_sparkle_blue`: viền xanh + ★, giá to;
+  - `vn_star_caps`: ★★★ + TÊN MÓN;
+  - `vn_scatter_note`: chữ viết tay rải lệch kiểu diuanhlaca;
+  - `vn_serif_date`: hẹn hò, quán decor;
+  - `vn_meme_serif`: "CHÚNG TÔI SẼ ĂN VÀ ĐÁNH GIÁ";
+  - `vn_typewriter`: POV gõ chữ;
+  - `vn_cinema_sub`: dải đen chữ vàng;
+  - `vn_lime_hype`: sự kiện, giá sốc.
+- **Tạp kỹ / vui:**
+  - `vn_tapky`: thẻ kem viền cam kiểu 2 Ngày 1 Đêm + phụ đề tròn viền tím;
+  - `vn_series`: thẻ kính lúp "PHẦN 3";
+  - `vn_chat_card`: cửa sổ chat;
+  - `vn_glitch`: plot twist.
+- **Vlog:** `vn_daily_vlog`, `vn_script_wish`.
+- **Nhịp cắt đo được:** food review ~1,2–1,5 s/cảnh; tạp kỹ ~4 s; vlog đời thường 5 s trở lên.
+
 **CapCut + TikTok 2026** (đo 1.919 ảnh bìa video trend + mẫu CapCut sếp gửi, chi tiết `references/text-styles.md`): `capcut_deal` (chữ béo đỏ chấm bi viền trắng/đỏ đậm, viết tay nghiêng, dải giấy có ghim: buffet, combo, giá) · `capcut_3d` (vàng kim nổi khối: khai trương, giá sốc) · `capcut_sticker` (chữ tròn màu kẹo viền trắng cắt dán: ăn vặt, trà sữa, hẹn hò cute) · `capcut_neon` (neon phát sáng: quán đêm, date night) · `tiktok_box` (chữ đen hộp trắng theo dòng + kicker :pin: ĐỊA ĐIỂM: kiểu phổ biến nhất trang Khám phá) · `tiktok_classic` (trắng chữ thường nhỏ: vlog, hẹn hò) · `bold_caps` (chữ hoa đứng siêu đậm từ khoá vàng: người nói vào camera) · `travel_script` (chữ hoa nhỏ giãn + tên script to: vlog du lịch, cafe, hẹn hò).
 Hiệu ứng chữ (`fill` chấm bi/chuyển màu/vàng kim · `strokes` viền nhiều lớp · `extrude` 3D · `glow` neon · `paper` giấy xé · `line_bg` hộp theo dòng) và 15 chuyển động (`stamp` `bounce` `zoom_in` `slide_left/right` `rise` `wipe` `shake` `flicker` `spin_in` `type`…, idle `pulse` `jiggle`). **Mặc định engine xoay vòng chuyển động theo từng chữ** để video không "một màu". Hook food: 3 chữ, ở 1/5 trên (y≈0,20); vlog/hẹn hò: chữ thường 4–5 chữ.
 **Trend Gen Z / vlog 2026** (đo từ 2.729 video trend + xem 91 video đồ ăn/vlog hot, chi tiết `references/trend-2026.md`): `genz_box` (hook chữ trắng trong hộp đỏ bo góc, nhãn món hộp trắng, phụ đề nhỏ 1/4 dưới) · `genz_minimal` (1 nhãn chữ thường siêu nhỏ giữa khung, ASMR/cozy) · `aesthetic_serif` (serif nghiêng sang, nhãn giá "Món: 45k" mỗi cảnh) · `rank_mukbang` (tiêu đề tròn đậm, từ nhấn vàng, chấm điểm 7/10 theo series).
@@ -157,7 +179,7 @@ câu sáo rỗng kiểu quảng cáo · khen tuyệt đối không có ý chê n
 chuyển cảnh xoay/lật · màu cam lè, da đỏ, phô mai cháy sáng · chữ dưới y 1450 hoặc sát cột nút phải · tự convert HDR trước.
 
 ## Tài liệu
-`references/text-corpus.md` (CHỮ THẬT 14 video mẫu + khuôn câu — đọc trước khi viết) · `references/layout.md` (bố cục cân đối đo từ video top) · `references/trend-2026.md` (trend Gen Z/vlog/food 2026: 6 kiểu chữ, format, nhịp, âm thanh) · `references/text-styles.md` (**kiểu chữ/hiệu ứng/chuyển động CapCut + TikTok**, chọn theo ngành) · `references/emotion.md` (**cảm xúc**: kể chuyện 5 nhịp, khoảnh khắc chính, nhịp lặng, viết chữ thật lòng) · `references/style-bible.md` (10 video mẫu + 10 bố cục chữ–món–người) · `references/caption-copywriting.md` ·
+`references/text-corpus.md` (CHỮ THẬT 14 video mẫu + khuôn câu — đọc trước khi viết) · `references/layout.md` (bố cục cân đối đo từ video top) · `references/trend-2026.md` (trend Gen Z/vlog/food 2026: 6 kiểu chữ, format, nhịp, âm thanh) · `references/vn-trend-text.md` (**chữ + nhịp dựng TikTok Việt**: food review, tạp kỹ, vlog) · `references/text-styles.md` (**kiểu chữ/hiệu ứng/chuyển động CapCut + TikTok**, chọn theo ngành) · `references/emotion.md` (**cảm xúc**: kể chuyện 5 nhịp, khoảnh khắc chính, nhịp lặng, viết chữ thật lòng) · `references/style-bible.md` (10 video mẫu + 10 bố cục chữ–món–người) · `references/caption-copywriting.md` ·
 `references/voice-script-writing.md` · `references/qc-checklist.md` · `references/multilang.md` · `references/cute-chars.md` · `references/sfx-catalog.md` · `references/meme-catalog.md` · `references/spa.md` · `references/plan-schema.md`.
 
 - Emoji màu (😋✨📍…) tự được đổi sang kaomoji/biểu tượng vẽ để không lỗi ô vuông.
