@@ -457,6 +457,8 @@ def make_card(t, sp, styles, fix=None):
         img = textcard.render_block(parts, gap=t.get("gap", 0))
         info["part_lines"] = list(zip(roles, img.info.get("lines", [1] * len(roles))))
         st0 = textcard.style_for(styles, sp, roles[0])
+        info["tilted"] = any((textcard.style_for(styles, sp, r_) or {}).get("rotate") or (textcard.style_for(styles, sp, r_) or {}).get("arc")
+                             for r_ in roles if r_)
         info["anim"] = st0.get("anim") if roles[0] == "title" else None
         y = st0.get("y", 0.3) + 0.04
         return img, roles[0], y, info
@@ -466,6 +468,7 @@ def make_card(t, sp, styles, fix=None):
     st = textcard.style_for(styles, sp, t["role"], ov)
     img = textcard.render(t["text"], st)
     info["lines"] = img.info.get("lines", 1)
+    info["tilted"] = bool(st.get("rotate") or st.get("arc"))
     info["x"] = st.get("x", 0.5)
     info["text_color"] = st.get("color", "#FFFFFF")
     info["has_bg"] = bool(st.get("bg"))
@@ -535,7 +538,7 @@ def place_card(img, t, role, y_def, info, k, tmpdir, start, end, x_def=0.5):
     return {"png": p, "start": start, "end": end, "cx": cx, "cy": cy, "w": img.width, "h": img.height, "box": box,
             "anim": t.get("anim", info.get("anim") or _auto_anim(role, t, k)),
             "role": role, "image": "image" in t, "custom_y": "y" in t, "allow_offsafe": t.get("allow_offsafe", False),
-            "lines": info.get("lines", 1), "part_lines": info.get("part_lines"), "item": t,
+            "lines": info.get("lines", 1), "part_lines": info.get("part_lines"), "item": t, "tilted": info.get("tilted", False),
             "text_color": info.get("text_color"), "has_bg": info.get("has_bg"),
             "text": t.get("text") or " / ".join(p_.get("text") or " ".join(q["text"] for q in p_["row"]) for p_ in t.get("block", []))}
 
@@ -1282,7 +1285,7 @@ def write_manifest(plan, cards, total, out):
                      for c in plan["clips"]],
            "grade_ok_none": plan.get("grade_ok_none", False),
            "variant": plan.get("_variant"), "voice": plan.get("voice", "reviewer"), "sfx": plan.get("_sfx_events"),
-           "texts": [{**{k: c.get(k) for k in ("start", "end", "cx", "cy", "w", "h", "role", "text", "anim", "box", "autofix")}}
+           "texts": [{**{k: c.get(k) for k in ("start", "end", "cx", "cy", "w", "h", "role", "text", "anim", "box", "autofix", "tilted")}}
                      for c in cards]}
     with open(out + ".manifest.json", "w", encoding="utf-8") as f:
         json.dump(man, f, ensure_ascii=False, indent=1)

@@ -465,7 +465,7 @@ def render(text, st, scale=1.0, seed=7):
     font = load_font(st)
     hl_col = hex2rgb(st.get("hl", st.get("color", "#FFFFFF")))
     col = hex2rgb(st.get("color", "#FFFFFF"))
-    tokens = parse_runs(text, st.get("hl"))
+    tokens = parse_runs(text, st.get("hl") or st.get("color", "#FFFFFF"))   # không có màu nhấn -> vẫn bỏ dấu { }
     # characters the main font lacks -> draw them one by one with a fallback font
     main_path, _ = resolve_font(st)
     main_cmap = _cmap(main_path)
@@ -540,7 +540,7 @@ def render(text, st, scale=1.0, seed=7):
     # HOUSE RULE: white / light text ALWAYS gets a dark shadow behind it (soft halo + tight contact shadow)
     # so it stands out on any footage. Only skipped when the text sits on its own box (bg / line_bg).
     light = _luma(st.get("color", "#FFFFFF")) > 0.6
-    boxed = bool(st.get("bg") or st.get("line_bg"))
+    boxed = bool(st.get("bg") or st.get("line_bg") or st.get("glow") or st.get("paper"))
     contact = None
     if light and not boxed and not st.get("no_shadow"):
         if not sh or sh[3] < 0.85 or _luma(sh[4]) > 0.35:

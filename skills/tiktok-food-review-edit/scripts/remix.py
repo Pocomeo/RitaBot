@@ -66,13 +66,15 @@ def remix(styles, preset, seed):
     rnd = random.Random(seed)
     notes = []
     spa = preset.startswith("spa_")
-    big = []  # visible changes; at least 2 per video
+    big = []
+    FX = ("fill", "strokes", "extrude", "glow", "paper", "sticker")
+    designed = {r for r, st in P.items() if isinstance(st, dict) and any(st.get(k) for k in FX)}  # CapCut FX: giữ nguyên  # visible changes; at least 2 per video
 
     def do_font(force=False):
         swap = {}
         for role in DISPLAY_ROLES:
             st = P.get(role)
-            if not st or not st.get("font"):
+            if not st or not st.get("font") or role in designed:
                 continue
             f = st["font"]
             if f not in swap:
@@ -116,7 +118,7 @@ def remix(styles, preset, seed):
             return False
         ch = False
         if rnd.random() < 0.5 or force:
-            P["title"]["anim"] = rnd.choice(["pop", "slide", "fade"])
+            P["title"]["anim"] = rnd.choice(["pop", "stamp", "bounce", "zoom_in", "slide", "spin_in"])
             ch = True
         if not P["title"].get("idle") and (force or rnd.random() < 0.4):
             P["title"]["idle"] = rnd.choice([["breathe"], ["float"], ["float", "breathe"]])
@@ -140,7 +142,7 @@ def remix(styles, preset, seed):
         """title treatment: coloured fill + dark outline / white + coloured outline / label box / case / spacing"""
         if not (force or rnd.random() < 0.7):
             return False
-        roles = [r for r in ("title", "end_title") if r in P]
+        roles = [r for r in ("title", "end_title") if r in P and r not in designed]
         if not roles:
             return False
         kinds = (["fill", "case", "spacing"] if spa else ["fill", "outline", "case", "spacing"]) + ([] if spa or any(P[r].get("arc") or P[r].get("bg") or P[r].get("line_bg")
@@ -191,7 +193,7 @@ def remix(styles, preset, seed):
         if op.__name__.split("_")[1] not in " ".join(big):
             op(force=True)
     if "caption" in P:
-        P["caption"].setdefault("anim", rnd.choice(["fade", "fade", "pop", "slide"]))
+        pass  # caption: render.py tự xoay vòng chuyển động theo từng câu (ROLE_ANIMS)
     # 3. size and position (whole hook block moves together so it keeps its proportions)
     k = rnd.uniform(0.94, 1.06)
     dy = rnd.uniform(-0.022, 0.022)

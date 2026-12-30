@@ -208,7 +208,8 @@ def run_qc(v, quiet=False):
                 x0, y0, x1, y1 = b
                 if y1 > 1450 or y0 < 200 or x0 < 60 or x1 > 1020 or (x1 > W * 0.88 and y1 > H * 0.48):
                     fail(f"chữ ngoài vùng an toàn: '{t['text'][:40]}'")
-                if t["role"] in ("title", "caption", "subtitle", "end_title", "end_line", "kicker") and abs((x0 + x1) / 2 - W / 2) > 6 \
+                tol = 26 if t.get("tilted") else 6   # chữ nghiêng/uốn cong có chủ ý: khung bao lệch là bình thường
+                if t["role"] in ("title", "caption", "subtitle", "end_title", "end_line", "kicker") and abs((x0 + x1) / 2 - W / 2) > tol \
                         and abs(t["cx"] - W / 2) < 30:
                     fail(f"chữ lệch tâm {((x0 + x1) / 2 - W / 2):+.0f}px: '{t['text'][:40]}'")
                 if t.get("autofix"):

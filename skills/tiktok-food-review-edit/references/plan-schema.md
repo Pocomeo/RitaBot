@@ -222,3 +222,12 @@ Clip có `meme_fx: "shake"` không bao giờ bị chống rung. Kết quả ch�
 "moment": "slow"                  // slow | breath | react | true  (1–2 clip/video)
 "audio_fade_out": 0.3             // hạ âm cuối clip (engine tự đặt cho clip trước khoảnh khắc)
 ```
+
+## Hiệu ứng + chuyển động chữ (chi tiết `text-styles.md`)
+```jsonc
+{"role": "title", "text": "Chỉ từ 155K", "anim": "stamp", "idle": ["pulse"],
+ "override": {"fill": {"type": "halftone", "colors": ["#F24A4A", "#A8121E"]}, "strokes": [[8, "#FFFFFF"], [8, "#4A0A0E"]]}}
+// anim: stamp bounce zoom_in slide_left slide_right rise wipe shake flicker spin_in type pop fade slide
+// idle: pulse jiggle breathe float wiggle swing twinkle
+"anim_mix": true   // mặc định: chữ không ghi anim thì engine tự xoay vòng theo role
+```
