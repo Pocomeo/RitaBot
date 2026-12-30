@@ -67,7 +67,7 @@ def remix(styles, preset, seed):
     notes = []
     spa = preset.startswith("spa_")
     big = []
-    FX = ("fill", "strokes", "extrude", "glow", "paper", "sticker")
+    FX = ("fill", "strokes", "extrude", "glow", "paper", "sticker", "card", "glitch")
     designed = {r for r, st in P.items() if isinstance(st, dict) and any(st.get(k) for k in FX)}  # CapCut FX: giữ nguyên  # visible changes; at least 2 per video
 
     def do_font(force=False):
