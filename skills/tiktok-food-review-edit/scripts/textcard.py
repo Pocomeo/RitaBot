@@ -221,19 +221,21 @@ def load_font(st, size=None, name=None):
     if not path:
         path = find_font("BeVietnamPro-Bold.ttf")
     size = int(size or st.get("size", 48))
-    key = (path, size, st.get("weight"))
+    key = (path, size, st.get("weight"), st.get("width"))
     if key in _font_cache:
         return _font_cache[key]
     f = ImageFont.truetype(path, size)
-    if st.get("weight"):
+    if st.get("weight") or st.get("width"):
         try:
             axes = f.get_variation_axes()
             vals = []
             for ax in axes:
                 nm = ax.get("name", b"")
                 nm = nm.decode() if isinstance(nm, bytes) else str(nm)
-                if "eight" in nm or nm.lower().startswith("wght"):
+                if st.get("weight") and ("eight" in nm or nm.lower().startswith("wght")):
                     vals.append(max(ax["minimum"], min(ax["maximum"], st["weight"])))
+                elif st.get("width") and ("idth" in nm or nm.lower().startswith("wdth")):
+                    vals.append(max(ax["minimum"], min(ax["maximum"], st["width"])))   # chữ đứng hẹp (condensed)
                 else:
                     vals.append(ax.get("default", ax["minimum"]))
             f.set_variation_by_axes(vals)
