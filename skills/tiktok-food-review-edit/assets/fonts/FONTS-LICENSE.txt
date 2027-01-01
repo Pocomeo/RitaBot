@@ -18,3 +18,4 @@ Also (OFL, Google Fonts) - foreign-language accent lines, CJK fonts subset to co
 Also (OFL / Apache, Google Fonts) - Vietnamese TikTok trend styles (12/2026): Archivo, Baloo Bhai 2, Bangers, Barlow Semi Condensed Black,
   Be Vietnam Pro Black Italic, Big Shoulders Display, Bungee, Chakra Petch, Dosis, IBM Plex Mono, Judson, K2D, Kanit, Lexend, Mitr,
   Montserrat Alternates, Noto Serif Display, Playpen Sans, Saira, Space Mono, Srisakdi, Yeseva One.
+Also (OFL, Google Fonts) - CapCut template study 01/2027: EB Garamond, Source Serif 4, Gluten, Shantell Sans.

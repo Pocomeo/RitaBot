@@ -60,6 +60,8 @@ def remix(styles, preset, seed):
     """-> (new styles dict, list of human-readable notes). styles is not modified."""
     import textcard
     S = copy.deepcopy(styles)
+    if str(preset).startswith("mau_"):
+        return S, ["mẫu chữ sếp gửi (mau_*): giữ y nguyên, không trộn biến thể"]
     if seed is None or preset not in S:
         return S, []
     P = S[preset]
@@ -67,7 +69,7 @@ def remix(styles, preset, seed):
     notes = []
     spa = preset.startswith("spa_")
     big = []
-    FX = ("fill", "strokes", "extrude", "glow", "paper", "sticker", "card", "glitch")
+    FX = ("fill", "strokes", "extrude", "glow", "paper", "sticker", "card", "glitch", "marker", "burst", "sparks")
     designed = {r for r, st in P.items() if isinstance(st, dict) and any(st.get(k) for k in FX)}  # CapCut FX: giữ nguyên  # visible changes; at least 2 per video
 
     def do_font(force=False):
@@ -117,7 +119,9 @@ def remix(styles, preset, seed):
         if "title" not in P:
             return False
         ch = False
-        if rnd.random() < 0.5 or force:
+        # kiểu chữ học theo mẫu sếp (mau_*) giữ nguyên cách hiện chữ; gõ/hiện từng từ/từng chữ cũng giữ
+        locked = preset.startswith("mau_") or P["title"].get("anim") in ("type", "words", "letters")
+        if (rnd.random() < 0.5 or force) and not locked:
             P["title"]["anim"] = rnd.choice(["pop", "stamp", "bounce", "zoom_in", "slide", "spin_in"])
             ch = True
         if not P["title"].get("idle") and (force or rnd.random() < 0.4):

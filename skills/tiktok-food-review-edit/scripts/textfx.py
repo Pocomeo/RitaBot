@@ -12,6 +12,14 @@ Khoá style (styles.json hoặc override):
   "card":    {"bg": "#FFF7E6", "border": "#F26B1D", "bw": 6, "radius": 30, "pad": [44, 26],
               "tab": "#F26B1D", "dots": false, "search": false}   # thẻ tạp kỹ (2 Ngày 1 Đêm), cửa sổ chat (dots), ô tìm kiếm (search)
   "glitch":  [7, "#00E5FF", "#FF2D55"]             # chữ tách màu giật hình (RGB split)
+  --- học từ bộ mẫu CapCut sếp gửi (01/2027) ---
+  "fill":    {"type": "hatch", "colors": ["#FFFFFF"], "line": "#9A9A9A"}      # vân gạch chéo (Thank you for watching)
+             {"type": "speckle", "colors": ["#111111"], "dot": "#FFFFFF"}     # chấm trắng li ti (WE WILL CARRY ON)
+             {"type": "crumple", "colors": ["#FFD23F", "#F4B400"]}            # giấy nhàu (Ếch 68 vàng)
+  "paper":   {..., "per_word": true, "crumple": true, "jitter": 3}             # mỗi từ 1 mảnh giấy xé (kiểu cắt báo)
+  "marker":  {"color": "#FFD21F", "per_word": true}                          # vệt bút dạ vàng sau từng từ
+  "burst":   {"color": "#FFFFFF", "n": 16, "len": 0.55}                      # tia truyện tranh toả quanh chữ
+  "sparks":  {"color": "#FFFFFF", "edge": "#1A2A5A"}                          # 3 nét chớp ở 2 góc
 Kết hợp thoải mái: halftone + strokes + extrude = chữ "CHỈ TỪ 155K" kiểu CapCut.
 """
 import math
@@ -110,6 +118,25 @@ def _fill_image(size, bbox, f):
             row += 1
         base.alpha_composite(dot_layer)
         _ = d
+    elif typ == "hatch":
+        hl = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+        hd = ImageDraw.Draw(hl)
+        stp = max(4, int(f.get("step", 7)))
+        for k in range(-bh, bw, stp):
+            hd.line([(k, bh), (k + bh, 0)], fill=_rgb(f.get("line", "#9A9A9A"), 170), width=max(1, stp // 4))
+        base.alpha_composite(hl)
+    elif typ == "speckle":
+        sl = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+        sd_ = ImageDraw.Draw(sl)
+        rnd = random.Random(7)
+        rr = max(1.5, bh / 60)
+        for _ in range(int(bw * bh / (rr * rr * 90))):
+            x, y = rnd.uniform(0, bw), rnd.uniform(0, bh)
+            r = rr * rnd.uniform(0.6, 1.3)
+            sd_.ellipse([x - r, y - r, x + r, y + r], fill=_rgb(f.get("dot", "#FFFFFF")))
+        base.alpha_composite(sl)
+    elif typ == "crumple":
+        base.alpha_composite(_crumple((bw, bh), 11))
     elif typ == "shine":
         sh = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
         sd = ImageDraw.Draw(sh)
@@ -119,6 +146,181 @@ def _fill_image(size, bbox, f):
     full = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     full.paste(base, (x0, y0))
     return full
+
+
+def _crumple(size, seed=3, op=60):
+    """vân giấy nhàu: các nếp gấp sáng/tối mảnh"""
+    w, h = size
+    rnd = random.Random(seed)
+    t = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(t)
+    for _ in range(max(6, int(w * h / 2500))):
+        x, y = rnd.uniform(0, w), rnd.uniform(0, h)
+        a = rnd.uniform(0, math.pi)
+        L = rnd.uniform(10, 50)
+        col = (255, 255, 255, op) if rnd.random() < 0.5 else (0, 0, 0, int(op * 0.7))
+        d.line([(x, y), (x + math.cos(a) * L, y + math.sin(a) * L)], fill=col, width=1)
+    return t.filter(ImageFilter.GaussianBlur(0.6))
+
+
+def word_boxes(alpha, gap_px=None):
+    """tách khung từng từ từ lớp alpha: dòng theo hàng ngang, từ theo khoảng trống cột"""
+    import numpy as np
+    a = np.asarray(alpha) > 40
+    rows = a.any(1)
+    boxes, y = [], 0
+    H = a.shape[0]
+    bands = []
+    while y < H:
+        if rows[y]:
+            y0 = y
+            while y < H and rows[y]:
+                y += 1
+            bands.append((y0, y))
+        y += 1
+    # dải thấp (dấu tiếng Việt / chấm) gộp vào dải chữ kế bên
+    mh = max([b[1] - b[0] for b in bands] or [1])
+    merged = []
+    pend = None
+    for b in bands:
+        if b[1] - b[0] < mh * 0.4:
+            if merged and (pend is None) and b[0] - merged[-1][1] < b[0] - b[0] + mh * 0.15 and False:
+                pass
+            pend = b if pend is None else (pend[0], b[1])
+            continue
+        if pend is not None:
+            b = (pend[0], b[1]); pend = None
+        merged.append(b)
+    if pend is not None:
+        if merged:
+            merged[-1] = (merged[-1][0], pend[1])
+        else:
+            merged.append(pend)
+    for y0, y1 in merged:
+        cols = a[y0:y1].any(0)
+        lh = y1 - y0
+        g = gap_px or max(6, lh * 0.2)
+        x, W = 0, len(cols)
+        runs = []
+        while x < W:
+            if cols[x]:
+                x0 = x
+                while x < W and cols[x]:
+                    x += 1
+                runs.append([x0, x])
+            x += 1
+        words = []
+        for r in runs:
+            if words and r[0] - words[-1][1] < g:
+                words[-1][1] = r[1]
+            else:
+                words.append(list(r))
+        for x0, x1 in words:
+            boxes.append((x0, y0, x1, y1))
+    return boxes
+
+
+def _torn(d, x0, y0, x1, y1, rnd, e, fill, tilt=0.0):
+    pts = []
+    n = max(6, int((x1 - x0) / 12)); m = max(3, int((y1 - y0) / 12))
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    for i in range(n + 1):
+        pts.append((x0 + (x1 - x0) * i / n, y0 + rnd.uniform(-e, e * 0.5)))
+    for i in range(1, m):
+        pts.append((x1 + rnd.uniform(-e * 0.5, e * 0.7), y0 + (y1 - y0) * i / m))
+    for i in range(n, -1, -1):
+        pts.append((x0 + (x1 - x0) * i / n, y1 + rnd.uniform(-e * 0.5, e)))
+    for i in range(m - 1, 0, -1):
+        pts.append((x0 + rnd.uniform(-e * 0.7, e * 0.5), y0 + (y1 - y0) * i / m))
+    if tilt:
+        a = math.radians(tilt); ca, sa = math.cos(a), math.sin(a)
+        pts = [(cx + (px - cx) * ca - (py - cy) * sa, cy + (px - cx) * sa + (py - cy) * ca) for px, py in pts]
+    d.polygon(pts, fill=fill)
+
+
+def _paper_words(size, alpha, p, seed=3):
+    """mỗi từ một mảnh giấy xé, lệch nghiêng nhẹ (kiểu chữ cắt báo 'Chegando / Em breve', 'I keep it moving')"""
+    w, h = size
+    rnd = random.Random(seed)
+    padx, pady = p.get("pad", [14, 8])
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    for (x0, y0, x1, y1) in word_boxes(alpha):
+        _torn(d, x0 - padx, y0 - pady, x1 + padx, y1 + pady, rnd, float(p.get("edge", 4)),
+              _rgb(p.get("color", "#F3EAD3")), rnd.uniform(-1, 1) * float(p.get("jitter", 2.5)))
+    mask = img.split()[3]
+    if p.get("crumple", True):
+        cr = _crumple(size, seed + 1, 70)
+        cr.putalpha(ImageChops.multiply(cr.split()[3], mask))
+        img.alpha_composite(cr)
+    sh = Image.new("RGBA", (w, h), (0, 0, 0, 255))
+    sh.putalpha(mask.point(lambda v: int(v * 0.5)))
+    sh = sh.filter(ImageFilter.GaussianBlur(5))
+    out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    out.alpha_composite(sh, (0, 4))
+    out.alpha_composite(img)
+    return out
+
+
+def _marker(size, alpha, m, seed=9):
+    """vệt bút dạ / băng keo vàng nham nhở sau từng từ (hoặc từng dòng)"""
+    w, h = size
+    rnd = random.Random(seed)
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    boxes = word_boxes(alpha) if m.get("per_word", True) else word_boxes(alpha, gap_px=10 ** 6)
+    col = _rgb(m.get("color", "#FFD21F"))
+    for (x0, y0, x1, y1) in boxes:
+        lh = y1 - y0
+        padx, pady = lh * 0.12, lh * 0.06
+        X0, Y0, X1, Y1 = x0 - padx, y0 + lh * 0.02 - pady, x1 + padx, y1 + pady
+        _torn(d, X0, Y0, X1, Y1, rnd, lh * 0.07, col, rnd.uniform(-1.5, 1.5))
+        for _k in range(3):  # sợi xơ ở 2 đầu
+            yy = rnd.uniform(Y0, Y1)
+            d.line([(X0 - rnd.uniform(2, lh * 0.25), yy), (X0 + 4, yy + rnd.uniform(-2, 2))], fill=col, width=max(2, int(lh * 0.05)))
+            yy = rnd.uniform(Y0, Y1)
+            d.line([(X1 - 4, yy), (X1 + rnd.uniform(2, lh * 0.25), yy + rnd.uniform(-2, 2))], fill=col, width=max(2, int(lh * 0.05)))
+    return img
+
+
+def _burst(size, bbox, b, seed=4):
+    """tia truyện tranh toả ra từ tâm chữ (kiểu 'Ếch 68' / 'NEW STORY')"""
+    w, h = size
+    rnd = random.Random(seed)
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    cx, cy = (bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2
+    rx, ry = (bbox[2] - bbox[0]) / 2, (bbox[3] - bbox[1]) / 2
+    n = int(b.get("n", 16)); L = float(b.get("len", 0.55))
+    col = _rgb(b.get("color", "#FFFFFF"))
+    for i in range(n):
+        a = 2 * math.pi * i / n + rnd.uniform(-0.12, 0.12)
+        r0 = 1.08 + rnd.uniform(0, 0.15)
+        r1 = r0 + L * rnd.uniform(0.6, 1.1)
+        p0 = (cx + math.cos(a) * rx * r0, cy + math.sin(a) * ry * r0 * 1.15)
+        p1 = (cx + math.cos(a) * rx * r1, cy + math.sin(a) * ry * r1 * 1.15)
+        wd = max(3, ry * 0.09)
+        nx, ny = -math.sin(a) * wd, math.cos(a) * wd
+        d.polygon([(p0[0] - nx, p0[1] - ny), (p0[0] + nx, p0[1] + ny), p1], fill=col)
+    return img
+
+
+def _sparks(size, bbox, s_):
+    """3 nét chớp ngắn ở góc trên-trái và dưới-phải (kiểu 'Chill day with me', 'Thank you')"""
+    w, h = size
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    x0, y0, x1, y1 = bbox
+    u = max(8, (y1 - y0) * 0.09)
+    col = _rgb(s_.get("color", "#FFFFFF")); ec = _rgb(s_.get("edge", "#1A1A1A"))
+    for (cx, cy, base) in ((x0 - u * 0.6, y0 - u * 0.4, 200), (x1 + u * 0.6, y1 + u * 0.4, 20)):
+        for k, da in enumerate((-35, 0, 35)):
+            a = math.radians(base + da)
+            p0 = (cx + math.cos(a) * u * 0.8, cy + math.sin(a) * u * 0.8)
+            p1 = (cx + math.cos(a) * u * (2.4 if k == 1 else 1.9), cy + math.sin(a) * u * (2.4 if k == 1 else 1.9))
+            d.line([p0, p1], fill=ec, width=int(u * 0.75))
+            d.line([p0, p1], fill=col, width=int(u * 0.42))
+    return img
 
 
 def _paper(size, bbox, p, seed=3):
@@ -237,12 +439,18 @@ def extra_pad(st, size):
         p += max(st["card"].get("pad", [44, 26])) + 44
     if st.get("glitch"):
         p += st["glitch"][0] * 3
+    if st.get("burst"):
+        p += size * 0.9
+    if st.get("sparks"):
+        p += size * 0.35
+    if st.get("marker"):
+        p += size * 0.3
     return int(p * (size / max(1, st.get("_base_size", size))) + 4) if p else 0
 
 
 def apply(layer, st, scale=1.0):
     """layer: RGBA chỉ có chữ. Trả về (layer_mới, under) - under là lớp nằm dưới (giấy)"""
-    keys = ("fill", "strokes", "extrude", "glow", "paper", "sticker", "card", "glitch")
+    keys = ("fill", "strokes", "extrude", "glow", "paper", "sticker", "card", "glitch", "marker", "burst", "sparks")
     if not any(st.get(k) for k in keys):
         return layer, None
     size = layer.size
@@ -290,5 +498,21 @@ def apply(layer, st, scale=1.0):
     out.alpha_composite(txt)
     if st.get("glitch"):
         out = _glitch(out, st["glitch"], scale)
-    under = _paper(size, bbox, st["paper"]) if st.get("paper") else (_card(size, bbox, st["card"]) if st.get("card") else None)
+    unders = []
+    if st.get("burst"):
+        unders.append(_burst(size, bbox, st["burst"]))
+    if st.get("paper"):
+        unders.append(_paper_words(size, alpha, st["paper"]) if st["paper"].get("per_word") else _paper(size, bbox, st["paper"]))
+    elif st.get("card"):
+        unders.append(_card(size, bbox, st["card"]))
+    if st.get("marker"):
+        unders.append(_marker(size, alpha, st["marker"]))
+    if st.get("sparks"):
+        unders.append(_sparks(size, (dilate(alpha, acc).getbbox() or bbox) if rings else bbox, st["sparks"]))
+    under = None
+    for u in unders:
+        if under is None:
+            under = u
+        else:
+            under.alpha_composite(u)
     return out, under

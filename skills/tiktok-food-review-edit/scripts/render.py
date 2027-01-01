@@ -675,23 +675,40 @@ def expand_typing(plan, cards, styles, tmpdir):
     out = []
     for c in cards:
         t = c.get("item") or {}
-        if c.get("anim") != "type" or "block" in t or "image" in t or "text" not in t:
+        mode = c.get("anim")
+        if mode not in ("type", "words", "letters") or "block" in t or "image" in t or "text" not in t:
             out.append(c); continue
-        n = sum(1 for tk in textcard.parse_runs(t["text"], "{") if tk[0] in ("ch", "icon"))
-        steps = max(2, min(n, 16))
-        typing = min(1.1, 0.07 * n, (c["end"] - c["start"]) * 0.5)
-        dt = typing / steps
+        toks = textcard.parse_runs(t["text"], "{")
+        n = sum(1 for tk in toks if tk[0] in ("ch", "icon"))
+        if mode == "words":
+            # hiện từng từ (kiểu CapCut 'Have A Creative Week', 'I keep it moving'): mốc = cuối mỗi từ
+            ks, ci = [], 0
+            for i, tk in enumerate(toks):
+                if tk[0] in ("ch", "icon"):
+                    ci += 1
+                    nxt = toks[i + 1] if i + 1 < len(toks) else ("br", None, False)
+                    if nxt[0] == "br" or (nxt[0] == "ch" and nxt[1] == " "):
+                        ks.append(ci)
+            ks = [k for k in ks if k < n][:12]
+            per = min(0.32, max(0.16, (c["end"] - c["start"]) * 0.5 / max(1, len(ks) + 1)))
+            sched = [(k, per) for k in ks]
+        else:
+            steps = max(2, min(n, 16))
+            typing = min(1.1 if mode == "type" else 0.8, (0.07 if mode == "type" else 0.05) * n, (c["end"] - c["start"]) * 0.5)
+            sched = [(_m.ceil(s * n / steps), typing / steps) for s in range(1, steps)]
         full = textcard.render(t["text"], textcard.style_for(styles, c["sp"], t["role"], {**(t.get("override") or {}), **(c.get("fix") or {})}))
         crop = full.info.get("crop")
-        for s in range(1, steps):
-            k = _m.ceil(s * n / steps)
+        t0 = c["start"]
+        for s, (k, dt) in enumerate(sched, 1):
             fix = {**(c.get("fix") or {}), "_reveal": k, "_crop": crop}
+            if mode != "type":
+                fix["cursor"] = False
             img, role, y_def, info = make_card(t, c["sp"], styles, fix)
             p = os.path.join(tmpdir, f"txt_{c['k']:03d}_t{s:02d}.png")
             img.save(p)
-            out.append({**c, "png": p, "start": c["start"] + (s - 1) * dt, "end": c["start"] + s * dt, "anim": "none",
-                        "typing_step": True})
-        out.append({**c, "start": c["start"] + (steps - 1) * dt, "anim": "none", "typed_from": c["start"]})
+            out.append({**c, "png": p, "start": t0, "end": t0 + dt, "anim": "none", "typing_step": True})
+            t0 += dt
+        out.append({**c, "start": t0, "anim": "pop" if mode == "letters" else "none", "typed_from": c["start"]})
     return out
 
 
